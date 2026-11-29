@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-28T09:02:16+00:00",
+  "generated_utc": "2026-11-29T08:54:57+00:00",
   "collection_status": "partial",
   "sources": {
     "publisher_bibliographies": {
@@ -39,7 +39,7 @@
     },
     "hexagon": {
       "status": "completed_requests",
-      "verified_records": 1
+      "verified_records": 0
     },
     "zenodo": {
       "status": "completed_requests",
