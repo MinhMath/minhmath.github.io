@@ -4,7 +4,7 @@
 
 **Total citation records:** 29 | **Bibliography verified:** 27 | **Scholar-listed, full text pending:** 2 | **Self citations:** 13 | **Non-self citations:** 16
 
-Collection status: **partial**. Last saved discovery: 2026-11-29T08:54:57+00:00.
+Collection status: **partial**. Last saved discovery: 2026-11-30T10:01:19+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
