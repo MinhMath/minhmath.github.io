@@ -295,6 +295,9 @@ function selectPaperView(id){
   if(related&&papersPanel.nextElementSibling!==paperActions)paperActions.before(papersPanel);
   if(!related&&paperActions.nextElementSibling!==papersPanel)paperActions.after(papersPanel);
   relatedHeading.hidden=!related;
+  for(const result of relatedHeading.querySelectorAll("[data-related-result]")){
+   result.hidden=!related||result.dataset.relatedResult!==id;
+  }
   papersPanel.classList.toggle('showing-related-papers',Boolean(related));
   for(const row of tableBody.children){
    const paperId=row.id.replace(/^(paper|cited)-/,'');

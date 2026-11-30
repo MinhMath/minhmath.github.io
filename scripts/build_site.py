@@ -149,9 +149,20 @@ def papers_table(papers,grouped=True):
 </div>
 <table aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th></tr></thead><tbody id="paper-rows">{paper_rows(papers,grouped)}</tbody></table>'''
 
+FEATURED_FINDINGS = {
+ "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
+ "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
+ "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
+}
+
+def related_results():
+ return '\n'.join(f'<p class="related-result" data-related-result="related-{escape(key)}" hidden>{escape(summary)}</p>' for key,summary in FEATURED_FINDINGS.items())
+
 def papers_panel(papers):
  return f'''<div class="papers-content">
-<div class="related-papers-heading" hidden><h2 tabindex="-1">Related papers</h2></div>
+<div class="related-papers-heading" hidden><h2 tabindex="-1">Related papers</h2>
+{related_results()}
+</div>
 {papers_table(papers)}
 <section class="paper-insights" id="paper-insights" aria-label="Citation history and co-authors" hidden>
  <section class="insight-box" aria-labelledby="coauthors-heading">
@@ -172,11 +183,6 @@ def featured_papers(papers):
   ('length-ratios', 'Can we prescribe ratios between geodesic lengths by changing the surface a little?', ('density',)),
   ('length-multiplicity', 'How many simple closed geodesics can have exactly the same length?', ('DLN', 'SSC')),
  ]
- findings= {
-  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
-  "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
-  "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
- }
  papers_by_id={paper['id']:paper for paper in papers}
  cards=[]
  for key,question,paper_ids in selected:
@@ -186,7 +192,6 @@ def featured_papers(papers):
   paper_ids_attr=escape(' '.join(related))
   cards.append(f'''<article class="featured-paper" aria-labelledby="featured-question-{key}">
     <h3 id="featured-question-{key}">{escape(question)}</h3>
-    <p class="featured-result">{escape(findings[key])}</p>
     <a class="featured-action" href="#related-{key}" data-related-papers="{paper_ids_attr}" aria-controls="papers" aria-expanded="false" aria-describedby="featured-question-{key}">Related papers <span aria-hidden="true">→</span></a>
     <noscript><a class="featured-action" href="#abstract-{escape(related[0])}">Browse papers <span aria-hidden="true">→</span></a></noscript>
    </article>''')
