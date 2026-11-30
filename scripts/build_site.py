@@ -3,6 +3,7 @@
 import html
 import json
 import hashlib
+from datetime import date
 import re
 from shutil import copyfile
 from pathlib import Path
@@ -91,16 +92,54 @@ def header():
  <a class="site-name" href="./"><span class="site-avatar"><img class="site-portrait" src="assets/portrait.png?v={asset_revision('portrait.png')}" width="33" height="41" alt=""></span>Nhat Minh Doan (Đoàn Nhật Minh)</a>
 </header>'''
 
-PAPERS_TABLE = '''<div id="paper-load" class="paper-load" hidden>
+def paper_rows(papers,grouped=True):
+ # The static table is a working fallback. papers.js enhances it when the ledger loads.
+ ledger_path=DOCS/'ledger.json'
+ counts={}
+ if ledger_path.is_file():
+  for citation in json.loads(ledger_path.read_text(encoding='utf-8')).get('citations',[]):
+   if citation.get('verified') or citation.get('listing_confirmed'):
+    key=citation.get('target')
+    counts[key]=counts.get(key,0)+1
+ ordered=sorted(papers,key=lambda p:p.get('display_title',p['title']).casefold())
+ ordered.sort(key=lambda p:p.get('first_online') or '',reverse=True)
+ def punctuate(value):
+  value=str(value or '').strip()
+  return value if not value or value[-1] in '.!?' else value+'.'
+ def row(p):
+  title=punctuate(p.get('display_title',p['title']))
+  byline=', '.join(p.get('authors',[]))
+  venue=punctuate(p.get('venue',''))
+  meta=escape(byline)+(', ' if byline and venue else '')+(f'<em>{escape(venue)}</em>' if venue else '')
+  date_link='—'
+  if p.get('first_online'):
+   try:
+    first=date.fromisoformat(p['first_online'])
+    date_link=external(p.get('first_online_source') or url(p),f'{first.day} {first:%b %Y}')
+   except ValueError:
+    pass
+  count=counts.get(p['id'],0) if ledger_path.is_file() else 0
+  count_text=str(count) if count else '<span class="empty">—</span>'
+  return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy">'
+          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>'
+          f'</div></td><td class="date">{date_link}</td><td class="citation-count">{count_text}</td></tr>')
+ if not grouped:return '\n'.join(row(p) for p in ordered)
+ main=[row(p) for p in ordered if p.get('section')!='other']
+ other=[row(p) for p in ordered if p.get('section')=='other']
+ if other:main+=['<tr class="paper-section"><td colspan="3"><h2>Other writings</h2></td></tr>',*other]
+ return '\n'.join(main)
+
+def papers_table(papers,grouped=True):
+ return f'''<div id="paper-load" class="paper-load" hidden>
  <span id="paper-load-status" role="status"></span>
  <button id="paper-load-retry" type="button" hidden>Try again</button>
 </div>
-<table aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th></tr></thead><tbody id="paper-rows"></tbody></table>'''
+<table aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th></tr></thead><tbody id="paper-rows">{paper_rows(papers,grouped)}</tbody></table>'''
 
-def papers_panel():
+def papers_panel(papers):
  return f'''<div class="papers-content">
 <div class="related-papers-heading" hidden><h2 tabindex="-1">Related papers</h2></div>
-{PAPERS_TABLE}
+{papers_table(papers)}
 <section class="paper-insights" id="paper-insights" aria-label="Citation history and co-authors" hidden>
  <section class="insight-box" aria-labelledby="coauthors-heading">
   <h2 id="coauthors-heading">Co-authors</h2>
@@ -130,6 +169,7 @@ def featured_papers(papers):
   cards.append(f'''<article class="featured-paper" aria-labelledby="featured-question-{key}">
     <h3 id="featured-question-{key}">{escape(question)}</h3>
     <a class="featured-action" href="#related-{key}" data-related-papers="{paper_ids_attr}" aria-controls="papers" aria-expanded="false" aria-describedby="featured-question-{key}">Related papers <span aria-hidden="true">→</span></a>
+    <noscript><a class="featured-action" href="#paper-{escape(related[0])}">Browse papers <span aria-hidden="true">→</span></a></noscript>
    </article>''')
  if not cards:
   return ''
@@ -140,7 +180,7 @@ def featured_papers(papers):
   </div>
  </section>'''
 
-def papers_embed():
+def papers_embed(papers):
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,7 +192,7 @@ def papers_embed():
 <script defer src="assets/papers.js?v={asset_revision('papers.js')}"></script>
 </head><body class="papers-embed"><main class="papers-content">
 <h1 class="paper-list-heading">List of papers</h1>
-{PAPERS_TABLE}
+{papers_table(papers,grouped=False)}
 <div class="totals" id="totals" aria-label="Citation totals"></div>
 </main></body></html>
 '''
@@ -262,6 +302,7 @@ def main():
 <meta property="og:title" content="Nhat Minh Doan (Đoàn Nhật Minh)"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}assets/portrait.png">
 <link rel="stylesheet" href="assets/site.css?v={asset_revision('site.css')}">
 <link rel="stylesheet" href="assets/papers.css?v={asset_revision('papers.css')}">
+<noscript><style>.home-actions,.featured-action[data-related-papers]{{display:none}}#papers:not([open]){{display:block}}#papers>summary{{display:list-item}}</style></noscript>
 <script>if(window.self!==window.top)location.replace('embed.html'+location.search+location.hash);</script>
 <script defer src="assets/site.js?v={asset_revision('site.js')}" data-catalogue="papers.json"></script>
 <script defer src="assets/papers.js?v={asset_revision('papers.js')}"></script>
@@ -295,7 +336,7 @@ def main():
   </div>
   <details class="bio-section" name="bio-section" id="papers">
    <summary>Browse all papers</summary>
-   {papers_panel()}
+   {papers_panel(papers)}
   </details>
   <div class="email-row">
    <details class="email-disclosure" name="bio-section">
@@ -368,7 +409,7 @@ def main():
 </html>
 '''
  (DOCS/'index.html').write_text(content,encoding='utf-8')
- (DOCS/'embed.html').write_text(papers_embed(),encoding='utf-8')
+ (DOCS/'embed.html').write_text(papers_embed(papers),encoding='utf-8')
  for section,label in [('papers','List of papers'),('cv','CV'),('seminars','Online seminars')]:
   directory=DOCS/section
   directory.mkdir(exist_ok=True)
