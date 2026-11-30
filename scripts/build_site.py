@@ -175,7 +175,7 @@ def featured_papers(papers):
  findings= {
   "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
   "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
-  "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. The Markov Uniqueness Conjecture remains open.",
+  "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. This work is motivated by the Markov Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
  }
  papers_by_id={paper['id']:paper for paper in papers}
  cards=[]
