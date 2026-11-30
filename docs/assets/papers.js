@@ -13,17 +13,19 @@ const dateText=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return '—';re
 const newestFirst=(a,b)=>(b.first_online||'').localeCompare(a.first_online||'')||(a.display_title||a.title).localeCompare(b.display_title||b.title);
 const dateLink=p=>p.first_online?link(p.first_online_source||sourceUrl(p),dateText(p.first_online),'title="'+esc(p.first_online_note||'First documented public posting')+'"'):'—';
 const punctuate=value=>{const text=String(value||'').trim();return text&&!/[.!?]$/.test(text)?text+'.':text};
-const abstractDetails=p=>{
+const abstractDetails=(p,paperId='')=>{
  const abstract=p.abstract?.trim();
  if(!abstract)return '';
- const text='<div class="abstract-text">'+esc(abstract)+'</div>';
+ const anchor=paperId?' id="abstract-'+esc(paperId)+'"':'';
+ const text='<div class="abstract-text"'+anchor+'>'+esc(abstract)+'</div>';
  const source=link(p.abstract_source||sourceUrl(p),p.abstract_kind==='summary'?'Abstract summary':'Source');
  const license=p.abstract_license?' · '+link(p.abstract_license,'CC BY 4.0'):'';
  const title=esc(p.display_title||p.title);
+ const permalink=paperId?' · <a class="abstract-permalink" href="https://minhmath.github.io/#abstract-'+encodeURIComponent(paperId)+'" aria-label="Permanent link to abstract: '+title+'">Permalink</a>':'';
  const summary='<summary><span class="abstract-read">Read abstract</span><span class="abstract-hide">Hide abstract</span><span class="visually-hidden"> for '+title+'</span></summary>';
- return '<details class="abstract-details" name="paper-abstract">'+summary+'<div class="detail-content">'+text+'<div class="abstract-source">'+source+license+'</div></div></details>';
+ return '<details class="abstract-details" name="paper-abstract">'+summary+'<div class="detail-content">'+text+'<div class="abstract-source">'+source+license+permalink+'</div></div></details>';
 };
-const bibliography=(p,url,attributes='')=>{
+const bibliography=(p,url,attributes='',paperId='')=>{
  const byline=authors(p.authors);
  const venue=String(p.venue||'').replace(/^HexagonMath\s*[,;:]?\s*/i,'');
  const title=punctuate(p.display_title||p.title);
@@ -32,7 +34,7 @@ const bibliography=(p,url,attributes='')=>{
  const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'');
  return '<div class="paper">'+link(url,title,attributes)+'</div>'
   +'<div class="paper-meta">'+metadata+'</div>'
-  +abstractDetails(p);
+  +abstractDetails(p,paperId);
 };
 
 function citationYear(citation){
@@ -250,7 +252,7 @@ function loadPapers(){
    const count=citations.length;
    const label=count+' citing '+(count===1?'work':'works');
    const control=count?'<button type="button" class="citation-toggle" aria-expanded="false" aria-controls="'+esc(id)+'" aria-label="'+label+'">'+count+'</button>':'<span class="empty">—</span>';
-   const main='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy">'+bibliography(p,paperUrl(p))+'</div></td><td class="date">'+dateLink(p)+'</td><td class="citation-count">'+control+'</td></tr>';
+   const main='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy">'+bibliography(p,paperUrl(p),'',p.id)+'</div></td><td class="date">'+dateLink(p)+'</td><td class="citation-count">'+control+'</td></tr>';
    const list=citations.length?'<tr class="citing-row" id="'+esc(id)+'" hidden><td colspan="3"><ul class="citation-list">'+citations.map(c=>'<li><div class="citing-heading"><div class="paper-copy">'+bibliography(c,sourceUrl(c),'title="'+esc(c.bibliography_status||'Bibliography reference verified')+'"')+'</div><div class="citing-date">'+dateLink(c)+'</div></div></li>').join('')+'</ul></td></tr>':'';
    return main+list;
   };
@@ -258,6 +260,7 @@ function loadPapers(){
    {papers:allPapers.filter(p=>p.section!=='other')},
    {title:'Other writings',papers:allPapers.filter(p=>p.section==='other')}
   ]:[{papers:allPapers}];
+  const previouslyOpen=tableBody.querySelector('tr[id^="paper-"] .abstract-details[open]')?.closest('tr')?.id;
   tableBody.innerHTML=sections.filter(section=>section.papers.length).map(section=>
    (section.title?'<tr class="paper-section"><td colspan="3"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
   ).join('');
@@ -265,7 +268,14 @@ function loadPapers(){
   document.getElementById('totals').innerHTML='<span>Total citations: <strong>'+data.counts.total_citations+'</strong></span>';
   if(citationChart)renderPaperInsights(data);
   paperLoad.hidden=true;
-  if(!papersPanel||papersPanel.open)selectPaperView(paperView);
+  if(!papersPanel||papersPanel.open){
+   selectPaperView(paperView);
+   if(previouslyOpen&&!paperView.startsWith('paper-')){
+    const prior=document.getElementById(previouslyOpen);
+    const details=prior?.querySelector('.abstract-details');
+    if(details&&!prior.classList.contains('unrelated-paper'))details.open=true;
+   }
+  }
  }).catch(()=>{
   requestedPapers=false;
   paperLoadStatus.textContent='Papers could not be loaded.';
@@ -275,6 +285,7 @@ function loadPapers(){
 function selectPaperFromHash(){
  let id;
  try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+ if(id.startsWith('abstract-'))id='paper-'+id.slice('abstract-'.length);
  selectPaperView(id);
 }
 function selectPaperView(id){

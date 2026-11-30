@@ -101,6 +101,7 @@ button.home-primary[aria-expanded="true"] span { transform: rotate(180deg); }
   color: #17364e;
 }
 .featured-paper h3 { margin: 0; font-size: 16px; line-height: 1.25; }
+.featured-result { margin: 10px 0 4px; font-size: 14px; line-height: 1.5; color: #344c5e; }
 .featured-action {
   display: inline-flex;
   align-items: center;

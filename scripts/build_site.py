@@ -92,6 +92,19 @@ def header():
  <a class="site-name" href="./"><span class="site-avatar"><img class="site-portrait" src="assets/portrait.png?v={asset_revision('portrait.png')}" width="33" height="41" alt=""></span>Nhat Minh Doan (Đoàn Nhật Minh)</a>
 </header>'''
 
+def static_abstract(p):
+ abstract=(p.get('abstract') or '').strip()
+ if not abstract:return ''
+ paper_id=escape(p['id'])
+ title=escape(p.get('display_title',p['title']))
+ source=external(p.get('abstract_source') or url(p),'Abstract summary' if p.get('abstract_kind')=='summary' else 'Source')
+ if p.get('abstract_license'):source+=' · '+external(p['abstract_license'],'CC BY 4.0')
+ permalink=f'<a href="{BASE}#abstract-{paper_id}" class="abstract-permalink" aria-label="Permanent link to abstract: {title}">Permalink</a>'
+ return (f'<details class="abstract-details" name="paper-abstract"><summary><span class="abstract-read">Read abstract</span>'
+         f'<span class="abstract-hide">Hide abstract</span><span class="visually-hidden"> for {title}</span></summary>'
+         f'<div class="detail-content"><div class="abstract-text" id="abstract-{paper_id}">{escape(abstract)}</div>'
+         f'<div class="abstract-source">{source} · {permalink}</div></div></details>')
+
 def paper_rows(papers,grouped=True):
  # The static table is a working fallback. papers.js enhances it when the ledger loads.
  ledger_path=DOCS/'ledger.json'
@@ -121,7 +134,7 @@ def paper_rows(papers,grouped=True):
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
   count_text=str(count) if count else '<span class="empty">—</span>'
   return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy">'
-          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>'
+          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{static_abstract(p)}'
           f'</div></td><td class="date">{date_link}</td><td class="citation-count">{count_text}</td></tr>')
  if not grouped:return '\n'.join(row(p) for p in ordered)
  main=[row(p) for p in ordered if p.get('section')!='other']
@@ -159,6 +172,11 @@ def featured_papers(papers):
   ('length-ratios', 'Can we prescribe ratios between geodesic lengths by changing the surface a little?', ('density',)),
   ('length-multiplicity', 'How many simple closed geodesics can have exactly the same length?', ('DLN', 'SSC')),
  ]
+ findings= {
+  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
+  "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
+  "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. The Markov Uniqueness Conjecture remains open.",
+ }
  papers_by_id={paper['id']:paper for paper in papers}
  cards=[]
  for key,question,paper_ids in selected:
@@ -168,8 +186,9 @@ def featured_papers(papers):
   paper_ids_attr=escape(' '.join(related))
   cards.append(f'''<article class="featured-paper" aria-labelledby="featured-question-{key}">
     <h3 id="featured-question-{key}">{escape(question)}</h3>
+    <p class="featured-result">{escape(findings[key])}</p>
     <a class="featured-action" href="#related-{key}" data-related-papers="{paper_ids_attr}" aria-controls="papers" aria-expanded="false" aria-describedby="featured-question-{key}">Related papers <span aria-hidden="true">→</span></a>
-    <noscript><a class="featured-action" href="#paper-{escape(related[0])}">Browse papers <span aria-hidden="true">→</span></a></noscript>
+    <noscript><a class="featured-action" href="#abstract-{escape(related[0])}">Browse papers <span aria-hidden="true">→</span></a></noscript>
    </article>''')
  if not cards:
   return ''
