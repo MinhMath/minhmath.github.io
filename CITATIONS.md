@@ -4,7 +4,7 @@
 
 **Total citation records:** 29 | **Bibliography verified:** 27 | **Scholar-listed, full text pending:** 2 | **Self citations:** 13 | **Non-self citations:** 16
 
-Collection status: **partial**. Last saved discovery: 2026-11-30T10:01:19+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-01T17:33:30+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -54,7 +54,7 @@ Collection status: **partial**. Last saved discovery: 2026-11-30T10:01:19+00:00.
 
 ### Almost all simple lengths are unique up to isometry
 
-- [Almost all k-Markov numbers are unique](https://hexagonmath.org/2611.00216v2) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
+- [Almost all k-Markov numbers are unique](https://hexagonmath.org/2611.00216v3) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
   Reference excerpt: N. M. Doan, Almost all simple lengths are unique up to isometry , preprint (2026), Hexagon:2610.00298v1 (https://hexagonmath.org/2610.00298v1). hexagon
 
 ### Some arithmetic aspects of ortho-integral surfaces
