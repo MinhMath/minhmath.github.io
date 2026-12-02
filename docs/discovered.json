@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T17:33:30+00:00",
+  "generated_utc": "2026-12-02T22:52:20+00:00",
   "collection_status": "partial",
   "sources": {
     "publisher_bibliographies": {
@@ -14,7 +14,7 @@
     },
     "zenodo_authors": {
       "status": "completed_requests",
-      "records_checked": 0,
+      "records_checked": 2,
       "verified_records": 0
     },
     "openalex": {
@@ -24,12 +24,12 @@
     },
     "openalex_fulltext": {
       "papers_attempted": 13,
-      "new_records": 14,
+      "new_records": 15,
       "status": "completed_requests"
     },
     "semantic": {
-      "papers_attempted": 5,
-      "new_records": 2,
+      "papers_attempted": 1,
+      "new_records": 0,
       "status": "deferred_after_error"
     },
     "opencitations": {
@@ -39,10 +39,10 @@
     },
     "hexagon": {
       "status": "completed_requests",
-      "verified_records": 1
+      "verified_records": 0
     },
     "zenodo": {
-      "status": "completed_requests",
+      "status": "partial",
       "verified_records": 0
     }
   },
@@ -75,7 +75,8 @@
   ],
   "errors": [
     "api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run",
-    "PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080"
+    "PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080",
+    "zenodo.org: HTTP 429; remaining requests to this host deferred until the next run"
   ],
   "warning": "Search matches and indexed edges remain candidates until a bibliography is checked. Partial or failed coverage is not evidence of zero citations."
 }
