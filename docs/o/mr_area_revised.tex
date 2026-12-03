@@ -1052,15 +1052,17 @@ $m(X)m^*(X)$, extending the torus interpretation
 in Proposition~\ref{prop:thurston-counting}.
 This motivates studying the extrema
 and Morse properties of $m$, $m^*$, and $mm^*$.
+
+
 \paragraph{Organization of the paper.}
-Sections~\ref{sec:coordinates} and~\ref{sec:shared-estimates}
-develop the coordinates and preliminary estimates.
-Sections~\ref{sec:large-systole} and~\ref{sec:short-systole}
-establish the area comparisons for large and short systoles, respectively.
-Section~\ref{sec:completion} concludes the proof of
-Theorem~\ref{thm:global-area}, establishes nondegeneracy of the modular
-minimum, and proves Theorem~\ref{thm:quantitative-area}.
-The appendix contains the numerical verifications.
+Section~\ref{sec:coordinates} introduces trace coordinates,
+the Farey area expansion, and symmetry at the modular point.
+Section~\ref{sec:shared-estimates} develops the estimates
+needed for the area comparisons in
+Sections~\ref{sec:large-systole} and~\ref{sec:short-systole}.
+Section~\ref{sec:completion} completes the proofs of the main
+theorems and establishes the nondegeneracy of the modular minimum.
+The appendix provides the numerical verifications.
 
 \paragraph{Acknowledgements.}
 We thank Greg McShane and Igor Rivin for their influential work.
@@ -1086,8 +1088,10 @@ full responsibility for the final manuscript.
 \section{Preliminaries}
 \label{sec:coordinates}
 
-This section introduces the notations, coordinates, area formulas,
-and differential tools used in the proof.
+We recall trace coordinates and Markoff reduction, establish
+the exact Farey area expansion, and explain how cyclic symmetry
+constrains the derivatives of the area functions at the modular point.
+
 \subsection{Trace coordinates and reduction}
 Oriented essential simple closed curves on the once-punctured torus $S$ correspond to nonzero primitive classes
 in $H_1(S;\Z)$.
@@ -1407,8 +1411,12 @@ In particular, $\A_K(3,3)=\A_K(\Xmod)$.
 
 \subsection{Derivatives and symmetry at the modular point}
 \label{sec:differential-tools}
-We recall the gradient and Hessian and explain how cyclic symmetry
-constrains them at the modular point.
+
+We recall the differential tools used to estimate area changes
+and show that cyclic symmetry determines the form of the Hessian
+and forces the first derivatives to vanish at the modular point.
+
+
 \paragraph{Gradient and Hessian.}
 For a twice continuously differentiable function $G(x,y)$, recall that
 $$
@@ -1642,17 +1650,24 @@ $ as desired.
 \section{Farey polygon estimates}
 \label{sec:shared-estimates}
 
-To apply \eqref{eq:area-comparison-split}, we estimate the added
-areas $S_X(u,v)$, give the polygon's area formula, and estimate the modular
-area and its omitted terms. We then compute the Taylor coefficients,
-control the remainder, and obtain polygon bounds near the modular point.
+We develop the estimates needed for the area comparisons in
+Sections~\ref{sec:large-systole} and~\ref{sec:short-systole}.
+We first study the length deficit and the added-area function
+associated with a Farey insertion. We then derive an explicit
+formula for $\A_6$, bound the modular area, and use logarithmic
+coordinates and complex analysis to estimate the Taylor
+coefficients and remainder of $\A_6$ at the modular point.
 
 
 \subsection{Length and added-area estimates}
 \label{sec:local}
-The area gain in \eqref{eq:area-gain} involves the lengths of both
-parents and their child. To estimate the terms of the Farey area
-expansion, we eliminate the child length using the Markoff equation.
+
+Using the Markoff equation, we express the child length
+and the area added by a Farey insertion in terms of the
+two parent lengths. We then establish their relevant
+convexity properties and bound the length deficit and its
+first derivatives.
+
 For an edge with endpoint traces $x_u,x_v$, the two opposite traces
 are the roots of
 \begin{equation}
@@ -1938,11 +1953,12 @@ $-\delta_i=G_i/G_s<(25/18)\delta<20e^{-L_u-L_v}$.
 \end{proof}
 
 
-\subsection{The finite polygon and its area formula}
+\subsection{The area formula for $P_6$}
 \label{sec:finite}
 
-We give an explicit area formula for the polygon $P_6$ used
-when $\sys(X)\geq7/5$.
+We express $\A_6$ explicitly in terms of the initial traces
+$(x,y,z)$ using the Farey subdivision.
+
 A trace $T>2$ determines the geodesic length
 $$
 L(T)=2\log\frac{T+\sqrt{T^2-4}}2.
@@ -2088,11 +2104,14 @@ Each group contains six triangles.
 The trace labels are shown for the first group.}
 \label{fig:p6-six-permutations}
 \end{figure}
-\subsection{The modular area and its omitted terms}
+
+\subsection{An upper bound for the modular area}
 \label{sec:modular-area}
 
-We bound the omitted area at the modular torus and obtain the upper
-bound for $\A(\Xmod)$ used in Section~\ref{sec:short-systole}.
+We estimate the omitted area $(\A-\A_6)(\Xmod)$ and combine
+it with the explicit formula for $\A_6(\Xmod)$ to obtain
+the upper bound for $\A(\Xmod)$ needed in
+Section~\ref{sec:short-systole}.
 
 \begin{lemma}
 \label{lem:small-modular-remainder}
@@ -2158,19 +2177,17 @@ Lemma~\ref{lem:small-modular-remainder} therefore gives
 \subsection{Taylor expansion of the polygon area}
 \label{sec:taylor-expansion}
 
-To organize the Taylor terms of $\A_6$ near the modular point
-and estimate the remainder, we use the logarithmic coordinates
+To exploit permutation symmetry in the Taylor expansion of
+$\A_6$ at the modular point, we introduce the logarithmic coordinates
 $$
 (u,v,w):=(\log x,\log y,\log z)
 -\frac{\log(xyz)}3(1,1,1).
 $$
-Then $u+v+w=0$, and the modular triple $(3,3,3)$ corresponds to
-$(u,v,w)=(0,0,0)$. These coordinates are linearly related to the shear coordinates
-discussed in Bonahon's lecture \cite{Bonahon2018}. We retain $(u,v,w)$ because permutations of the traces simply
-permute these coordinates. Consequently, each homogeneous Taylor
-term of the polygon area $\A_6$ is symmetric in $u,v,w$, simplifying
-the coefficient and remainder estimates below.
-The Markoff equation gives
+Then $u+v+w=0$, and the modular triple $(3,3,3)$ corresponds
+to the origin. These coordinates are linearly related to the
+shear coordinates discussed in \cite{Bonahon2018}.
+Permuting the traces simply permutes $u,v,w$, so every
+homogeneous Taylor term of $\A_6$ is symmetric. The Markoff equation gives
 \begin{equation}
 \label{eq:shape-trace-parametrization}
 (x,y,z)=(e^{2u}+e^{2v}+e^{2w})(e^u,e^v,e^w).
@@ -2197,7 +2214,9 @@ polynomial, hence by the fundamental theorem of symmetric polynomials
 each homogeneous Taylor term is a polynomial in
 $u+v+w$, $uv+vw+wu$, and $uvw$.
 Put $p_3=u^3+v^3+w^3$. Since $u+v+w=0$,
-$uv+vw+wu=-p_2/2$ and $uvw=p_3/3$, only $p_2,p_3$ are needed. Near the modular point, write
+$uv+vw+wu=-p_2/2$ and $uvw=p_3/3$, only $p_2,p_3$ are needed.
+Moreover, the symmetric linear term vanishes since $u+v+w=0$.
+Thus, near the modular point, we have
 \begin{equation}
 \label{eq:homogeneous-area-expansion}
 \A_6(u,v,w)=\A_6(\Xmod)+\sum_{n=2}^{\infty}H_n(u,v,w),
@@ -2213,7 +2232,7 @@ The Taylor expansion through degree eight has the form
 &+c_{7,0}p_2^2p_3+c_{8,0}p_2^4+c_{8,1}p_2p_3^2+R_9,
 \end{aligned}
 \end{equation}
-where $R_9$ contains the terms of degree at least nine.
+where $R_9$ contains the terms of degree at least nine. 
 \begin{lemma}[Four directions determine the coefficients]
 \label{lem:four-directions}
 For $2\leq n\leq19$, let $\epsilon$ be zero for even $n$ and one for
@@ -2288,19 +2307,17 @@ through degree nineteen. In particular,
 \label{eq:quadratic-area-coefficient}
 c_{2,0}>\frac{23}{200}.
 \end{equation}
+
 \subsection{Complex extension and Taylor remainder bounds}
 \label{sec:larger-neighborhood}
 
-To control the uncomputed Taylor terms of $\A_6$, we extend
+To control the Taylor terms of $\A_6$ beyond degree nineteen, we extend
 \eqref{eq:height-six-polygon-area} to complex values of $t$
 along each line through the modular point in logarithmic coordinates.
-We first bound the lengths away from zero, then bound the average
-of $|\A_6|^2$ on the circle $|t|=3/8$.
-Proposition~\ref{prop:polygon-taylor-remainder} turns this average
-bound into a Taylor remainder estimate.
-We apply it with $N=20$, together with explicit bounds for degrees
-nine through nineteen, in Proposition~\ref{thm:global-taylor-remainder}
-for the comparison when $\sys(X)\geq7/5$.
+We then bound the average
+of $|\A_6|^2$ on the circle $|t|=3/8$ and use Parseval's
+identity to estimate the Taylor remainder. The resulting bound will be used in
+Proposition~\ref{thm:global-taylor-remainder}.
 
 \begin{lemma}[Two elementary analytic estimates]
 \label{lem:elementary-complex}
@@ -2683,20 +2700,20 @@ $$
 \section{Area comparison for systole at least \texorpdfstring{$7/5$}{7/5}}
 \label{sec:large-systole}
 
-Let $(x,y,z)$ be a reduced trace triple as in
-\eqref{eq:Reduceness}, with $\sys(X)=2\arccosh(x/2)\geq7/5$.
-We estimate both terms in \eqref{eq:area-comparison-split}.
-Let $T_8$ be the sum of the Taylor terms of degrees two through
-eight in \eqref{eq:degree-eight-expansion}, so that
+Let $(x,y,z)$ be a reduced trace triple with
+$\sys(X)=2\arccosh(x/2)\geq7/5$.
+To apply \eqref{eq:area-comparison-split}, we show that
+the increase in polygon area dominates the possible decrease
+in omitted area. Let $T_8$ be the sum of the Taylor terms of degrees two
+through eight in \eqref{eq:degree-eight-expansion}, so that
 \begin{equation}
 \label{eq:polynomial-remainder-split}
 \A_6(X)-\A_6(\Xmod)=T_8+R_9.
 \end{equation}
-We first estimate $R_9$ and $T_8$, then control the possible
-decrease in the omitted area. Combining these estimates gives
-\eqref{eq:large-systole-comparison}.
+We bound $R_9$ from above in absolute value and $T_8$
+from below, then estimate the change in omitted area.
 
-\subsection{The Taylor remainder}
+\subsection{Bounds for the remainder $R_9$}
 \label{sec:global-remainder-completion}
 
 For the logarithmic coordinates $(u,v,w)$ in
@@ -2768,8 +2785,9 @@ Adding the finite-sum and tail bounds proves the theorem.
 
 \subsection{The degree-eight Taylor polynomial}
 \label{sec:invariant-reduction}
-Reducedness and $\sys(X)\geq7/5$ give bounds for $p_2$,
-$p_3/p_2$, and $t$. We use these bounds to estimate $T_8$
+We now combine Lemma~\ref{lem:reduced-invariants}
+with the coefficient bounds in
+\eqref{eq:taylor-coefficient-bounds} to estimate $T_8$
 from below.
 
 \begin{lemma}[Bounds on the reduced region]
@@ -2879,12 +2897,15 @@ $$
 The quadratic decreases on $[0,441/3200]$, and its value
 at the right endpoint exceeds $2/25$.
 \end{proof}
+
 \subsection{Change in the omitted area}
 \label{sec:omitted-area}
-An increase in polygon area gives an increase in the full area
-provided the omitted area does not decrease too much.
-We now bound this possible decrease from its value at the
-modular torus.
+
+To pass from the polygon comparison to the full area
+comparison, we must control the possible decrease in
+the omitted area. The following estimate holds throughout
+the reduced region, without any restriction on the systole.
+
 \begin{proposition}
 \label{prop:omitted-area-comparison}
 If $X$ has reduced logarithmic coordinates $(u,v,w)$, then
@@ -2977,6 +2998,13 @@ uses the larger trace root in \eqref{eq:2trace}.
 $0\leq s\leq1$, shown in $(x,y)$ trace coordinates.}
 \label{fig:path}
 \end{figure}
+
+The idea is to compare each omitted area term with its
+tangent line at the modular point. We first bound the
+length remainders, then use convexity of the added-area
+function to bound the area remainders from below.
+When summed over a finite Farey expansion, the linear
+terms cancel by cyclic symmetry.
 
 \medskip
 \noindent\textit{Step 1: Upper bounds for the length remainders.}
@@ -3230,13 +3258,11 @@ Together with Proposition~\ref{prop:omitted-area-comparison},
 \section{Area comparison for systole less than \texorpdfstring{$7/5$}{7/5}}
 \label{sec:short-systole}
 
-For $\sys(X)<7/5$, we bound $\A(X)$ from below using an inscribed polygon constructed by twisting a curve about a systole. The fan trace formula below follows from Bowditch's analysis of
-Markoff maps \cite[Section~5]{Bowditch}; see also
-\cite[proof of Lemma~4.4]{ParkerParkkonen1998} and
-\cite[Section~3, equation~(24)]{HuTanZhang2015}.
-The same computation is used in \cite{DLN} to study the corners
-of the stable-norm ball.
-We include a short proof for completeness.
+For $\sys(X)<7/5$, we bound $\A(X)$ from below using
+an inscribed polygon whose vertices correspond to curves
+obtained by twisting about a systole.
+The same construction will be used in
+Section~\ref{sec:completion} to derive the cusp expansion.
 
 Let $\gamma$ be an oriented simple closed geodesic of length $2a$,
 and let $p_l,p_r$ be the orthogonal projections of the cusp onto
@@ -3246,7 +3272,11 @@ $$
 \tau=\frac{d}{2a}\in[0,1),
 $$
 where $d$ is the distance from $p_l$ to $p_r$ along the positive
-orientation of $\gamma$, taken modulo $2a$.
+orientation of $\gamma$, taken modulo $2a$. The following formula connects this geometric parameter with
+the fan recurrence studied in
+\cite[Section~3]{Bowditch} and
+\cite[Equation~(24)]{HuTanZhang2015}. The same computation is used in \cite{DLN} to study
+the corners of the stable-norm ball.
 
 \begin{lemma}[Trace formula for a fan]
 \label{lem:balanced-fan}
@@ -3263,26 +3293,21 @@ $$
 \begin{proof}
 The Fenchel--Nielsen matrix representation
 \cite[Section~1 and proof of Proposition~2.1]{ParkerParkkonen1998}
-gives, for any Farey neighbor $\gamma'$,
-$x_{\gamma'+n\gamma}=Ae^{na}+Be^{-na}$, where
-$A=\coth a e^{s/2}$, $B=\coth a e^{-s/2}$, and
-$s=\log(A/B)$ is the signed twist distance relative to the
-reference curve $\gamma'$, with the sign convention of the fan.
+gives $x_{\gamma'+n\gamma}
+=Ae^{na}+Be^{-na}$, where
+$A=\coth a e^{s/2}$, $B=\coth a e^{-s/2}$, and $s=\log(A/B)$ is the signed twist distance relative to
+the reference curve $\gamma'$.
 The common perpendicular between the two boundaries of the cut
 surface and the perpendicular rays from the cusp have antipodal
-feet on each boundary, by the decomposition into two congruent
-right-angled hexagons with an ideal vertex.
-Thus $s\equiv\pm d\pmod{2a}$. Reversing
-$\gamma'$ changes $s$ to $-s$, while replacing $\gamma'$ by
-$\gamma'+k\gamma$ changes $s$ to $s+2ka$.
+feet on each boundary. Thus $s\equiv\pm d\pmod{2a}$. Reversing $\gamma'$ changes $s$ to $-s$, while replacing
+$\gamma'$ by $\gamma'+k\gamma$ changes $s$ to $s+2ka$.
 We may therefore choose $\gamma'$ so that $s=d=2a\tau$,
 giving the desired formula.
 \end{proof}
 
 To construct the inscribed polygon, let $\gamma$ be the homology class of an
 oriented systole, so $2a=\sys(X)$, let $\tau$ be its relative twist number,
-and choose $\gamma'$ as in Lemma~\ref{lem:balanced-fan}.
-The classes $\gamma'+n\gamma$ form the
+and choose $\gamma'$ as in Lemma~\ref{lem:balanced-fan}. The classes $\gamma'+n\gamma$ form the
 fan based at $\gamma$, as in Subsection~\ref{sec:finite}.
 Write $L_n=\|\gamma'+n\gamma\|_X$ and
 $v_n=(\gamma'+n\gamma)/L_n$.
@@ -3359,7 +3384,12 @@ $$
 with indices taken modulo $7$. By Lemma~\ref{lem:balanced-fan} and the evenness of $\cosh$,
 $\mathcal A_{a,\tau}=\mathcal A_{a,1-\tau}$, since replacing $\tau$
 by $1-\tau$ interchanges $L_n$ and $L_{-n-1}$. It therefore suffices
-to bound $\mathcal A_{a,\tau}$ for $0\leq\tau\leq1/2$. Since $L_{-3},L_2\leq l_a(3a)$,  $$\mathcal A_{a,\tau}> \frac{1}{\lambda_0\lambda_1}+\frac{1}{\lambda_6\lambda_0}\ge \frac{1}{a l_a(3a)}.$$
+to bound $\mathcal A_{a,\tau}$ for $0\leq\tau\leq1/2$.
+Since $L_{-3},L_2\leq l_a(3a)$,
+$$
+\mathcal A_{a,\tau}>\frac{1}{\lambda_0\lambda_1}+\frac{1}{\lambda_6\lambda_0}
+\geq\frac{1}{a l_a(3a)}.
+$$
 If $a\leq9/40$,
 then $\coth a>1/a\geq40/9>\cosh 1$, so $l_a(0)>2$.
 Differentiating \eqref{eq:fan-length-function} gives
@@ -3411,6 +3441,12 @@ Proposition~\ref{prop:modular-upper-new} gives, for $\sys(X)<7/5$,
 
 \section{Proofs of the main theorems}
 \label{sec:completion}
+
+We combine the two regional area comparisons to prove
+Theorem~\ref{thm:global-area}. We then establish the
+quadratic behavior of $\A$ near the modular point and
+its asymptotic behavior at the cusp, which together yield
+Theorem~\ref{thm:quantitative-area}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:global-area}]
 If $X$ is nonmodular, then $p_2>0$, so the two regional comparisons
@@ -3467,9 +3503,10 @@ definite on a sufficiently small disk centered at $(3,3)$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:quantitative-area}]
 \emph{Cusp expansion.}
-Use the fan of Section~\ref{sec:short-systole}, with $s_X=2a$, and put
-$b=\log\coth a$. We first study the limit as $a\to0$; all estimates
-in this part are uniform in the twist. Let $\A_{\mathrm{fan}}$
+Use the fan of Section~\ref{sec:short-systole}, with $s_X=2a$ and
+relative twist number $\tau\in[0,1)$. Put $b=\log\coth a$.
+We first study the limit as $a\to0$; all estimates in this part
+are uniform in $\tau$. Let $\A_{\mathrm{fan}}$
 be the limit of the areas of the nested fan polygons, and let
 $\widetilde l_a$ be the piecewise linear interpolation of $l_a$
 at the points $(n+\tau)a$. The edges incident to the systole
@@ -3945,11 +3982,11 @@ in \emph{Harmonic Analysis and Convexity},
 De Gruyter, 2023, 163--223,
 \url{https://arxiv.org/abs/2301.06131}.
 
-
 \bibitem[Gas26]{Gaster2026}
 J. Gaster,
 Twist numbers on hyperbolic one-holed tori,
-\emph{Int. Math. Res. Not. IMRN} \textbf{2026} (2026), no. 3, rnag003,
+\emph{International Mathematics Research Notices}
+\textbf{2026}, no.~3, rnag003,
 \url{https://doi.org/10.1093/imrn/rnag003}.
 
 \bibitem[Gol09]{GoldmanTrace}
