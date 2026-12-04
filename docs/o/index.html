@@ -87,6 +87,13 @@
     .copy-status:empty {
       margin: 0;
     }
+    nav[aria-label="Sections"] { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.5rem 0; }
+    nav[aria-label="Sections"] a { border:1px solid #dce1e6; border-radius:.4rem; padding:.65rem .9rem; color:#174775; text-decoration:none; }
+    nav[aria-label="Sections"] a[aria-current="page"] { background:#174775; color:white; }
+    main > section { display:none; }
+    main > section:target { display:block; }
+    main:not(:has(> section:target)) > #area { display:block; }
+    main:has(> section:target) > section:not(:target) { display:none; }
   </style>
   <script>
     window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}};
@@ -109,7 +116,7 @@
     </ol>
     <noscript><p>Enable JavaScript to copy LaTeX.</p></noscript>
     </section>
-    <section id="bs" style="border-top:1px solid #dce1e6;margin-top:2rem">
+    <section id="bs">
       <h2>Benjamini–Schramm convergence and the Mirzakhani function</h2>
       <time datetime="2026-12-04">4 December 2026</time>
       <p><strong>Research ideas and open questions.</strong> Consider complete oriented hyperbolic surfaces of varying topological type. A finite-area surface $X$ defines a probability measure $\nu_X$ on pointed isometry classes by choosing a basepoint according to normalized area. Benjamini–Schramm convergence is weak convergence of these measures. For closed surfaces $X_g$ of genus $g$, convergence to the hyperbolic plane is equivalent to
@@ -208,7 +215,7 @@
       <p><em>Status (4 December 2026):</em> proposed research questions and elementary reductions; novelty in the literature and the required uniform estimates remain unverified.</p>
     </section>
 
-    <section id="bridgeman" style="border-top:1px solid #dce1e6;margin-top:2rem">
+    <section id="bridgeman">
       <h2>Bridgeman's identity and Fisher information geometry</h2>
       <time datetime="2026-12-04">4 December 2026</time>
       <p>Fix a compact oriented hyperbolic surface with nonempty totally geodesic boundary and negative Euler characteristic. Work on marked Teichmüller space, allowing boundary lengths to vary. Use unoriented essential orthogeodesic classes $\alpha$. Bridgeman's identity, in this convention, reads
@@ -247,6 +254,20 @@
     </section>
   </main>
   <script>
+    function showSection() {
+      const sections = [...document.querySelectorAll('main > section')];
+      const target = document.getElementById(location.hash.slice(1));
+      const active = sections.find(s => s === target || s.contains(target)) || sections[0];
+      for (const s of sections) s.style.display = s === active ? 'block' : 'none';
+      for (const a of document.querySelectorAll('nav[aria-label="Sections"] a')) {
+        if (a.hash === '#' + active.id) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      }
+      if (target === active) window.scrollTo(0, 0);
+      else if (target) target.scrollIntoView();
+    }
+    window.addEventListener('hashchange', showSection);
+    showSection();
     for (const button of document.querySelectorAll("button[data-source]")) {
       const status = button.closest("li").querySelector('[role="status"]');
       let source;
