@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fisher information geometry of the orthospectrum</title>
+<style>body{max-width:48rem;margin:2rem auto;padding:0 1.2rem;font:1.08rem/1.65 Georgia,serif;color:#17212b}h1{line-height:1.2}h2{margin-top:2rem}a{color:#174775}.status{font: .9rem/1.5 system-ui,sans-serif;border-bottom:1px solid #ccc;padding-bottom:1rem}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body>
+<p><a href="./#bridgeman">Back to research notes</a></p>
+<h1>Fisher information geometry of the orthospectrum</h1>
+<p class="status">Research manuscript, 4 December 2026. Preliminary draft; independent verification and literature review pending.</p>
+<h2>Abstract</h2><p>Bridgeman's dilogarithm identity defines a probability distribution on the marked orthospectrum of a compact hyperbolic surface with geodesic boundary. We construct its Fisher information tensor and prove that it is a positive definite real analytic metric on marked Teichmüller space. The associated square-root embedding gives a bounded extrinsic metric. We establish obstructions to intrinsic Cauchy convergence under boundary collapse and escaping marking orbits.</p>
+<h2>1. Introduction</h2><p>Let $S$ be a compact connected oriented surface with nonempty boundary and negative Euler characteristic. Let $\mathcal T(S)$ denote marked hyperbolic structures with variable positive geodesic boundary lengths, with markings taken up to isotopy allowing motion along boundary components. Let $\mathcal O$ be the unoriented essential relative homotopy classes of arcs, with endpoints free on their boundary components. Write $\ell_\alpha(X)$ for the length of the perpendicular representative. Bridgeman's identity [1] gives</p>
+\[
+\sum_{\alpha\in\mathcal O} f(\ell_\alpha(X))=C,\qquad
+f(t)=\mathcal L(\operatorname{sech}^2(t/2)),\qquad C=-\pi^2\chi(S)/2.
+\]
+<p>Here $\mathcal L$ is the Rogers dilogarithm. Set $p_\alpha=f(\ell_\alpha)/C$. The family of probability distributions determines the Fisher tensor in the usual sense of information geometry [2].</p>
+<p><strong>Theorem 1.</strong> The tensor
+\[
+G_X(v,w)=C^{-1}\sum_\alpha
+\frac{f'(\ell_\alpha)^2}{f(\ell_\alpha)}
+d\ell_\alpha(v)d\ell_\alpha(w)
+\]
+is a real analytic Riemannian metric invariant under the mapping class group.</p>
+<p><strong>Theorem 2.</strong> The square-root probability map is a topological embedding. Its spherical distance is bounded by $\pi$ and is dominated by the intrinsic Fisher distance. Any path along which every boundary length tends to zero has infinite Fisher length. If a mapping class has infinite orbits on all essential arc classes, its forward orbit has no Fisher-Cauchy subsequence.</p>
+<h2>2. Analyticity</h2>
+<p><strong>Lemma 2.1.</strong> Near any $X_0$, all orthogeodesic lengths have holomorphic extensions $L_\alpha$ to a common complex coordinate neighborhood. For every $\varepsilon&gt;0$ this neighborhood can be chosen so that
+\[
+|L_\alpha(z)-\ell_\alpha(X_0)|\leq\varepsilon\ell_\alpha(X_0).
+\]</p>
+<p><em>Proof.</em> Double $S$ along its boundary. The doubling map is real analytic in Fenchel–Nielsen coordinates, and each perpendicular arc doubles to a closed geodesic of twice its length. Locally complexify the doubling map into quasi-Fuchsian space. In a simply connected coordinate ball, the expanding eigenvalue of each loxodromic element admits a holomorphic logarithm; choose the complex length branch positive real at the center. Its real part remains positive. For a complex line through the center, write $h$ for this length and $a=h(0)&gt;0$. The function $(h-a)/(h+a)$ takes values in the unit disk and vanishes at the center. Schwarz's lemma on a disk of radius $r$ gives $|h(z)-a|\leq 2a|z|/(r-|z|)$. The bound is independent of the conjugacy class. Restrict the complexified doubling map to a sufficiently small neighborhood and divide lengths by two. This proves the lemma. Cauchy estimates on a smaller neighborhood bound every fixed-order derivative by a constant times $\ell_\alpha(X_0)$. ∎</p>
+<p><em>Proof of Theorem 1.</em> Put $q=4e^{-L}/(1+e^{-L})^2$. For large complex $L$ in the region of Lemma 2.1 use the logarithm $\log q=\log4-L-2\log(1+e^{-L})$. The defining power series of the dilogarithm gives
+\[
+f(L)=2Le^{-L}(1+O(|L|^{-1})),\qquad
+f'(L)=-2Le^{-L}(1+O(|L|^{-1})).
+\]
+Thus $f$ has no zeros there and $|f'^2/f|\leq K(1+|L|)e^{-\Re L}$. Finitely many short labels can be handled by shrinking the neighborhood. The critical exponent $\delta$ of the convex cocompact Fuchsian group of $X_0$ is strictly less than one. For each boundary double coset, translate the two perpendicular endpoints into fixed fundamental intervals on the boundary axes. The corresponding orbit displacement differs from the perpendicular length by at most a uniform constant (there are finitely many boundary pairs). Hence $\sum_\alpha e^{-s\ell_\alpha(X_0)}$ converges for $s&gt;\delta$ by the orbital Poincaré series. Choosing $1-\varepsilon&gt;s&gt;\delta$, the complex Fisher coefficients are normally convergent by comparison with
+\[
+K\sum_\alpha(1+\ell_\alpha(X_0))^3e^{-(1-\varepsilon)\ell_\alpha(X_0)}.
+\]
+Their restrictions are real analytic. A maximal disjoint arc system cuts the surface into right-angled hexagons; the alternating arc lengths determine each hexagon smoothly and give local coordinates. Since $f'(t)&lt;0$ for $t&gt;0$, the finite subsum over this system is positive definite. Equivariance under permutations of arc labels proves invariance. ∎</p>
+<h2>3. Extrinsic geometry and degeneration</h2>
+<p><em>Proof of Theorem 2.</em> Define $\Psi(X)=2(\sqrt{p_\alpha(X)})_\alpha$. Its image lies on the radius-two sphere of $\ell^2(\mathcal O)$ in the positive orthant. Its differential pulls back the Hilbert inner product to $G$. Coordinatewise convergence of probabilities at a surface implies convergence in total variation because all masses equal one (the discrete Scheffé lemma); the inequality $(\sqrt a-\sqrt b)^2\leq|a-b|$ gives strong convergence. Conversely, strong convergence to $\Psi(X)$ implies convergence of the finite hexagon coordinates by strict monotonicity of $f$. Thus $\Psi$ is a topological embedding and
+\[
+d_{\rm ext}(X,Y)=2\arccos\sum_\alpha\sqrt{p_\alpha(X)p_\alpha(Y)}
+\]
+is a metric bounded by $\pi$ and dominated by intrinsic path length.</p>
+<p>Every intrinsic Cauchy sequence has a strong square-root limit of norm two. If all boundary lengths tend to zero, the boundary collar lemma implies that every fixed essential orthogeodesic length tends to infinity. Every fixed probability therefore tends to zero, contradicting strong convergence to a vector of norm two. A finite-length path would be Cauchy at its endpoint, so its length must be infinite.</p>
+<p>For a mapping class $\varphi$ with infinite orbits on all arc labels, equivariance gives $p_\alpha(\varphi^n X)=p_{\varphi^{-n}\alpha}(X)\to0$ by summability. The same argument excludes any intrinsic Cauchy subsequence. In fact $\Psi(\varphi^n X)$ converges weakly to zero, so $d_{\rm ext}(X,\varphi^n X)\to\pi$. This does not establish divergence of intrinsic distance. ∎</p>
+<h2>4. Open problems</h2><p>Classify the intrinsic completion, including interior pinching and unbounded boundary lengths. Determine curvature and compare the restriction to fixed boundary lengths with Weil–Petersson geometry. Study the finite-graded identity separately; neither normal convergence of its Fisher series on cusped surfaces nor finite intrinsic distance to cusp strata is proved here.</p>
+<h2>References</h2><p>[1] M. Bridgeman, <em>Orthospectra of geodesic laminations and dilogarithm identities on moduli space</em>, Geometry &amp; Topology 15 (2011), 707–733.</p><p>[2] S. Amari and H. Nagaoka, <em>Methods of Information Geometry</em>, AMS and Oxford University Press, 2000.</p><p>Bibliographic details for the quasi-Fuchsian complex-length extension, convex cocompact critical exponent, and hexagon coordinates still require precise source verification before submission.</p></body></html>
