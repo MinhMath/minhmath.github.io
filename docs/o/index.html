@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The torus with asymptotically the fewest simple closed geodesics</title>
+  <title>Research notes and manuscripts</title>
   <style>
     body {
       max-width: 42rem;
@@ -91,16 +91,32 @@
 </head>
 <body>
   <main>
-    <h1>The torus with asymptotically the fewest simple closed geodesics</h1>
+    <h1>Research notes and manuscripts</h1>
+    <nav aria-label="Sections"><a href="#area">Area minimization</a> · <a href="#bs">Benjamini–Schramm convergence</a></nav>
+    <section id="area">
+    <h2>The torus with asymptotically the fewest simple closed geodesics</h2>
     <p>Phuc Thinh Dang, Trong Toan Dao, and Nhat Minh Doan</p>
 
-    <h2>Manuscript versions</h2>
+    <h3>Manuscript versions</h3>
     <p>Diff PDFs compare each version with the preceding upload.</p>
     <ol role="list">
       <!-- BEGIN MANUSCRIPT VERSIONS -->
       <!-- END MANUSCRIPT VERSIONS -->
     </ol>
     <noscript><p>Enable JavaScript to copy LaTeX.</p></noscript>
+    </section>
+    <section id="bs" style="border-top:1px solid #dce1e6;margin-top:2rem">
+      <h2>Benjamini–Schramm convergence and the Mirzakhani function</h2>
+      <time datetime="2026-12-04">4 December 2026</time>
+      <p><strong>Research ideas and open questions.</strong> Consider complete oriented hyperbolic surfaces of varying topological type. A finite-area surface defines a probability measure on pointed isometry classes by choosing a basepoint according to normalized area. Benjamini–Schramm convergence is weak convergence of these measures.</p>
+      <h3>A metric across topological types</h3>
+      <p>Pointed Gromov–Hausdorff convergence compares local geometry. A compatible bounded metric on pointed surfaces induces a Lévy–Prokhorov metric on their probability measures. This compares unmarked surfaces of different genera, but does not recover the marked Teichmüller metric. Can one construct a distortion-based distance across topological types, with a meaningful relation to Teichmüller distance on fixed-type strata? The choice of topology, markings and normalization remains open.</p>
+      <h3>Large-genus asymptotics</h3>
+      <p>For a closed surface X of genus g, let B(X) be the Thurston measure of measured laminations of hyperbolic length at most one, with integral multicurve normalization. Put D = 6g − 6. A candidate normalized quantity is log(D! B(X))/D. Does it converge to a universal constant along Benjamini–Schramm convergent sequences with a uniform positive systole bound? Neither the normalization nor the proposed universality is established.</p>
+      <p>Very short geodesics can have disproportionate effects on B(X), while occupying a negligible fraction of area at a fixed thinness threshold. A first task is to construct rigorous counterexamples without a systole bound, using controlled local modifications and degeneration estimates. A second task is to investigate the mean and concentration of the normalized quantity under Weil–Petersson probability measures. Local convergence alone does not automatically control global lamination volumes.</p>
+      <h3>Related literature</h3>
+      <p>Benjamini and Schramm, <em>Recurrence of distributional limits of finite planar graphs</em> (2001); Mirzakhani, <em>Growth of the number of simple closed geodesics on hyperbolic surfaces</em> (2008); Mirzakhani and Petri, <em>Lengths of closed geodesics on random surfaces of large genus</em> (2019); Arana-Herrera and Athreya, <em>Square-integrability of the Mirzakhani function and statistics of simple closed geodesics on hyperbolic surfaces</em> (2020). These are background references, not proofs of the proposed cross-genus statements.</p>
+    </section>
   </main>
   <script>
     for (const button of document.querySelectorAll("button[data-source]")) {
