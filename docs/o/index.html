@@ -166,6 +166,22 @@
         <p>Extends Plancherel convergence to finite-area surfaces and proves quantum ergodicity for suitable bounded-propagation integral operators. The framework permits degeneration without a uniform positive systole, subject to spectral convergence constraints. This suggests investigating weighted thin-part conditions instead of imposing uniform thickness alone.</p>
       </article>
       <p><em>Scope:</em> these reading notes summarize the cited abstracts and available theorem statements; they are not full-paper reproductions or independent proof checks.</p>
+
+      <h3 id="double-limit">Two limits: simple geodesic counting and the Mirzakhani function</h3>
+      <p>Let $X_n$ be closed oriented hyperbolic surfaces of genus $g_n\to\infty$, and let $N_s(X_n,R)$ count unoriented simple closed geodesics of length at most $R$. Write $D_n=6g_n-6$.</p>
+      <p><strong>Known result.</strong> Gavelli–Kamp, <a href="https://ems.press/journals/dm/articles/14299079">Proposition 3.1</a>, prove that if
+      \[
+      \lim_{n\to\infty}\frac{N_s(X_n,R)}{4\pi(g_n-1)}=0
+      \quad\text{for every fixed }R&gt;0,
+      \]
+      then $X_n$ converges to $\mathbb H^2$ in the Benjamini–Schramm sense. Their Proposition 4.3 constructs such sequences with arbitrarily short gluing curves.</p>
+      <p>In contrast, Mirzakhani's fixed-surface theorem gives
+      \[
+      \lim_{R\to\infty}\frac{N_s(X_n,R)}{R^{D_n}}=c_{g_n}B(X_n),
+      \]
+      where $c_g&gt;0$ depends only on genus and the counting convention. The two statements use different normalizations and orders of limits. Neither justifies interchanging limits.</p>
+      <p><strong>New deduction: unrestricted local convergence does not bound the normalized Mirzakhani function.</strong> In the Gavelli–Kamp construction (Proposition 4.3), choose the gluing length $t_n\to0$. At each fixed genus, Arana-Herrera–Athreya, <a href="https://doi.org/10.1017/fms.2019.49">Theorem 1.5</a>, give a lower bound proportional to the product of $1/(\ell|\log\ell|)$ over sufficiently short simple geodesics. In particular $B(X_n(t))\to\infty$ as $t\to0$ for each fixed construction index. Thus one can choose $t_n&lt;1/n$ sufficiently small that $B(X_n(t_n))\geq A_n$ for any prescribed positive sequence $A_n$. Proposition 4.3 still guarantees Benjamini–Schramm convergence. Taking $A_n=\exp(nD_n)/D_n!$ forces the proposed normalized logarithm to diverge to positive infinity. No uniform-in-genus degeneration constant is needed, since the gluing length is chosen separately at each index. This is a deduction from the cited results, not a theorem attributed to either paper.</p>
+      <p><strong>Open directions.</strong> Under a uniform positive systole bound, determine whether $\log(D_n!B(X_n))/D_n$ has a universal finite limit. Separately, seek genus-uniform estimates for the relative error in Mirzakhani's counting theorem at growing thresholds $R_n$, and study the transition in $N_s(X_n,R_n)/\operatorname{Area}(X_n)$, for example at logarithmic scales. The logarithmic scale is a candidate, not an established threshold. A weaker thin-part hypothesis to investigate is control of the normalized sum of $\log(1/(\ell|\log\ell|))$ over short curves; this alone is not claimed sufficient.</p>
     </section>
   </main>
   <script>
