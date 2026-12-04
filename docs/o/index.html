@@ -131,6 +131,41 @@
       <p>Very short geodesics can have disproportionate effects on $B(X)$, while occupying a negligible fraction of area at a fixed thinness threshold. A first task is to construct rigorous counterexamples without a systole bound, using controlled local modifications and degeneration estimates. A second task is to investigate the mean and concentration of the normalized quantity under Weil–Petersson probability measures. Local convergence alone does not automatically control global lamination volumes.</p>
       <h3>Related literature</h3>
       <p>Benjamini and Schramm, <em>Recurrence of distributional limits of finite planar graphs</em> (2001); Mirzakhani, <em>Growth of the number of simple closed geodesics on hyperbolic surfaces</em> (2008); Mirzakhani and Petri, <em>Lengths of closed geodesics on random surfaces of large genus</em> (2019); Arana-Herrera and Athreya, <em>Square-integrability of the Mirzakhani function and statistics of simple closed geodesics on hyperbolic surfaces</em> (2020). These are background references, not proofs of the proposed cross-genus statements.</p>
+
+      <h3>Annotated reading notes</h3>
+      <article>
+        <h4>1. Abért, Bergeron, Biringer, Gelander, Nikolov, Raimbault and Samet (2017)</h4>
+        <p><a href="https://doi.org/10.4007/annals.2017.185.3.1">On the growth of L²-invariants for sequences of lattices in Lie groups</a>, Annals of Mathematics 185, 711–790.</p>
+        <p>The foundational framework extends local convergence from graphs to locally symmetric manifolds. Random basepoints and invariant random subgroups provide a way to study varying topology. Under appropriate hypotheses, notably uniform thickness in the original spectral convergence results, local convergence controls normalized spectral invariants. This is the natural starting point for a cross-topology metric, rather than a construction of a generalized Teichmüller metric itself.</p>
+      </article>
+      <article>
+        <h4>2. Laura Monk (2022)</h4>
+        <p><a href="https://arxiv.org/abs/2002.00869">Benjamini–Schramm convergence and spectrum of random hyperbolic surfaces of high genus</a>, Analysis &amp; PDE.</p>
+        <p>Typical closed surfaces sampled from Weil–Petersson probability converge locally to the hyperbolic plane as genus increases. Using the Selberg trace formula, Monk obtains spectral counting estimates, convergence of spectral densities and a uniform Weyl law. For our project this provides a canonical probabilistic test family for the normalized Mirzakhani function. The paper does not establish its concentration.</p>
+        <p>For more geometric background, see <a href="https://lauramonk.github.io/thesis.pdf">Geometry and Spectrum of typical hyperbolic surfaces</a>, especially Chapter 4.</p>
+      </article>
+      <article>
+        <h4>3. Gavelli and Kamp (2025) — particularly relevant</h4>
+        <p><a href="https://doi.org/10.4171/DM/1023">Benjamini–Schramm vs. Plancherel convergence</a>, Documenta Mathematica.</p>
+        <p>Plancherel convergence is strictly stronger than Benjamini–Schramm convergence. Proposition 3.1 gives a direct connection to simple closed geodesics: if $N_s(X,R)$ counts simple closed geodesics of length at most $R$, then the condition
+        \[
+        \frac{N_s(X_n,R)}{\operatorname{Area}(X_n)}\longrightarrow 0
+        \quad\text{for every }R&gt;0
+        \]
+        implies Benjamini–Schramm convergence to the hyperbolic plane. Proposition 3.2 characterizes Plancherel convergence by a weighted sum over the full length spectrum. Their counterexample uses congruence surfaces modified near cusps by introducing short geodesics.</p>
+        <p><strong>Research implication (not a theorem of the paper):</strong> this construction is a promising model for testing whether local convergence controls the Mirzakhani function. Fixed-length counting and the large-length asymptotic defining the Mirzakhani coefficient involve different orders of limits; interchanging them requires new estimates.</p>
+      </article>
+      <article>
+        <h4>4. Nalini Anantharaman and Laura Monk</h4>
+        <p><a href="https://arxiv.org/abs/2601.15157">Typical hyperbolic surfaces have an optimal spectral gap</a> (2026 lecture abstract by Monk).</p>
+        <p>The abstract reports joint work establishing that the first positive Laplace eigenvalue of a Weil–Petersson random surface exceeds $1/4-\varepsilon$ with probability tending to one for every $\varepsilon&gt;0$. This concerns global connectivity and spectral geometry, not lamination volumes. The cited source is a lecture abstract rather than the full proof.</p>
+      </article>
+      <article>
+        <h4>5. Giacomo Gavelli (2026)</h4>
+        <p><a href="https://arxiv.org/abs/2608.18730">Spectral convergence of hyperbolic surfaces and quantum ergodicity</a>, preprint.</p>
+        <p>Extends Plancherel convergence to finite-area surfaces and proves quantum ergodicity for suitable bounded-propagation integral operators. The framework permits degeneration without a uniform positive systole, subject to spectral convergence constraints. This suggests investigating weighted thin-part conditions instead of imposing uniform thickness alone.</p>
+      </article>
+      <p><em>Scope:</em> these reading notes summarize the cited abstracts and available theorem statements; they are not full-paper reproductions or independent proof checks.</p>
     </section>
   </main>
   <script>
