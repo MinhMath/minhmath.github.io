@@ -96,7 +96,7 @@
 <body>
   <main>
     <h1>Research notes and manuscripts</h1>
-    <nav aria-label="Sections"><a href="#area">Area minimization</a> · <a href="#bs">Benjamini–Schramm convergence</a></nav>
+    <nav aria-label="Sections"><a href="#area">Area minimization</a> · <a href="#bs">Benjamini–Schramm convergence</a> · <a href="#bridgeman">Bridgeman and Fisher geometry</a></nav>
     <section id="area">
     <h2>The torus with asymptotically the fewest simple closed geodesics</h2>
     <p>Phuc Thinh Dang, Trong Toan Dao, and Nhat Minh Doan</p>
@@ -206,6 +206,33 @@
       \]
       Fixed-genus square integrability alone does not give this estimate. Uniform integrability of $B/\mathbb E_{P_g}[B]$ across genera would also suffice, since $T_R$ tends to zero in Weil–Petersson probability. These are elementary sufficient criteria, not established large-genus estimates. The problem asks whether weighting surfaces by their simple-geodesic growth coefficient changes their typical local geometry.</p>
       <p><em>Status (4 December 2026):</em> proposed research questions and elementary reductions; novelty in the literature and the required uniform estimates remain unverified.</p>
+    </section>
+
+    <section id="bridgeman" style="border-top:1px solid #dce1e6;margin-top:2rem">
+      <h2>Bridgeman's identity and Fisher information geometry</h2>
+      <time datetime="2026-12-04">4 December 2026</time>
+      <p>Fix a compact oriented hyperbolic surface with nonempty totally geodesic boundary and negative Euler characteristic. Work on marked Teichmüller space, allowing boundary lengths to vary. Use unoriented essential orthogeodesic classes $\alpha$. Bridgeman's identity, in this convention, reads
+      \[
+      \sum_\alpha \mathcal L(\operatorname{sech}^2(\ell_\alpha/2))=-\frac{\pi^2}{2}\chi(S).
+      \]
+      Here $\mathcal L$ is the Rogers dilogarithm. Thus the summands divided by the constant on the right define probabilities $p_\alpha(X)$.</p>
+      <h3>Candidate metric and an elementary nondegeneracy argument</h3>
+      <p>Put $f(t)=\mathcal L(\operatorname{sech}^2(t/2))$ and $C=-\pi^2\chi(S)/2$. Define the candidate Fisher tensor
+      \[
+      G_X(v,v)=\frac1C\sum_\alpha\frac{f'(\ell_\alpha)^2}{f(\ell_\alpha)}(d\ell_\alpha(v))^2.
+      \]
+      Every coefficient is strictly positive. A maximal disjoint system of essential arcs cuts the surface into right-angled hexagons; their orthogeodesic lengths give local coordinates, since three alternating side lengths determine a right-angled hexagon smoothly. Consequently a finite subsum is already positive definite. This proves nondegeneracy wherever the full series is finite; no global marked orthospectral rigidity theorem is needed.</p>
+      <h3>Convergence strategy</h3>
+      <p>As $t\to\infty$, $f(t)\sim 2te^{-t}$ and $f'(t)^2/f(t)\sim 2te^{-t}$. For a fixed convex cocompact surface the orthogeodesic counting exponent is the critical exponent $\delta_X&lt;1$. A local uniform bilipschitz deformation estimate gives $|d\ell_\alpha(v)|\leq K\ell_\alpha\|v\|$ (by comparing shortest representatives of relative homotopy classes). On a sufficiently small neighborhood of a fixed surface, length comparison with the reference surface then gives a summable exponential majorant, since $\delta_X&lt;1$. This establishes local uniform convergence and continuity of the tensor, subject to the standard counting and deformation estimates. Higher derivative bounds must be supplied separately before claiming smoothness or curvature results.</p>
+      <h3>Global geometry: a bounded extrinsic distance</h3>
+      <p>The square-root map $X\mapsto (2\sqrt{p_\alpha(X)})_\alpha$ takes values in the radius-two sphere of $\ell^2$. Its pullback of the ambient inner product is the Fisher tensor. The spherical distance
+      \[
+      d_{\mathrm{ext}}(X,Y)=2\arccos\sum_\alpha\sqrt{p_\alpha(X)p_\alpha(Y)}
+      \]
+      is a genuine distance on marked Teichmüller space because the strictly monotone weights recover the arc-coordinate lengths. It is bounded above by $\pi$ and bounded above by the intrinsic Fisher path distance. It is invariant under simultaneous mapping class group action, which permutes the coordinates. Bounded extrinsic distance does not imply finite intrinsic diameter or incompleteness.</p>
+      <h3>Research targets</h3>
+      <p>Determine the intrinsic metric completion, especially pinching of interior curves and shrinking boundary components. Compare its restriction to fixed-boundary-length Teichmüller space with the Weil–Petersson metric and the pressure metric. Investigate whether the Fisher volume is finite on moduli space and whether its integral admits a recursion using orthogeodesic identities. These are open targets here, not established claims. A first numerical experiment should use a pair of pants (three variable boundary lengths), then a one-holed torus; compute finite partial sums with certified tail estimates and compare eigenvalues against the relevant coordinate tensors.</p>
+      <p><strong>References and status.</strong> Martin Bridgeman, <em>Orthospectra of geodesic laminations and dilogarithm identities on moduli space</em>, Geometry &amp; Topology 15 (2011); Bridgeman and Tan, <em>Moments of the boundary hitting function for the geodesic flow on a hyperbolic manifold</em>, Geometry &amp; Topology 18 (2014). The Fisher construction and arguments above are research notes; priority, precise counting references, higher regularity and global estimates require further verification.</p>
     </section>
   </main>
   <script>
