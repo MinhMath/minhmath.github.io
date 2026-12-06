@@ -117,13 +117,8 @@ stable-norm unit ball among complete finite-area hyperbolic
 once-punctured tori, resolving the McShane--Rivin area conjecture.
 Consequently, it has fewer simple closed geodesics of length at most $L$
 than each fixed nonmodular torus for all sufficiently large $L$.
-We establish quantitative bounds for the area increase away from the
-modular torus and determine its asymptotic expansion through the first
-correction term as the systole tends to zero, uniformly in the twist.
-Our results open new questions about the geometry and rigidity of
-stable-norm unit balls, the extremal properties of their duals, and
-the distribution of simple closed geodesics beyond the leading
-counting asymptotic.
+We also show that the minimum is nondegenerate and determine the
+first two terms of the area expansion as the systole tends to zero.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -211,12 +206,11 @@ of genus $g$ into their product by area is proportional
 to the product of their Mirzakhani functions
 \cite[Corollary~1.5]{LoweMarquesNeves}. These connections motivate the broader question suggested in
 Parlier's survey \cite{ParlierSurvey}: which surfaces minimize
-the Mirzakhani function for each topological type? In Subsection~\ref{sec:Further}, we discuss related questions
+the Mirzakhani function for each topological type? In Section~\ref{sec:Further}, we discuss related questions
 about other geometric invariants.
 
-\subsection{Main results} In this paper, we prove the McShane--Rivin conjecture, establish uniqueness,
-and give quantitative bounds for the increase away from
-the modular torus. The symmetry of the modular torus plays an important role in our proof
+\subsection{Main theorem and consequences}
+We prove the McShane--Rivin conjecture, including uniqueness. The symmetry of the modular torus plays an important role in our proof
 and may also guide the search for minimizers in higher complexity.
 
 \begin{theorem}
@@ -313,37 +307,6 @@ p_2=\frac13\left(
 \end{equation}
 This quantity measures the differences between the three trace
 logarithms and vanishes exactly at the modular triple $(3,3,3)$.
-Our next theorem gives matching upper and lower bounds for the
-area gap throughout moduli space and a sharp asymptotic as the
-systole tends to zero.
-
-\begin{theorem}[Uniform bounds and cusp growth]
-\label{thm:quantitative-area}
-There are universal constants $c,C>0$ such that every $X$ satisfies
-$$
-c\frac{p_2e^{\sqrt{3p_2/2}}}{(1+p_2)^{3/2}}
-\leq\A(X)-\A(\Xmod)
-\leq C\frac{p_2e^{\sqrt{3p_2/2}}}{(1+p_2)^{3/2}}.
-$$
-As $s_X\to0$, uniformly in the twist,
-\begin{equation}\label{eq:Expansion}
-\A(X)=\frac{1}{s_X\log(2/s_X)}
-\left(1-\frac{\pi^2}{12\log^2(2/s_X)}
-+O\bigl(\log^{-3}(2/s_X)\bigr)\right).
-\end{equation}
-The same expansion holds for $\A(X)-\A(\Xmod)$.
-\end{theorem}
-
-McShane and Rivin proved that $\A(X)\to\infty$ as $s_X\to0$
-\cite[Theorem~3.2]{McShaneRivinTori}.
-Mirzakhani gave bounds in terms of short geodesics
-\cite[Proposition~3.6]{MirzakhaniGrowth}. The estimates of Arana-Herrera and
-Athreya \cite[Theorem~1.5]{AranaHerreraAthreya} bound $\A(X)$
-above and below by positive constant multiples of
-$1/(s_X|\log s_X|)$ as $s_X\to0$.
-Our expansion \eqref{eq:Expansion} determines the leading constant and the first
-correction term.
-
 \subsection{Proof strategy} We approximate the stable-norm unit ball by a finite Farey polygon.
 For each surface $X$, choose a reduced trace triple $(x,y,z)$ and
 an ordered integral basis $\alpha,\beta$ realizing it, so that
@@ -646,413 +609,7 @@ $$
 \A(X)-\A(\Xmod)>0.001.
 $$
 \end{itemize}
-These two comparisons prove Theorem~\ref{thm:global-area}. For Theorem~\ref{thm:quantitative-area},
-Corollary~\ref{cor:modular-minimum} gives the quadratic increase
-near the modular torus, while the curves winding around a systole
-give the expansion as $s_X\to0$.
-In each limit, the ratio of the area gap to
-$p_2e^{\sqrt{3p_2/2}}/(1+p_2)^{3/2}$ tends to a positive constant.
-After excluding a small neighborhood of the modular point and
-all sufficiently small systoles, the remaining reduced triples
-form a compact set. On this set, the ratio is continuous and
-positive by Theorem~\ref{thm:global-area}, so it has positive
-lower and finite upper bounds. Together, these bounds prove
-the global comparison.
-
-\subsection{Further questions and developments}\label{sec:Further}
-As one door closes, several others open. Having identified the unique minimizer of $\A$, we naturally ask
-whether the modular torus also plays an extremal role for the dual
-norm-ball area and the Mahler product, and what other critical
-points these functions may have. To connect the asymptotic growth
-of simple closed geodesics with the geometry of the shortest ones,
-we introduce an interpolation between $\A^{-1/2}$ and the systole.
-We then ask how much geometric information the primal and dual
-areas encode and how the length threshold in
-Theorem~\ref{thm:global-area} varies over moduli space.
-Finally, we explore how these questions extend to surfaces of
-higher complexity.
-\paragraph{Dual area and the Mahler product.}
-Using the standard inner product,
-we identify the dual space $(\R^2)^*$ with $\R^2$. The dual norm and its unit ball
-are defined by
-$$
-\|\lambda\|_{X,*}=\sup_{v\in\B_X}|\langle \lambda,v\rangle|,\qquad \B_X^*=\{\lambda\in\R^2:\|\lambda\|_{X,*}\leq1\}.
-$$
-See Figure~\ref{fig:dual-introduction}, reproduced from
-\cite[Figure~3]{DLN}. For background on stable norms and their duals, see
-\cite{Federer1974,BangertKatz}. 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=1.25cm,y=1.25cm,line cap=round,line join=round]
-  % One common coordinate plane and one common Euclidean scale.
-  \draw[->,black!35] (-2.25,0)--(2.25,0);
-  \draw[->,black!35] (0,-2.25)--(0,2.25);
-
-  % Dual body.
-  \draw[thick,dashed] plot coordinates {
-    (-1.600647,-0.324200) (-0.324200,-1.600647)
-    (0.324200,-1.924847) (1.557457,-1.924847)
-    (1.643837,-1.881657) (1.881657,-1.643837)
-    (1.924847,-1.557457) (1.924847,-0.324200)
-    (1.600647,0.324200) (0.324200,1.600647)
-    (-0.324200,1.924847) (-1.557457,1.924847)
-    (-1.643837,1.881657) (-1.881657,1.643837)
-    (-1.924847,1.557457) (-1.924847,0.324200)
-  } -- cycle;
-
-  % Primal McShane--Rivin unit ball.
-  \fill[black!10] plot coordinates {
-    (-0.567296,-0.283648) (-0.519522,-0.519522)
-    (-0.283648,-0.567296) (-0.000000,-0.519522)
-    (0.184940,-0.369881) (0.283648,-0.283648)
-    (0.369881,-0.184940) (0.519522,0.000000)
-    (0.567296,0.283648) (0.519522,0.519522)
-    (0.283648,0.567296) (0.000000,0.519522)
-    (-0.184940,0.369881) (-0.283648,0.283648)
-    (-0.369881,0.184940) (-0.519522,-0.000000)
-  } -- cycle;
-  \draw[very thick] plot coordinates {
-    (-0.567296,-0.283648) (-0.519522,-0.519522)
-    (-0.283648,-0.567296) (-0.000000,-0.519522)
-    (0.184940,-0.369881) (0.283648,-0.283648)
-    (0.369881,-0.184940) (0.519522,0.000000)
-    (0.567296,0.283648) (0.519522,0.519522)
-    (0.283648,0.567296) (0.000000,0.519522)
-    (-0.184940,0.369881) (-0.283648,0.283648)
-    (-0.369881,0.184940) (-0.519522,-0.000000)
-  } -- cycle;
-
-  % A boundary vector v of the dual body and its two supporting lines.
-  \draw[->,very thick] (0,0)--(1.924847,-0.940829)
-    node[pos=1,right] {$\lambda$};
-  \fill (1.924847,-0.940829) circle (1.25pt);
-
-  \draw[dotted,thick] (-0.555797,-2.200000)--(1.594840,2.200000);
-  \draw[dotted,thick] (-1.594840,-2.200000)--(0.555797,2.200000);
-
-  \fill (0.519522,0) circle (1.2pt) node[right=1pt] {$v$};
-  \fill (-0.519522,0) circle (1.2pt) node[left=1pt] {$-v$};
-
-  \node[rotate=64,anchor=south] at (1.37,1.64)
-    {$\langle \lambda,\cdot\rangle=1$};
-  \node[rotate=64,anchor=north] at (-1.39,-1.66)
-    {$\langle \lambda,\cdot\rangle=-1$};
-
-  \node at (-0.0,0.20) {$\B_X$};
-  \node at (-1.50,1.45) {$\B_X^*$};
-\end{tikzpicture}
-\caption{The unit ball $\B_X$ and its dual body $\B_X^*$, where $X$ is the modular torus.}
-\label{fig:dual-introduction}
-\end{figure}
-Doan, Li, and Nguyen proved the identity
-\cite[Theorem~1.3]{DLN}
-$$
-\mathcal A^*(X)
-=4\sum_\gamma\ell_X(\gamma)\log\coth\frac{\ell_X(\gamma)}2,
-$$
-where $\A^*(X):=\Area(\B_X^*)$ and the sum runs over unoriented essential simple closed geodesics.
-The \emph{Mahler product}
-$$
-\operatorname{Mah}(X)=\A(X)\A^*(X)
-$$
-is invariant under invertible linear changes of coordinates and
-rescaling of the norm, and therefore measures the shape of the ball. The planar Mahler inequality \cite{Mahler,Reisner} and the
-Blaschke--Santal\'o inequality \cite{MeyerPajor} give
-$8\leq \operatorname{Mah}(X)\leq\pi^2$, with equality precisely for parallelograms
-and ellipses, respectively. See
-\cite{BoroczkyMakaiMeyerReisner,Ivaki} for planar stability
-estimates and \cite{Schneider,FradeliziMeyerZvavitch} for background.
-The lower bound is the planar case of the symmetric Mahler
-conjecture on minimum volume products in arbitrary
-dimension.\footnote{A recent preprint released by OpenAI
-\cite{OpenAIMahler} reports a proof of the symmetric Mahler
-conjecture in every dimension.} However, these bounds are strict in the family of hyperbolic once-punctured tori, since
-$\B_X$ is strictly convex and has corners at rational directions
-\cite{McShaneRivinTori,DLN}. We propose
-the following conjecture for the maximum Mahler product
-within this family.
-
-\begin{conjecture}\footnote{After receiving our preliminary draft, Ying Zhang
-began working on Conjecture~\ref{conj:mahler-maximum}
-and later reported a joint proof with Hu Tan~\cite{TanZhang26}, based on our
-method. They also show that the Mahler
-product tends to $8$ as $s_X\to0$. We have not verified their proofs.}\label{conj:mahler-maximum}
-Every complete finite-area hyperbolic once-punctured torus $X$ satisfies
-$$
-\operatorname{Mah}(X)\leq \operatorname{Mah}(\Xmod),
-$$
-with equality exactly when $X$ and $\Xmod$ are isometric.
-\end{conjecture}
-Together with Theorem~\ref{thm:global-area}, Conjecture \ref{conj:mahler-maximum} would give
-$$
-\A^*(X)
-=\frac{\operatorname{Mah}(X)}{\A(X)}
-\leq\frac{\operatorname{Mah}(\Xmod)}{\A(\Xmod)}
-=\A^*(\Xmod),
-$$
-with strict inequality for every nonmodular torus, thus $\Xmod$
-uniquely minimizes $\A$, $-\A^*$, and $-\operatorname{Mah}$.
-The dual area also governs an intersection-counting problem. Let $\alpha,\beta$ range over unoriented essential simple closed
-geodesics, and let $i(\alpha,\beta)$ denote their geometric
-intersection number. For primitive homology vectors $(p,q)$
-and $b$ representing them,
-$i(\alpha,\beta)=|\langle(-q,p),b\rangle|$.
-Thus, by continuity, the intersection bound below is equivalent
-to $(-q,p)\in L\B_X^*$.
-The rotation $(p,q)\mapsto(-q,p)$ preserves the integer lattice
-and area, so the lattice argument used in \eqref{eq:Counting} gives
-\begin{equation}\label{eq:ICounting}
-    \#\{\alpha:i(\alpha,\beta)\leq L\ell_X(\beta)
-          \text{ for every }\beta\}=\frac3{\pi^2}\A^*(X)L^2+O_X(L\log L).
-\end{equation}
-The modular torus would therefore have more curves satisfying this
-intersection bound than each fixed nonmodular torus for all
-sufficiently large $L$.
-The two areas also govern lattice counting for the Thurston metric.
-For the once-punctured torus, the stable norm gives the following
-explicit consequence of the general lattice-counting theorem of
-Gorodnik and Nevo \cite{GorodnikNevo}.
-
-\begin{proposition}[Thurston lattice counting]\label{prop:thurston-counting}
-Let $X,Y$ be complete finite-area hyperbolic once-punctured tori,
-and let $\operatorname{Mod}(S)$ be the orientation-preserving
-mapping class group. Set
-$$
-N_{X,Y}(R)=
-\#\{\phi\in\operatorname{Mod}(S):
-d_{\mathrm{Th}}(X,\phi Y)\leq R\}.
-$$
-Then
-\begin{equation}\label{eq:thurston-torus-counting}
-N_{X,Y}(R)=
-\frac{6}{\pi^2}\A^*(X)\A(Y)e^{2R}
-+o_{X,Y}(e^{2R}).
-\end{equation}
-In particular,
-$$
-N_{X,X}(R)\sim
-\frac{6}{\pi^2}\operatorname{Mah}(X)e^{2R}.
-$$
-\end{proposition}
-For fixed $X$, Theorem~\ref{thm:global-area} therefore gives
-$N_{X,\Xmod}(R)<N_{X,Y}(R)$ for each fixed nonmodular $Y$
-and all sufficiently large $R$.
-When $X=Y$, Conjecture~\ref{conj:mahler-maximum} predicts that
-the modular torus maximizes the leading coefficient.
-\begin{proof}[Proof sketch of Proposition \ref{prop:thurston-counting}]
-The homology action identifies $\operatorname{Mod}(S)$ with
-$\operatorname{SL}_2(\Z)$ \cite{FarbMargalit}. Both $A$ and $-A$
-are counted, although they act identically on Teichm\"uller space.
-Thurston's length-ratio formula
-\cite[Theorem~8.5]{ThurstonMinimalStretch} reduces the count,
-after matrix inversion, to integral points in
-$$
-\Omega_R=\{g\in\operatorname{SL}_2(\R):
-g\B_X\subset e^R\B_Y\}.
-$$
-With Haar volume normalized so that
-$\operatorname{SL}_2(\R)/\operatorname{SL}_2(\Z)$ has volume one,
-$$
-\operatorname{vol}(\Omega_R)
-\sim\frac6{\pi^2}\A^*(X)\A(Y)e^{2R}.
-$$
-The verification of well-roundedness
-\cite[Definition~1.1]{GorodnikNevo} is left to the reader.
-The lattice-counting theorem
-\cite[Theorem~1.7 and Remark~4.6(ii)]{GorodnikNevo}
-then gives \eqref{eq:thurston-torus-counting}.
-\end{proof}
-\paragraph{Critical points and rigidity.}
-Numerical computations also suggest that the square punctured
-torus, represented by the trace triple $(2\sqrt2,2\sqrt2,4)$,
-is a saddle point of $\A,\mathcal A^*,\operatorname{Mah}$. These extremal observations raise a broader question about the full
-critical-point structure of these functions. Recall that a smooth function is \emph{Morse} if its Hessian is nondegenerate
-at every critical point. Classical examples on Teichm\"uller space
-include sums of geodesic lengths of curves that fill the surface\cite{Wolpert1987}.
-Chen constructed $C^2$-Morse approximations to the systole on
-moduli space \cite{Chen2025Morse}. For sufficiently small smoothing
-parameter, these have exactly two critical points on the moduli space
-of once-punctured tori: a maximum at the modular torus and a saddle
-at the square punctured torus \cite[Section~8.2]{Chen2025Morse}.
-Related work on the topological Morse property, defined using
-homeomorphic local coordinates \cite{Morse1959}, concerns systoles
-\cite{SchmutzSchaller1999,Akrout2003} and the diameter
-\cite{IrmerSaha2026}.
-
-\begin{question}\label{qu:morse-invariants}
-Are $\A$, $-\A^*$, and $-\operatorname{Mah}$ Morse functions
-on the Teichm\"uller space of the once-punctured torus,
-each having, modulo the mapping class group, exactly two
-critical points: a minimum at the modular torus and a saddle
-at the square punctured torus?
-\end{question}
-Corollary~\ref{cor:modular-minimum} establishes the nondegenerate
-minimum at the modular torus for $\A$.
-
-The norm-ball area governs the growth of simple geodesics at
-large lengths, while the systole records the shortest length.
-To incorporate information from all length scales, following
-Babenko and Massart's use of zeta functions for stable norms
-\cite{BabenkoMassart2017}, define, for $p>2$,
-$$
-F_p(X)=
-\left(
-(p-2)\zeta(p)\sum_\gamma \ell_X(\gamma)^{-p}
-\right)^{-1/p},
-$$
-where the sum runs over unoriented essential simple closed
-geodesics and $\zeta$ is the Riemann zeta function.
-The sum weights each simple geodesic by an inverse power of its
-length, giving increasing emphasis to the shortest geodesics
-as $p$ grows.
-The factor $\zeta(p)$ accounts for positive multiples of
-primitive homology classes.
-The counting asymptotic \eqref{eq:Counting} and domination by
-the shortest lengths give, for every fixed $X$,
-$$
-\lim_{p\downarrow2}F_p(X)=\A(X)^{-1/2},\qquad
-\lim_{p\to\infty}F_p(X)=\sys(X).
-$$
-This interpolation motivates the following analogue of
-Chen's critical-point description.
-\begin{question}\label{qu:morse-interpolation}
-For every $p>2$, is $F_p$ a Morse function on the
-Teichm\"uller space of the once-punctured torus,
-with exactly two critical orbits under the mapping class group:
-a maximum at the modular torus and a saddle at the
-square punctured torus?
-\end{question}
-
-The counting formulas \eqref{eq:Counting} and \eqref{eq:ICounting}
-associate two leading coefficients to each torus. Numerical
-computations suggest that these two coefficients together
-determine its isometry class.
-\begin{question}\label{conj:area-rigidity}
-Is a complete finite-area hyperbolic once-punctured torus determined
-up to isometry by the pair $(\A,\mathcal A^*)$?
-\end{question}
-To answer this question, it would suffice to show that, for every
-$c>\A(\Xmod)$, the level set $\A=c$ in the reduced region is a single
-arc along which $\mathcal A^*(X)$ is strictly monotone.
-Geometrically, this would mean that the intersection counting
-coefficient distinguishes tori with the same ordinary counting
-coefficient. The Farey area expansion and the dual-area identity
-above provide formulas for studying this monotonicity.
-The main difficulty is to control the derivatives throughout
-the reduced region, especially as $x\to2$, where the systole
-tends to zero.
-
-\paragraph{The length threshold.}
-For each nonmodular torus $X$, define
-$$
-L_0(X)=\sup\{L\geq0:N_X(L)\leq N_{\Xmod}(L)\},
-$$
-which is finite by Theorem~\ref{thm:global-area}. While the leading
-coefficients and error terms in simple-geodesic counting have been
-extensively studied, the dependence of this threshold on $X$
-appears to be unexplored.
-
-One can show that $L_0$ is lower semicontinuous and satisfies
-$$
-cp_2^{-1/2}\leq L_0(X)\leq Cp_2^{-1}\log(1/p_2)
-$$
-near the modular torus, for some universal constants $c,C>0$.
-At the cusp, $L_0(X)\sim2\log(4/s_X)$ uniformly in the twist.
-Thus $L_0$ diverges at both ends of moduli space and attains a
-global minimum. Combining the fan construction of
-Section~\ref{sec:short-systole} with lattice counting estimates
-and finitely many trace comparisons gives
-$$
-\min_{X\ne\Xmod}L_0(X)
-=\min_{a>0}2\arccosh\left(\coth a\cosh\frac{11a}{2}\right)
-\approx5.642172.
-$$
-The minimizer is unique up to isometry, lies on the boundary $y=z$,
-and has systole approximately $0.427218$. We leave the proofs to
-future work.
-
-Near the modular torus, balancing the quadratic area increase
-from Corollary~\ref{cor:modular-minimum} against the conjectural
-counting error of order $L^{1/2+\varepsilon}$
-\cite{McShaneRivinTori,Risager2026} suggests a growth exponent
-of $2/3$ in $1/p_2$, which is also supported by numerical experiments.
-
-\begin{question}\label{qu:length-threshold}
-Is $L_0(X)$ comparable to $p_2^{-2/3}$ near the modular torus?
-\end{question}
-
-\paragraph{Higher complexity.}
-For a complete finite-area hyperbolic surface of type $(g,n)$,
-put $D=6g-6+2n>0$. The analog of the norm-ball area is
-the Mirzakhani function
-$$
-m(X)=\mu_{\mathrm{Th}}
-\{\lambda\in\mathcal{ML}_{g,n}:\ell_X(\lambda)\leq1\}.
-$$
-Mirzakhani's counting theorem gives
-$N_X(L)\sim c_{g,n}m(X)L^D$, where $c_{g,n}>0$ depends
-only on the topological type \cite{MirzakhaniGrowth}. The length threshold also extends to this setting: whenever
-$m(X)>m(Y)$, the quantity
-$$
-L_0(X,Y)=\sup\{L\geq0:N_X(L)\leq N_Y(L)\}
-$$
-is finite. It is natural to study its behavior as $X$ approaches
-the level set $m(X)=m(Y)$, particularly when $Y$ minimizes the
-Mirzakhani function.
-
-The interpolation above extends by defining, for $p>D$,
-$$
-G_p(X)=
-\left(
-\frac{p-D}{D c_{g,n}}
-\sum_\gamma\ell_X(\gamma)^{-p}
-\right)^{-1/p}.
-$$
-Partial summation and domination by the shortest
-lengths give, for every fixed $X$,
-$$
-\begin{aligned}
-\lim_{p\downarrow D}G_p(X)&=m(X)^{-1/D},\qquad
-\lim_{p\to\infty}G_p(X)&=\sys(X).
-\end{aligned}
-$$
-One may ask for which $p>D$ these functions are Morse and
-how their critical points depend on $p$.
-Up to an additive constant independent of $X$,
-$$
-\log G_p(X)
-=-\frac1p\log\sum_\gamma e^{-p\log\ell_X(\gamma)}.
-$$
-This suggests adapting Chen's analysis to logarithmic length
-functions \cite{Chen2025Morse}.
-
-The dual-area question requires a construction on measured
-lamination space. On closed surfaces of higher genus,
-separating curves are homologically trivial, so the homological
-stable norm does not capture all simple curves.
-Moreover, $\mathcal{ML}_{g,n}$ has no canonical global
-vector-space structure on which to take a dual space.
-The intersection-counting interpretation \eqref{eq:ICounting} leads to the set
-$$
-\{\lambda\in\mathcal{ML}_{g,n}:
-i(\lambda,\mu)\leq\ell_X(\mu)
-\text{ for every }\mu\in\mathcal{ML}_{g,n}\}.
-$$
-This is the unit ball considered by Rafi and Souto
-\cite[Equation~(1.2)]{RafiSouto}.
-Its Thurston volume, denoted by $m^*(X)$, appears in their lattice-counting theorem
-for the Thurston metric on closed surfaces
-\cite[Theorem~1.1]{RafiSouto}.
-Erlandsson and Souto extend this lattice-counting theorem to
-punctured surfaces of genus at least two
-\cite[Theorem~12.6 and Exercise~12.6]{ErlandssonSoutoBook}.
-Taking the same surface as the base point and orbit
-representative gives a counting interpretation to
-$m(X)m^*(X)$, extending the torus interpretation
-in Proposition~\ref{prop:thurston-counting}.
-This motivates studying the extrema
-and Morse properties of $m$, $m^*$, and $mm^*$.
-
+These two comparisons prove Theorem~\ref{thm:global-area}.
 
 \paragraph{Organization of the paper.}
 Section~\ref{sec:coordinates} introduces trace coordinates,
@@ -1060,8 +617,9 @@ the Farey area expansion, and symmetry at the modular point.
 Section~\ref{sec:shared-estimates} develops the estimates
 needed for the area comparisons in
 Sections~\ref{sec:large-systole} and~\ref{sec:short-systole}.
-Section~\ref{sec:completion} completes the proofs of the main
-theorems and establishes the nondegeneracy of the modular minimum.
+Section~\ref{sec:completion} completes the proof of the main theorem
+and establishes the nondegeneracy of the modular minimum.
+Section~\ref{sec:Further} discusses further consequences and questions.
 The appendix provides the numerical verifications.
 
 \paragraph{Acknowledgements.}
@@ -3238,7 +2796,7 @@ For $\sys(X)<7/5$, we bound $\A(X)$ from below using
 an inscribed polygon whose vertices correspond to curves
 obtained by twisting about a systole.
 The same construction will be used in
-Section~\ref{sec:completion} to derive the cusp expansion.
+Section~\ref{sec:Further} to derive the cusp expansion.
 
 The following fan trace formula is a real specialization of
 Bowditch's formula \cite[Section~5, before Lemma~5.4]{Bowditch};
@@ -3451,14 +3009,11 @@ Proposition~\ref{prop:modular-upper-new} gives, for $\sys(X)<7/5$,
 =0.001.
 \end{equation}
 
-\section{Proofs of the main theorems}
+\section{Proof of the main theorem and nondegeneracy}
 \label{sec:completion}
 
 We combine the two regional area comparisons to prove
-Theorem~\ref{thm:global-area}. We then establish the
-quadratic behavior of $\A$ near the modular point and
-its asymptotic behavior at the cusp, which together yield
-Theorem~\ref{thm:quantitative-area}.
+Theorem~\ref{thm:global-area}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:global-area}]
 If $X$ is nonmodular, then $p_2>0$, so the two regional comparisons
@@ -3467,11 +3022,13 @@ If $X$ is nonmodular, then $p_2>0$, so the two regional comparisons
 The counting asymptotic \eqref{eq:Counting} then gives
 $N_{\Xmod}(L)<N_X(L)$ for all sufficiently large $L$.
 \end{proof}
-Before proving Theorem~\ref{thm:quantitative-area}, we establish
-the quadratic behavior of $\A$ near the modular torus.
+The preceding estimates also give the quadratic behavior of $\A$
+near the modular torus.
 Recall that a critical point is nondegenerate if its Hessian
 has no zero eigenvalues. At a local minimum, this is equivalent
 to all eigenvalues of the Hessian being positive.
+For a symmetric matrix $H$, the inequality $H>cI$ means that
+$v^{\mathsf T}Hv>c|v|^2$ for every nonzero vector $v$.
 \begin{corollary}\label{cor:modular-minimum}
 The modular torus is a nondegenerate local minimum of $\A$, with
 $$
@@ -3523,148 +3080,492 @@ $\lambda>113/4500$. By continuity, $\A$ is strictly convex
 on a sufficiently small disk centered at $(3,3)$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:quantitative-area}]
-\emph{Cusp expansion.}
-We return to the fan construction of
-Section~\ref{sec:short-systole}, with $s_X=2a$, and put
-$b=\log\coth a$. The idea is to express the limiting area
-of the fan polygons as an integral and then estimate the
-area between these polygons and the norm ball.
-All estimates below are uniform in $\tau\in[0,1)$.
+\section{Further questions and developments}
+\label{sec:Further}
 
-Let $\A_{\mathrm{fan}}$ be the limit of the areas of the
-nested fan polygons. Since $L_n\to\infty$ as $|n|\to\infty$,
-the two terms involving the systole length tend to zero. Thus
+We first record two consequences of the area estimates and then discuss
+related questions about stable-norm balls and curve counting.
+
+\paragraph{Area growth near the cusp.}
+McShane and Rivin proved that $\A(X)\to\infty$ as $s_X\to0$
+\cite[Theorem~3.2]{McShaneRivinTori}.
+Mirzakhani gave bounds in terms of short geodesics
+\cite[Proposition~3.6]{MirzakhaniGrowth}. The estimates of Arana-Herrera and
+Athreya \cite[Theorem~1.5]{AranaHerreraAthreya} bound $\A(X)$
+above and below by positive constant multiples of
+$1/(s_X|\log s_X|)$ as $s_X\to0$.
+The fan construction gives the leading constant and the first correction
+term: as $s_X\to0$, uniformly in the twist,
+\begin{equation}\label{eq:Expansion}
+\A(X)=\frac{1}{s_X\log(2/s_X)}
+\left(1-\frac{\pi^2}{12\log^2(2/s_X)}
++O\bigl(\log^{-3}(2/s_X)\bigr)\right).
+\end{equation}
+The same expansion holds for $\A(X)-\A(\Xmod)$.
+
+Here is the argument. Put $a=s_X/2$, $b=\log\coth a$ and
+let $\A_{\mathrm{fan}}$ be the limit of the fan polygon areas in
+Section~\ref{sec:short-systole}. The terms involving the systole vanish
+in the limit since $L_n\to\infty$ as $|n|\to\infty$.
+Let $\widetilde l_a$ interpolate $l_a$ linearly at $(n+\tau)a$.
+Integrating its reciprocal square over each interval of length $a$
+gives $a/(L_nL_{n+1})$, so
 $$
-\A_{\mathrm{fan}}=\sum_{n\in\Z}\frac1{L_nL_{n+1}}.
-$$
-Recall that $L_n=l_a((n+\tau)a)$. Let $\widetilde l_a$
-be the piecewise linear function joining the consecutive
-points $((n+\tau)a,L_n)$. Integrating over each interval gives
-$$
-\int_{(n+\tau)a}^{(n+1+\tau)a}
-\frac{dt}{\widetilde l_a(t)^2}
-=\frac{a}{L_nL_{n+1}}.
-$$
-Summing over $n$, we obtain
-$$
-\A_{\mathrm{fan}}
+\A_{\mathrm{fan}}=\sum_{n\in\Z}\frac1{L_nL_{n+1}}
 =\frac1a\int_{\R}\frac{dt}{\widetilde l_a(t)^2}.
 $$
-
-We now estimate this integral as $a\to0$.
-Set $g(t)=\log(1+e^{-2t})$ for $t\geq0$.
-Since $\arccosh x=\log(2x)+O(x^{-2})$ and
-$e^{-b}=\tanh a$, the length formula
-\eqref{eq:fan-length-function} gives
+Put $g(t)=\log(1+e^{-2t})$ for $t\geq0$.
+The length formula \eqref{eq:fan-length-function} and
+$\arccosh x=\log(2x)+O(x^{-2})$ give
+$l_a(t)=2(b+|t|+g(|t|))+O(a^2)$ uniformly in $t$.
+Since $0<l_a''\leq2\cosh a$ by \eqref{eq:fan-curvature-function},
+the interpolation error is also $O(a^2)$, uniformly in $\tau$.
+Moreover, convexity and $\cosh(b+|t|)\leq\coth a\cosh t$ give
+$\widetilde l_a(t)\geq l_a(t)\geq2(b+|t|)$.
+In particular, $\A_{\mathrm{fan}}\leq1/(2ab)$.
+Replacing $\widetilde l_a(t)^{-2}$ by $1/(4(b+|t|+g(|t|))^2)$
+introduces an error of $O(a^2(b+|t|)^{-3})$. Thus
 $$
-l_a(t)=2(b+|t|+g(|t|))+O(a^2)
-$$
-uniformly in $t$. Moreover, the bound
-$0<l_a''\leq2\cosh a$ in \eqref{eq:fan-curvature-function}
-shows that the error of linear interpolation is $O(a^2)$.
-Hence
-$$
-\widetilde l_a(t)=2(b+|t|+g(|t|))+O(a^2).
-$$
-By convexity of $l_a$ and the inequality
-$\cosh(b+|t|)\leq\coth a\cosh t$, we also have
-$$
-\widetilde l_a(t)\geq l_a(t)\geq2(b+|t|).
-$$
-Integrating the reciprocal squares gives
-$\A_{\mathrm{fan}}\leq1/(2ab)$.
-The preceding estimates yield
-$$
-\frac1{\widetilde l_a(t)^2}
-=\frac1{4(b+|t|+g(|t|))^2}
-+O\left(\frac{a^2}{(b+|t|)^3}\right).
-$$
-Integrating over $\R$ and using evenness of the main term,
-we obtain
-$$
-\A_{\mathrm{fan}}
-=\frac1{2a}\int_0^\infty\frac{dt}{(b+t+g(t))^2}
-+O(a/b^2).
-$$
-We now bound the area outside the fan triangles. For two consecutive
-fan classes $u,v$, the trace across their Farey edge is that of the
-systole, so $x_{u-v}\leq\max(x_u,x_v)$. By \eqref{eq:vieta}, this
-implies $x_{u+v}>\max(x_u,x_v)$ because $\min(x_u,x_v)>2$.
-The same condition holds at each subsequent edge, since the trace
-across it is an old endpoint trace. Thus every insertion takes the
-larger root of \eqref{eq:2trace}, and all lengths are at least
-$l_a(0)\geq2b$. For sufficiently small $a$,
-Proposition~\ref{prop:scalar-defect} therefore bounds every length
-deficit by $11e^{-2l_a(0)}=O(a^4)$, since $e^{-b}=\tanh a$.
-Induction on the insertions gives, for coprime positive integers $p,q$,
-$$
-\|pu+qv\|_X\geq pL_u+qL_v-O((p+q-1)a^4).
-$$
-Since $L_u,L_v\geq2b$, homogeneity and continuity give
-$$
-\|pu+qv\|_X\geq(1-O(a^4/b))(pL_u+qL_v)
-$$
-for all real $p,q\geq0$. The fan triangle in this sector is defined by
-$pL_u+qL_v\leq1$. Its dilation by a factor $1+O(a^4/b)$ therefore
-contains the part of $\B_X$ in that sector. Summing over the fan
-sectors gives
-$$
-0\leq\A(X)-\A_{\mathrm{fan}}
-=O(a^4/b)\A_{\mathrm{fan}}=O(a^3/b^2).
+\A_{\mathrm{fan}}=\frac1{2a}\int_0^\infty
+\frac{dt}{(b+t+g(t))^2}+O(a/b^2).
 $$
 
-It remains to expand the integral. Since $0\leq g(t)\leq e^{-2t}$,
-both $g(t)^2$ and $tg(t)$ are integrable. Taylor expansion in $g(t)$
-and $|(b+t)^{-3}-b^{-3}|\leq3t/b^4$ give
+For consecutive fan classes $u,v$, the opposite trace is the systole
+trace, so \eqref{eq:vieta} gives $x_{u+v}>\max(x_u,x_v)$.
+Inductively, the same comparison holds at every subsequent Farey
+insertion in this sector. Every insertion uses the larger root and
+all lengths are at least $l_a(0)\geq2b$. For small $a$,
+Proposition~\ref{prop:scalar-defect} bounds each length deficit
+by $11e^{-2l_a(0)}=O(a^4)$. Induction on the insertions gives
+$$
+\|pu+qv\|_X\geq pL_u+qL_v-O((p+q-1)a^4)
+$$
+for coprime positive integers $p,q$. As $L_u,L_v\geq2b$, homogeneity
+and continuity give $\|pu+qv\|_X\geq(1-O(a^4/b))(pL_u+qL_v)$
+for all real $p,q\geq0$. Thus dilating the fan triangles by a factor
+$1+O(a^4/b)$ covers the norm ball, and
+$$
+0\leq\A(X)-\A_{\mathrm{fan}}=O(a^4/b)\A_{\mathrm{fan}}=O(a^3/b^2).
+$$
+All error bounds are uniform in the twist. Finally, Taylor expansion
+gives
 $$
 \int_0^\infty\frac{dt}{(b+t+g(t))^2}
 =\frac1b-\frac{2}{b^3}\int_0^\infty g(t)dt+O(b^{-4}).
 $$
-Integrating the logarithm series yields
-$\int_0^\infty g(t)dt=\frac12\sum_{j\geq1}(-1)^{j+1}/j^2=\pi^2/24$.
-Since $O(a/b^2)$ and $O(a^3/b^2)$ are both $o(1/(ab^4))$, we obtain
-$$
-\A(X)=\frac1{2ab}\left(1-\frac{\pi^2}{12b^2}+O(b^{-3})\right).
-$$
-Substituting $s_X=2a$ and $b=\log(1/a)+O(a^2)$ proves
-\eqref{eq:Expansion}. Since $ab^4\to0$, subtracting the fixed
-area $\A(\Xmod)$ gives the same expansion.
+Indeed, $0\leq g(t)\leq e^{-2t}$, so $g^2$ and $tg$ are integrable,
+and $|(b+t)^{-3}-b^{-3}|\leq3t/b^4$.
+Integrating the logarithm series gives $\int_0^\infty g(t)dt=\pi^2/24$.
+Since $b=\log(1/a)+O(a^2)$ and $ab^4\to0$, these estimates give
+\eqref{eq:Expansion}, including the assertion for the area gap.
 
-\emph{Uniform bounds.}
-Divide $\A(X)-\A(\Xmod)$ by
-$p_2e^{\sqrt{3p_2/2}}/(1+p_2)^{3/2}$ on the nonmodular tori.
-We show that this quotient has positive limits at the modular point
-and at the cusp. As $p_2\to0$, the denominator is asymptotic to $p_2$,
-so the quotient tends to $\kappa>0$ by
-Corollary~\ref{cor:modular-minimum}.
-
-As $s_X\to0$, the discriminant inequality $\mathscr D(x,y)\geq0$,
-Proposition~\ref{prop:markoff-reduction}, and reducedness give
+\paragraph{Global bounds for the area gap.}
+The quadratic growth near the modular torus and the cusp expansion
+also give a uniform comparison on moduli space.
+There are universal constants $c,C>0$ such that every $X$ satisfies
+$$
+c\frac{p_2e^{\sqrt{3p_2/2}}}{(1+p_2)^{3/2}}
+\leq\A(X)-\A(\Xmod)
+\leq C\frac{p_2e^{\sqrt{3p_2/2}}}{(1+p_2)^{3/2}}.
+$$
+To see this, let $Q(X)$ be the ratio of the area gap to the expression
+$p_2e^{\sqrt{3p_2/2}}/(1+p_2)^{3/2}$.
+Near the modular torus, $Q(X)\to\kappa>0$ by
+Corollary~\ref{cor:modular-minimum}. For a reduced triple,
+Proposition~\ref{prop:markoff-reduction} and the discriminant give
 $$
 \frac{2}{\sqrt{x^2-4}}\leq\frac yx\leq\frac1{\sqrt{x-2}},
-\qquad 1\leq\frac zy\leq\frac x2.
+\quad 1\leq\frac zy\leq\frac x2.
 $$
-Substituting $x=2\cosh(s_X/2)$ yields
-$y/x=(2/s_X)(1+O(s_X^2))$ and $z/y=1+O(s_X^2)$.
-Since $\log(z/x)=\log(y/x)+\log(z/y)$ and both summands are nonnegative,
-\eqref{eq:p_2} gives
-$$
-\log(y/x)\leq\sqrt{3p_2/2}\leq\log(z/x),
-$$
-so $\sqrt{3p_2/2}=\log(2/s_X)+O(s_X^2)$.
-The denominator is therefore asymptotic to
-$\sqrt{6}/(s_X\log(2/s_X))$, and the cusp expansion
-\eqref{eq:Expansion} gives the limit $1/\sqrt{6}$ for the quotient.
+With $x=2\cosh(s_X/2)$, these inequalities yield
+$\log(y/x)=\log(2/s_X)+O(s_X^2)$ and $\log(z/y)=O(s_X^2)$.
+By \eqref{eq:p_2}, $\sqrt{3p_2/2}=\log(2/s_X)+O(s_X^2)$.
+It follows from \eqref{eq:Expansion} that $Q(X)\to1/\sqrt6$
+as $s_X\to0$. Away from these two ends, the reduced triples form a
+compact set on which $Q$ is continuous and positive by
+Theorem~\ref{thm:global-area}. This proves the bounds.
 
-Outside a neighborhood of the modular point and the region of
-sufficiently small systole, the reduced triples form a compact set
-by Proposition~\ref{prop:markoff-reduction}. The quotient is continuous
-and positive there by Theorem~\ref{thm:global-area}. Together with
-its two positive limits, this gives the required bounds on all
-nonmodular tori. At the modular torus both sides of each inequality
-are zero.
+\paragraph{Dual area and the Mahler product.}
+Using the standard inner product,
+we identify the dual space $(\R^2)^*$ with $\R^2$. The dual norm and its unit ball
+are defined by
+$$
+\|\lambda\|_{X,*}=\sup_{v\in\B_X}|\langle \lambda,v\rangle|,\qquad \B_X^*=\{\lambda\in\R^2:\|\lambda\|_{X,*}\leq1\}.
+$$
+See Figure~\ref{fig:dual-introduction}, reproduced from
+\cite[Figure~3]{DLN}. For background on stable norms and their duals, see
+\cite{Federer1974,BangertKatz}. 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1.25cm,line cap=round,line join=round]
+  % One common coordinate plane and one common Euclidean scale.
+  \draw[->,black!35] (-2.25,0)--(2.25,0);
+  \draw[->,black!35] (0,-2.25)--(0,2.25);
+
+  % Dual body.
+  \draw[thick,dashed] plot coordinates {
+    (-1.600647,-0.324200) (-0.324200,-1.600647)
+    (0.324200,-1.924847) (1.557457,-1.924847)
+    (1.643837,-1.881657) (1.881657,-1.643837)
+    (1.924847,-1.557457) (1.924847,-0.324200)
+    (1.600647,0.324200) (0.324200,1.600647)
+    (-0.324200,1.924847) (-1.557457,1.924847)
+    (-1.643837,1.881657) (-1.881657,1.643837)
+    (-1.924847,1.557457) (-1.924847,0.324200)
+  } -- cycle;
+
+  % Primal McShane--Rivin unit ball.
+  \fill[black!10] plot coordinates {
+    (-0.567296,-0.283648) (-0.519522,-0.519522)
+    (-0.283648,-0.567296) (-0.000000,-0.519522)
+    (0.184940,-0.369881) (0.283648,-0.283648)
+    (0.369881,-0.184940) (0.519522,0.000000)
+    (0.567296,0.283648) (0.519522,0.519522)
+    (0.283648,0.567296) (0.000000,0.519522)
+    (-0.184940,0.369881) (-0.283648,0.283648)
+    (-0.369881,0.184940) (-0.519522,-0.000000)
+  } -- cycle;
+  \draw[very thick] plot coordinates {
+    (-0.567296,-0.283648) (-0.519522,-0.519522)
+    (-0.283648,-0.567296) (-0.000000,-0.519522)
+    (0.184940,-0.369881) (0.283648,-0.283648)
+    (0.369881,-0.184940) (0.519522,0.000000)
+    (0.567296,0.283648) (0.519522,0.519522)
+    (0.283648,0.567296) (0.000000,0.519522)
+    (-0.184940,0.369881) (-0.283648,0.283648)
+    (-0.369881,0.184940) (-0.519522,-0.000000)
+  } -- cycle;
+
+  % A boundary vector v of the dual body and its two supporting lines.
+  \draw[->,very thick] (0,0)--(1.924847,-0.940829)
+    node[pos=1,right] {$\lambda$};
+  \fill (1.924847,-0.940829) circle (1.25pt);
+
+  \draw[dotted,thick] (-0.555797,-2.200000)--(1.594840,2.200000);
+  \draw[dotted,thick] (-1.594840,-2.200000)--(0.555797,2.200000);
+
+  \fill (0.519522,0) circle (1.2pt) node[right=1pt] {$v$};
+  \fill (-0.519522,0) circle (1.2pt) node[left=1pt] {$-v$};
+
+  \node[rotate=64,anchor=south] at (1.37,1.64)
+    {$\langle \lambda,\cdot\rangle=1$};
+  \node[rotate=64,anchor=north] at (-1.39,-1.66)
+    {$\langle \lambda,\cdot\rangle=-1$};
+
+  \node at (-0.0,0.20) {$\B_X$};
+  \node at (-1.50,1.45) {$\B_X^*$};
+\end{tikzpicture}
+\caption{The unit ball $\B_X$ and its dual body $\B_X^*$, where $X$ is the modular torus.}
+\label{fig:dual-introduction}
+\end{figure}
+Doan, Li, and Nguyen proved the identity
+\cite[Theorem~1.3]{DLN}
+$$
+\mathcal A^*(X)
+=4\sum_\gamma\ell_X(\gamma)\log\coth\frac{\ell_X(\gamma)}2,
+$$
+where $\A^*(X):=\Area(\B_X^*)$ and the sum runs over unoriented essential simple closed geodesics.
+The \emph{Mahler product}
+$$
+\operatorname{Mah}(X)=\A(X)\A^*(X)
+$$
+is invariant under invertible linear changes of coordinates and
+rescaling of the norm, and therefore measures the shape of the ball. The planar Mahler inequality \cite{Mahler,Reisner} and the
+Blaschke--Santal\'o inequality \cite{MeyerPajor} give
+$8\leq \operatorname{Mah}(X)\leq\pi^2$, with equality precisely for parallelograms
+and ellipses, respectively. See
+\cite{BoroczkyMakaiMeyerReisner,Ivaki} for planar stability
+estimates and \cite{Schneider,FradeliziMeyerZvavitch} for background.
+The lower bound is the planar case of the symmetric Mahler
+conjecture on minimum volume products in arbitrary
+dimension.\footnote{A recent preprint released by OpenAI
+\cite{OpenAIMahler} reports a proof of the symmetric Mahler
+conjecture in every dimension.} However, these bounds are strict in the family of hyperbolic once-punctured tori, since
+$\B_X$ is strictly convex and has corners at rational directions
+\cite{McShaneRivinTori,DLN}. We propose
+the following conjecture for the maximum Mahler product
+within this family.
+
+\begin{conjecture}\footnote{After receiving our preliminary draft, Ying Zhang
+began working on Conjecture~\ref{conj:mahler-maximum}
+and later reported a joint proof with Hu Tan~\cite{TanZhang26}, based on our
+method. They also show that the Mahler
+product tends to $8$ as $s_X\to0$. We have not verified their proofs.}\label{conj:mahler-maximum}
+Every complete finite-area hyperbolic once-punctured torus $X$ satisfies
+$$
+\operatorname{Mah}(X)\leq \operatorname{Mah}(\Xmod),
+$$
+with equality exactly when $X$ and $\Xmod$ are isometric.
+\end{conjecture}
+Together with Theorem~\ref{thm:global-area}, Conjecture \ref{conj:mahler-maximum} would give
+$$
+\A^*(X)
+=\frac{\operatorname{Mah}(X)}{\A(X)}
+\leq\frac{\operatorname{Mah}(\Xmod)}{\A(\Xmod)}
+=\A^*(\Xmod),
+$$
+with strict inequality for every nonmodular torus, thus $\Xmod$
+uniquely minimizes $\A$, $-\A^*$, and $-\operatorname{Mah}$.
+The dual area also governs an intersection-counting problem. Let $\alpha,\beta$ range over unoriented essential simple closed
+geodesics, and let $i(\alpha,\beta)$ denote their geometric
+intersection number. For primitive homology vectors $(p,q)$
+and $b$ representing them,
+$i(\alpha,\beta)=|\langle(-q,p),b\rangle|$.
+Thus, by continuity, the intersection bound below is equivalent
+to $(-q,p)\in L\B_X^*$.
+The rotation $(p,q)\mapsto(-q,p)$ preserves the integer lattice
+and area, so the lattice argument used in \eqref{eq:Counting} gives
+\begin{equation}\label{eq:ICounting}
+    \#\{\alpha:i(\alpha,\beta)\leq L\ell_X(\beta)
+          \text{ for every }\beta\}=\frac3{\pi^2}\A^*(X)L^2+O_X(L\log L).
+\end{equation}
+The modular torus would therefore have more curves satisfying this
+intersection bound than each fixed nonmodular torus for all
+sufficiently large $L$.
+The two areas also govern lattice counting for the Thurston metric.
+For the once-punctured torus, the stable norm gives the following
+explicit consequence of the general lattice-counting theorem of
+Gorodnik and Nevo \cite{GorodnikNevo}.
+
+\begin{proposition}[Thurston lattice counting]\label{prop:thurston-counting}
+Let $X,Y$ be complete finite-area hyperbolic once-punctured tori,
+and let $\operatorname{Mod}(S)$ be the orientation-preserving
+mapping class group. Set
+$$
+N_{X,Y}(R)=
+\#\{\phi\in\operatorname{Mod}(S):
+d_{\mathrm{Th}}(X,\phi Y)\leq R\}.
+$$
+Then
+\begin{equation}\label{eq:thurston-torus-counting}
+N_{X,Y}(R)=
+\frac{6}{\pi^2}\A^*(X)\A(Y)e^{2R}
++o_{X,Y}(e^{2R}).
+\end{equation}
+In particular,
+$$
+N_{X,X}(R)\sim
+\frac{6}{\pi^2}\operatorname{Mah}(X)e^{2R}.
+$$
+\end{proposition}
+For fixed $X$, Theorem~\ref{thm:global-area} therefore gives
+$N_{X,\Xmod}(R)<N_{X,Y}(R)$ for each fixed nonmodular $Y$
+and all sufficiently large $R$.
+When $X=Y$, Conjecture~\ref{conj:mahler-maximum} predicts that
+the modular torus maximizes the leading coefficient.
+\begin{proof}[Proof sketch of Proposition \ref{prop:thurston-counting}]
+The homology action identifies $\operatorname{Mod}(S)$ with
+$\operatorname{SL}_2(\Z)$ \cite{FarbMargalit}. Both $A$ and $-A$
+are counted, although they act identically on Teichm\"uller space.
+Thurston's length-ratio formula
+\cite[Theorem~8.5]{ThurstonMinimalStretch} reduces the count,
+after matrix inversion, to integral points in
+$$
+\Omega_R=\{g\in\operatorname{SL}_2(\R):
+g\B_X\subset e^R\B_Y\}.
+$$
+With Haar volume normalized so that
+$\operatorname{SL}_2(\R)/\operatorname{SL}_2(\Z)$ has volume one,
+$$
+\operatorname{vol}(\Omega_R)
+\sim\frac6{\pi^2}\A^*(X)\A(Y)e^{2R}.
+$$
+The verification of well-roundedness
+\cite[Definition~1.1]{GorodnikNevo} is left to the reader.
+The lattice-counting theorem
+\cite[Theorem~1.7 and Remark~4.6(ii)]{GorodnikNevo}
+then gives \eqref{eq:thurston-torus-counting}.
 \end{proof}
+\paragraph{Critical points and rigidity.}
+Numerical computations also suggest that the square punctured
+torus, represented by the trace triple $(2\sqrt2,2\sqrt2,4)$,
+is a saddle point of $\A,\mathcal A^*,\operatorname{Mah}$. These extremal observations raise a broader question about the full
+critical-point structure of these functions. Recall that a smooth function is \emph{Morse} if its Hessian is nondegenerate
+at every critical point. Classical examples on Teichm\"uller space
+include sums of geodesic lengths of curves that fill the surface\cite{Wolpert1987}.
+Chen constructed $C^2$-Morse approximations to the systole on
+moduli space \cite{Chen2025Morse}. For sufficiently small smoothing
+parameter, these have exactly two critical points on the moduli space
+of once-punctured tori: a maximum at the modular torus and a saddle
+at the square punctured torus \cite[Section~8.2]{Chen2025Morse}.
+Related work on the topological Morse property, defined using
+homeomorphic local coordinates \cite{Morse1959}, concerns systoles
+\cite{SchmutzSchaller1999,Akrout2003} and the diameter
+\cite{IrmerSaha2026}.
+
+\begin{question}\label{qu:morse-invariants}
+Are $\A$, $-\A^*$, and $-\operatorname{Mah}$ Morse functions
+on the Teichm\"uller space of the once-punctured torus,
+each having, modulo the mapping class group, exactly two
+critical points: a minimum at the modular torus and a saddle
+at the square punctured torus?
+\end{question}
+Corollary~\ref{cor:modular-minimum} establishes the nondegenerate
+minimum at the modular torus for $\A$.
+
+The norm-ball area governs the growth of simple geodesics at
+large lengths, while the systole records the shortest length.
+To incorporate information from all length scales, following
+Babenko and Massart's use of zeta functions for stable norms
+\cite{BabenkoMassart2017}, define, for $p>2$,
+$$
+F_p(X)=
+\left(
+(p-2)\zeta(p)\sum_\gamma \ell_X(\gamma)^{-p}
+\right)^{-1/p},
+$$
+where the sum runs over unoriented essential simple closed
+geodesics and $\zeta$ is the Riemann zeta function.
+The sum weights each simple geodesic by an inverse power of its
+length, giving increasing emphasis to the shortest geodesics
+as $p$ grows.
+The factor $\zeta(p)$ accounts for positive multiples of
+primitive homology classes.
+The counting asymptotic \eqref{eq:Counting} and domination by
+the shortest lengths give, for every fixed $X$,
+$$
+\lim_{p\downarrow2}F_p(X)=\A(X)^{-1/2},\qquad
+\lim_{p\to\infty}F_p(X)=\sys(X).
+$$
+This interpolation motivates the following analogue of
+Chen's critical-point description.
+\begin{question}\label{qu:morse-interpolation}
+For every $p>2$, is $F_p$ a Morse function on the
+Teichm\"uller space of the once-punctured torus,
+with exactly two critical orbits under the mapping class group:
+a maximum at the modular torus and a saddle at the
+square punctured torus?
+\end{question}
+
+The counting formulas \eqref{eq:Counting} and \eqref{eq:ICounting}
+associate two leading coefficients to each torus. Numerical
+computations suggest that these two coefficients together
+determine its isometry class.
+\begin{question}\label{conj:area-rigidity}
+Is a complete finite-area hyperbolic once-punctured torus determined
+up to isometry by the pair $(\A,\mathcal A^*)$?
+\end{question}
+To answer this question, it would suffice to show that, for every
+$c>\A(\Xmod)$, the level set $\A=c$ in the reduced region is a single
+arc along which $\mathcal A^*(X)$ is strictly monotone.
+Geometrically, this would mean that the intersection counting
+coefficient distinguishes tori with the same ordinary counting
+coefficient. The Farey area expansion and the dual-area identity
+above provide formulas for studying this monotonicity.
+The main difficulty is to control the derivatives throughout
+the reduced region, especially as $x\to2$, where the systole
+tends to zero.
+
+\paragraph{The length threshold.}
+For each nonmodular torus $X$, define
+$$
+L_0(X)=\sup\{L\geq0:N_X(L)\leq N_{\Xmod}(L)\},
+$$
+which is finite by Theorem~\ref{thm:global-area}. While the leading
+coefficients and error terms in simple-geodesic counting have been
+extensively studied, the dependence of this threshold on $X$
+appears to be unexplored.
+
+One can show that $L_0$ is lower semicontinuous and satisfies
+$$
+cp_2^{-1/2}\leq L_0(X)\leq Cp_2^{-1}\log(1/p_2)
+$$
+near the modular torus, for some universal constants $c,C>0$.
+At the cusp, $L_0(X)\sim2\log(4/s_X)$ uniformly in the twist.
+Thus $L_0$ diverges at both ends of moduli space and attains a
+global minimum. Combining the fan construction of
+Section~\ref{sec:short-systole} with lattice counting estimates
+and finitely many trace comparisons gives
+$$
+\min_{X\ne\Xmod}L_0(X)
+=\min_{a>0}2\arccosh\left(\coth a\cosh\frac{11a}{2}\right)
+\approx5.642172.
+$$
+The minimizer is unique up to isometry, lies on the boundary $y=z$,
+and has systole approximately $0.427218$. We leave the proofs to
+future work.
+
+Near the modular torus, balancing the quadratic area increase
+from Corollary~\ref{cor:modular-minimum} against the conjectural
+counting error of order $L^{1/2+\varepsilon}$
+\cite{McShaneRivinTori,Risager2026} suggests a growth exponent
+of $2/3$ in $1/p_2$, which is also supported by numerical experiments.
+
+\begin{question}\label{qu:length-threshold}
+Is $L_0(X)$ comparable to $p_2^{-2/3}$ near the modular torus?
+\end{question}
+
+\paragraph{Higher complexity.}
+For a complete finite-area hyperbolic surface of type $(g,n)$,
+put $D=6g-6+2n>0$. The analog of the norm-ball area is
+the Mirzakhani function
+$$
+m(X)=\mu_{\mathrm{Th}}
+\{\lambda\in\mathcal{ML}_{g,n}:\ell_X(\lambda)\leq1\}.
+$$
+Mirzakhani's counting theorem gives
+$N_X(L)\sim c_{g,n}m(X)L^D$, where $c_{g,n}>0$ depends
+only on the topological type \cite{MirzakhaniGrowth}. The length threshold also extends to this setting: whenever
+$m(X)>m(Y)$, the quantity
+$$
+L_0(X,Y)=\sup\{L\geq0:N_X(L)\leq N_Y(L)\}
+$$
+is finite. It is natural to study its behavior as $X$ approaches
+the level set $m(X)=m(Y)$, particularly when $Y$ minimizes the
+Mirzakhani function.
+
+The interpolation above extends by defining, for $p>D$,
+$$
+G_p(X)=
+\left(
+\frac{p-D}{D c_{g,n}}
+\sum_\gamma\ell_X(\gamma)^{-p}
+\right)^{-1/p}.
+$$
+Partial summation and domination by the shortest
+lengths give, for every fixed $X$,
+$$
+\begin{aligned}
+\lim_{p\downarrow D}G_p(X)&=m(X)^{-1/D},\qquad
+\lim_{p\to\infty}G_p(X)&=\sys(X).
+\end{aligned}
+$$
+One may ask for which $p>D$ these functions are Morse and
+how their critical points depend on $p$.
+Up to an additive constant independent of $X$,
+$$
+\log G_p(X)
+=-\frac1p\log\sum_\gamma e^{-p\log\ell_X(\gamma)}.
+$$
+This suggests adapting Chen's analysis to logarithmic length
+functions \cite{Chen2025Morse}.
+
+The dual-area question requires a construction on measured
+lamination space. On closed surfaces of higher genus,
+separating curves are homologically trivial, so the homological
+stable norm does not capture all simple curves.
+Moreover, $\mathcal{ML}_{g,n}$ has no canonical global
+vector-space structure on which to take a dual space.
+The intersection-counting interpretation \eqref{eq:ICounting} leads to the set
+$$
+\{\lambda\in\mathcal{ML}_{g,n}:
+i(\lambda,\mu)\leq\ell_X(\mu)
+\text{ for every }\mu\in\mathcal{ML}_{g,n}\}.
+$$
+This is the unit ball considered by Rafi and Souto
+\cite[Equation~(1.2)]{RafiSouto}.
+Its Thurston volume, denoted by $m^*(X)$, appears in their lattice-counting theorem
+for the Thurston metric on closed surfaces
+\cite[Theorem~1.1]{RafiSouto}.
+Erlandsson and Souto extend this lattice-counting theorem to
+punctured surfaces of genus at least two
+\cite[Theorem~12.6 and Exercise~12.6]{ErlandssonSoutoBook}.
+Taking the same surface as the base point and orbit
+representative gives a counting interpretation to
+$m(X)m^*(X)$, extending the torus interpretation
+in Proposition~\ref{prop:thurston-counting}.
+This motivates studying the extrema
+and Morse properties of $m$, $m^*$, and $mm^*$.
 
 \appendix
 \section*{Appendix}
