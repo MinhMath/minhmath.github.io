@@ -1081,9 +1081,8 @@ The second-named author is supported by the NUS President's
 Graduate Fellowship.
 
 \paragraph{Declaration of AI use.}
-ChatGPT (OpenAI) assisted us
-with technical estimates and numerical experiments. We carefully worked through and refined the arguments, devoting substantial effort to simplifying the calculations, clarifying their geometric meaning, and making the paper accessible to a broader readership. We take
-full responsibility for the final manuscript.
+ChatGPT (OpenAI) assisted us with technical estimates and numerical experiments. We carefully worked through and refined the arguments, devoting substantial effort to simplifying the calculations, clarifying their geometric meaning, and making the paper accessible to a broader
+readership. We take full responsibility for the final manuscript.
 
 \section{Preliminaries}
 \label{sec:coordinates}
@@ -1432,28 +1431,9 @@ G_{xx}&G_{xy}\\
 G_{xy}&G_{yy}
 \end{pmatrix}.
 $$
-For a direction $v\in\R^2$, the directional derivative is
-$$
-D_vG=\nabla G\cdot v.
-$$
-Thus $\nabla G=0$ means that $G$ has zero first-order slope in every
-direction. Suppose the segment $q+sv$, $0\leq s\leq1$, lies in the
-domain of $G$. Applying Taylor's theorem \cite[Theorem~5.15]{Rudin}
-to $s\mapsto G(q+sv)$ gives, for some $\theta\in(0,1)$,
-\begin{equation}
-\label{eq:taylor-segment}
-G(q+v)-G(q)
-=\nabla G(q)\cdot v+\frac12v^{\mathsf T}\Hess G(q+\theta v)v.
-\end{equation}
-By continuity of the Hessian, as $v\to0$ we have
-\begin{equation}
-\label{eq:taylor-quadratic}
-G(q+v)-G(q)
-=\nabla G(q)\cdot v+\frac12v^{\mathsf T}\Hess G(q)v+o(|v|^2).
-\end{equation}
-The notation $\Hess G(q)\geq0$ means that
-$v^{\mathsf T}\Hess G(q)v\geq0$ for every vector $v$.
-On a convex domain, $G$ is convex exactly when this holds at every point.
+For a direction $v\in\R^2$, the directional derivative is $D_vG=\nabla G\cdot v$.
+Thus $\nabla G=0$ means that $G$ has zero first-order slope in every direction.
+
 Let
 $$
 \Sigma
@@ -1475,7 +1455,7 @@ coordinates. On the branch $z=z_-(x,y)$, define
 $$
 F(x,y)=\widetilde F(x,y,z_-(x,y)).
 $$
-Then
+Then, for some real $\kappa$,
 $$
 \nabla F(3,3)=0,
 \qquad
@@ -1485,9 +1465,8 @@ $$
 \begin{pmatrix}
 2&1\\
 1&2
-\end{pmatrix}
+\end{pmatrix}.
 $$
-for some real $\kappa$.
 \end{lemma}
 
 \begin{proof}
@@ -2166,12 +2145,9 @@ and bounding the logarithms by \eqref{eq:log-remainder} gives
 $$
 \A_6(\Xmod)<0.89183.
 $$
-Lemma~\ref{lem:small-modular-remainder} therefore gives
-\begin{equation*}
+Lemma~\ref{lem:small-modular-remainder} therefore gives $
 \A(\Xmod)<0.89183+0.000005
-<0.892.
-\qedhere
-\end{equation*}
+<0.892.$
 \end{proof}
 
 \subsection{Taylor expansion of the polygon area}
@@ -2770,14 +2746,14 @@ Evaluating them at $6/25$ and $21/80$ gives
 $$
 \frac1{p_2}\sum_{n=9}^{19}|H_n|<
 \begin{cases}
-\frac1{400},&0<t\leq\frac6{25},\\
-\frac1{200},&\frac6{25}<t\leq\frac{21}{80},
+1/400,&0<t\le 6/25,\\
+1/200,&6/25<t\le 21/80,
 \end{cases} \qquad \qquad
 \frac1{p_2}\left|\sum_{n=20}^{\infty}H_n\right|
 <
 \begin{cases}
-\frac{19}{2000},&0<t\leq\frac6{25},\\
-\frac1{20},&\frac6{25}<t\leq\frac{21}{80}.
+19/2000,&0<t\le 6/25,\\
+1/20,& 6/25<t\le 21/80.
 \end{cases}
 $$
 Adding the finite-sum and tail bounds proves the theorem.
@@ -2796,13 +2772,13 @@ For a nonmodular reduced triple,
 $$
 \frac{p_3}{p_2}<
 \begin{cases}
-\frac7{60},&0<t<\frac6{25},\\
-\frac1{120},&t\geq\frac6{25}.
+7/60,&0<t<6/25,\\
+1/120,&t\ge 6/25.
 \end{cases}
 $$
 If $\sys(X)\geq7/5$, then 
-$t<\frac{21}{80}$, and
-$p_2<\frac{441}{3200}$.
+$t<21/80$, and
+$p_2<441/3200$.
 \end{lemma}
 
 \begin{proof}
@@ -3264,59 +3240,73 @@ obtained by twisting about a systole.
 The same construction will be used in
 Section~\ref{sec:completion} to derive the cusp expansion.
 
-Let $\gamma$ be an oriented simple closed geodesic of length $2a$,
-and let $p_l,p_r$ be the orthogonal projections of the cusp onto
-$\gamma$ from its left and right sides, respectively.
-Following \cite{Gaster2026}, define the relative twist number
-$$
-\tau=\frac{d}{2a}\in[0,1),
-$$
-where $d$ is the distance from $p_l$ to $p_r$ along the positive
-orientation of $\gamma$, taken modulo $2a$. The following formula connects this geometric parameter with
-the fan recurrence studied in
-\cite[Section~3]{Bowditch} and
-\cite[Equation~(24)]{HuTanZhang2015}. The same computation is used in \cite{DLN} to study
-the corners of the stable-norm ball.
+The following fan trace formula is a real specialization of
+Bowditch's formula \cite[Section~5, before Lemma~5.4]{Bowditch};
+see also \cite[Equation~(24)]{HuTanZhang2015}.
+The same recurrence is used in \cite{DLN} to study
+the corners of the stable-norm ball. For the reader's convenience, we include a short proof.
 
 \begin{lemma}[Trace formula for a fan]
 \label{lem:balanced-fan}
-Let $\gamma$ be a primitive class with $\|\gamma\|_X=2a$
-and relative twist number $\tau$.
-There exists a Farey neighbor $\gamma'$ of $\gamma$ such that,
-for every $n\in\Z$,
+Let $\gamma$ be a primitive class with $\|\gamma\|_X=2a$.
+There exist a Farey neighbor $\gamma'$ of $\gamma$ and a parameter
+$\tau\in[0,1)$ such that, for every $n\in\Z$,
 $$
-x_{\gamma'+n\gamma}
-=2\coth a\cosh((n+\tau)a).
+x_{\gamma'+n\gamma}=2\coth a\cosh((n+\tau)a).
 $$
 \end{lemma}
 
 \begin{proof}
-The Fenchel--Nielsen matrix representation
-\cite[Section~1 and proof of Proposition~2.1]{ParkerParkkonen1998}
-gives $x_{\gamma'+n\gamma}
-=Ae^{na}+Be^{-na}$, where
-$A=\coth a e^{s/2}$, $B=\coth a e^{-s/2}$, and $s=\log(A/B)$ is the signed twist distance relative to
-the reference curve $\gamma'$.
-The common perpendicular between the two boundaries of the cut
-surface and the perpendicular rays from the cusp have antipodal
-feet on each boundary. Thus $s\equiv\pm d\pmod{2a}$. Reversing $\gamma'$ changes $s$ to $-s$, while replacing
-$\gamma'$ by $\gamma'+k\gamma$ changes $s$ to $s+2ka$.
-We may therefore choose $\gamma'$ so that $s=d=2a\tau$,
-giving the desired formula.
+Let $\gamma'$ be a Farey neighbor of $\gamma$.
+The recurrence \eqref{eq:sector-trace-recursion} gives
+$x_{\gamma'+n\gamma}=Ae^{na}+Be^{-na}$.
+Substituting into the Markoff equation gives $AB=\coth^2 a$.
+Since all traces are positive, we have $A,B>0$. Therefore,
+$x_{\gamma'+n\gamma}=2\coth a\cosh((n+\tau)a)$,
+where $\tau=\frac{1}{2a}\log\frac{A}{B}$.
+Replacing $\gamma'$ by $\gamma'+k\gamma$ shifts $\tau$
+by $k$, so we can arrange $\tau\in[0,1)$.
 \end{proof}
 
-To construct the inscribed polygon, let $\gamma$ be the homology class of an
-oriented systole, so $2a=\sys(X)$, let $\tau$ be its relative twist number,
-and choose $\gamma'$ as in Lemma~\ref{lem:balanced-fan}. The classes $\gamma'+n\gamma$ form the
-fan based at $\gamma$, as in Subsection~\ref{sec:finite}.
+\begin{remark}
+The parameter $\tau$ can be chosen to be the
+\emph{relative twist number} defined by Gaster \cite{Gaster2026}.
+Let $p_l,p_r$ be the orthogonal projections of the cusp onto
+the oriented geodesic $\gamma$ from its left and right sides,
+and let $d\in[0,2a)$ be the positively oriented distance
+from $p_l$ to $p_r$ along $\gamma$.
+Cutting along $\gamma$ gives a pair of pants whose common
+perpendicular between the two boundaries has feet antipodal
+to the respective cusp projections.
+Orient this perpendicular from right to left and, after
+regluing, close it along the positive arc of length $d$
+on $\gamma$. The resulting loop represents a Farey neighbor
+$\gamma'$.
+The classical length-twist relation
+(see \cite[Equations~(2.1)-(2.2)]{BuserSemmler1988} and
+\cite[Equation~(1.3) and proof of Lemma~4.4]{ParkerParkkonen1998})
+gives
+$
+x_{\gamma'+n\gamma}=2\coth a\cosh(na+d/2).
+$
+Thus this choice of $\gamma'$ gives $\tau=d/(2a)$ in
+Lemma~\ref{lem:balanced-fan}.
+\end{remark}
+To construct the inscribed polygon, let $\gamma$ be the homology
+class of an oriented systole, so $a=\sys(X)/2< 7/10$, and choose
+$\gamma'$ and $\tau$ as in Lemma~\ref{lem:balanced-fan}.
+The preceding remark gives a geometric choice for which $\tau$
+is the relative twist number of $\gamma$.
+The classes $\gamma'+n\gamma$ form the fan based at $\gamma$,
+as in Subsection~\ref{sec:finite}.
 Write $L_n=\|\gamma'+n\gamma\|_X$ and
 $v_n=(\gamma'+n\gamma)/L_n$.
 For each $M\geq0$, the points $v_{-M-1},\ldots,v_M$, their negatives,
 and $\pm\gamma/(2a)$ form a polygon inscribed in $\B_X$, which we call a \emph{fan polygon}.
-By Lemma~\ref{lem:balanced-fan}, $L_n=l_a((n+\tau)a)$, where
+By Lemma~\ref{lem:balanced-fan},
 \begin{equation}
 \label{eq:fan-length-function}
-l_a(t):=2\operatorname{arccosh}(\coth a\cosh t).
+L_n=l_a((n+\tau)a),\text{ where }l_a(t):=2\operatorname{arccosh}(\coth a\cosh t).
 \end{equation}
 Differentiation in $t$ gives
 \begin{equation}
@@ -3361,7 +3351,7 @@ l_a''(t)=\frac{2\cosh a\cosh t}{(1+\cosh^2a\sinh^2t)^{3/2}}>0.
 \foreach \n in {0,1,2}
   \node[above right] at (V\n) {$v_{\n}$};
 \end{tikzpicture}
-\caption{One half of the fan polygon for $M=2$.}
+\caption{Half of the fan polygon for $M=2$.}
 \label{fig:fan-edge-pairing}
 \end{figure}
 
@@ -3374,61 +3364,83 @@ If $\sys(X)\leq7/5$, then $\A(X)>0.893$.
 \begin{proof}
 Use the fan polygon with $M=2$ (Figure~\ref{fig:fan-edge-pairing}).
 List the lengths in order as $\lambda=(2a,L_{-3},\ldots,L_2)$,
-indexed from $0$ to $6$. Consecutive vertices correspond to Farey neighbors. By the determinant
-calculation in Subsection~\ref{sec:farey-area}, the triangles formed
-by the origin and two opposite edges have total area
-$1/(\lambda_i\lambda_{i+1})$. Thus
-$$
-\A(X)\geq \mathcal A_{a,\tau}:=\sum_{i=0}^{6}\frac{1}{\lambda_i\lambda_{i+1}},
-$$
-with indices taken modulo $7$. By Lemma~\ref{lem:balanced-fan} and the evenness of $\cosh$,
-$\mathcal A_{a,\tau}=\mathcal A_{a,1-\tau}$, since replacing $\tau$
-by $1-\tau$ interchanges $L_n$ and $L_{-n-1}$. It therefore suffices
-to bound $\mathcal A_{a,\tau}$ for $0\leq\tau\leq1/2$.
-Since $L_{-3},L_2\leq l_a(3a)$,
-$$
-\mathcal A_{a,\tau}>\frac{1}{\lambda_0\lambda_1}+\frac{1}{\lambda_6\lambda_0}
-\geq\frac{1}{a l_a(3a)}.
-$$
-If $a\leq9/40$,
-then $\coth a>1/a\geq40/9>\cosh 1$, so $l_a(0)>2$.
-Differentiating \eqref{eq:fan-length-function} gives
-$\partial_a l_a(t)\geq-2/\sinh a\geq-2/a$. Since $l_a$ increases
-with $t\geq0$, it follows that
-$(a l_a(3a))'\geq l_a(3a)-2>0$.
-Appendix~\ref{app:fan-interval-checks} gives $l_{9/40}(27/40)<49/10$,
-so $\mathcal A_{a,\tau}>400/441$ on this range.
+indexed from $0$ to $6$. Consecutive vertices correspond to Farey neighbors.  By the determinant calculation in Subsection~\ref{sec:farey-area}, the triangles formed by the origin and two opposite edges have total area $1/(\lambda_i\lambda_{i+1})$. Thus $$ \A(X)\geq \mathcal A_{a,\tau}:=\sum_{i=0}^{6}\frac{1}{\lambda_i\lambda_{i+1}}, $$ with indices taken modulo $7$. By Lemma~\ref{lem:balanced-fan} and the evenness of $\cosh$, $\mathcal A_{a,\tau}=\mathcal A_{a,1-\tau}$, since replacing $\tau$ by $1-\tau$ interchanges $L_n$ and $L_{-n-1}$. It therefore suffices to bound $\mathcal A_{a,\tau}$ for $0\leq\tau\leq1/2$. Since $L_{-3},L_2\leq l_a(3a)$, $$ \mathcal A_{a,\tau}>\frac{1}{\lambda_0\lambda_1}+\frac{1}{\lambda_6\lambda_0} \geq\frac{1}{a l_a(3a)}.$$
 
-For each positive vector $r=(r_0,\ldots,r_6)$ and vector $w$ of
-the same size, put
+First, suppose $0<a\leq9/40$. We show that the lower bound
+$1/(a l_a(3a))$ decreases with $a$, so it suffices to evaluate
+it at $a=9/40$.
+Differentiating $a l_a(3a)$ in term of $a$ gives
+$$
+\frac{d}{da}(a l_a(3a))
+=l_a(3a)+
+\frac{2a(3\cosh a\sinh 3a-\cosh 3a/\sinh a)}
+{\sqrt{1+\cosh^2a\sinh^23a}}
+\geq l_a(3a)-\frac{2a}{\sinh a}
+\geq l_a(3a)-2>0.
+$$
+The last inequality follows from
+$\coth a\cosh(3a)\geq\sinh a+1/\sinh a\geq2$,
+which gives $l_a(3a)\geq2\arccosh 2>2$.
+By Appendix~\ref{app:fan-interval-checks},
+$l_{9/40}(27/40)<49/10$. Therefore,
+$$
+\mathcal A_{a,\tau}>
+\frac{1}{a l_a(3a)}
+\geq\frac{1}{(9/40)l_{9/40}(27/40)}
+>\frac{400}{441}>0.893.
+$$
+
+It remains to consider the rectangle
+$[9/40,7/10]\times[0,1/2]$ in the $(a,\tau)$ plane.
+The idea is to linearize the polygon area with respect to
+the lengths and use their convexity to reduce the comparison
+to the corners of smaller rectangles.
+
+For positive numbers $x,y,p,q$, the AM-GM inequality gives
+$\frac{pq}{xy}+\frac{x}{p}+\frac{y}{q}\geq3$, and hence
+$$
+\frac1{xy}\geq\frac{3-x/p-y/q}{pq}.
+$$
+The right-hand side is the first-order Taylor polynomial
+of $1/(xy)$ at $(p,q)$.
+Applying this inequality to each summand of
+$\mathcal A_{a,\tau}$ gives
+$\mathcal A_{a,\tau}\geq\Phi_r(\lambda)$, where
 \begin{equation}
 \label{eq:short-fan-tangent}
-\Phi_r(w)=\sum_{i=0}^{6}
-\frac{3-w_i/r_i-w_{i+1}/r_{i+1}}{r_i r_{i+1}}.
+\Phi_r(\lambda):=\sum_{i=0}^{6}
+\frac{3-\lambda_i/r_i-\lambda_{i+1}/r_{i+1}}
+{r_i r_{i+1}}
 \end{equation}
-The tangent inequality for the convex function $(x,y)\mapsto1/(xy)$
-gives $\mathcal A_{a,\tau}\geq\Phi_r(\lambda)$.
+for any positive vector $r=(r_0,\ldots,r_6)$.
+Thus $\Phi_r$ gives a lower bound for the polygon area,
+with equality at $\lambda=r$.
+For fixed $r$, it is a constant minus a positive linear
+combination of the lengths, so the convexity of the lengths gives the concavity of this lower bound. We claim that each length $L_n$ is convex in $a$ and $\tau$
+separately. Convexity in $\tau$ follows from
+\eqref{eq:fan-curvature-function}. Since $l_a$ is even, write $L_n=l_a(ca)$ with
+$c=|n+\tau|$. Differentiation of $l_a(t)$ in $a$ gives
+$$
+\partial_a l_a(t)
+=-\frac{2}{\sinh a\sqrt{1+\sinh^2a\tanh^2t}},
+$$
+which is increasing in both $a>0$ and $t\geq0$.
+Thus $\partial_a^2l_a(t)>0$ and
+$\partial_a\partial_t l_a(t)\geq0$.
+Together with \eqref{eq:fan-curvature-function}, this gives
+$$
+L_n''(a)=\partial_a^2l_a(ca)
++2c\partial_a\partial_t l_a(ca)
++c^2l''_a(ca)>0.
+$$
 
-Each component of $\lambda$ is convex in $a$ for fixed $\tau$ and in
-$\tau$ for fixed $a$. The second assertion follows from
-\eqref{eq:fan-curvature-function}. For the first, set
-$b=\log\coth(a/2)$, so $\cosh b=\coth a$. The function
-$\operatorname{arccosh}(\cosh b\cosh t)$ is the distance between
-points parametrized by signed distance along two perpendicular
-geodesics. Convexity of distance along geodesics in a
-$\operatorname{CAT}(0)$ space gives convexity in $(b,t)$
-\cite[Proposition~II.2.2, page~176]{BridsonHaefliger}.
-The formula also shows that the distance increases with $b>0$.
-Since $b''(a)=\cosh a/\sinh^2a>0$ and
-$t=(n+\tau)a$ is affine in $a$, each $L_n$ is convex in $a$.
-
-The affine function $\Phi_r$ decreases in each component.
-Consequently $\Phi_r(\lambda)$ is concave in each of $a,\tau$
-separately. Applying concavity first in $a$ and then in $\tau$ bounds
-the function below by its smallest corner value on each rectangle.
-Appendix~\ref{app:fan-interval-checks} covers
-$[9/40,7/10]\times[0,1/2]$ by six rectangles and gives a vector $r$
-for each one such that its four corner values exceed $0.893$.
+Consequently, $\Phi_r(\lambda)$ is concave in $a$ and $\tau$
+separately, so its minimum on any rectangle is attained
+at one of the four corners. In
+Appendix~\ref{app:fan-interval-checks}, we divide the remaining
+region into six rectangles and choose a reference vector $r$
+for each rectangle so that all four corner values of
+$\Phi_r(\lambda)$ exceed $0.893$.
 \end{proof}
 
 Combining Proposition ~\ref{prop:pure-cusp} with
@@ -3455,17 +3467,17 @@ If $X$ is nonmodular, then $p_2>0$, so the two regional comparisons
 The counting asymptotic \eqref{eq:Counting} then gives
 $N_{\Xmod}(L)<N_X(L)$ for all sufficiently large $L$.
 \end{proof}
-
 Before proving Theorem~\ref{thm:quantitative-area}, we establish
 the quadratic behavior of $\A$ near the modular torus.
-
-\begin{corollary}[Nondegenerate minimum at the modular torus]
-\label{cor:modular-minimum}
+Recall that a critical point is nondegenerate if its Hessian
+has no zero eigenvalues. At a local minimum, this is equivalent
+to all eigenvalues of the Hessian being positive.
+\begin{corollary}\label{cor:modular-minimum}
 The modular torus is a nondegenerate local minimum of $\A$, with
 $$
 \Hess\A(3,3)>\frac{113}{4500}I.
 $$
-Therefore, $\A$ is strictly convex on a sufficiently small disk
+Consequently, $\A$ is strictly convex on a sufficiently small disk
 centered at $(3,3)$ in trace coordinates.
 Furthermore, as $p_2\to0$,
 $$
@@ -3483,59 +3495,98 @@ $$
 \begin{pmatrix}2&1\\1&2\end{pmatrix}.
 $$
 The derivative of $(u,v)\mapsto(x,y)$ at the origin is $3I$ by
-\eqref{eq:shape-trace-parametrization}. Since $\nabla\A(3,3)=0$,
-the Hessian in the $(u,v)$ coordinates is $9$ times this matrix.
-Using $p_2=2(u^2+uv+v^2)$ in \eqref{eq:taylor-quadratic} gives
+\eqref{eq:shape-trace-parametrization}. Since $\nabla\A(3,3)=0$, the chain rule gives the Hessian
+in logarithmic coordinates:
+$$
+\Hess_{u,v}\A(0,0)=9\lambda
+\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+$$
+Taylor's theorem and $p_2=2(u^2+uv+v^2)$ then give
 $$
 \A(X)-\A(\Xmod)=\frac{9\lambda}{2}p_2+o(p_2).
 $$
-Near $(3,3,3)$, the initial triple is reduced after reordering,
-since all three Vieta moves increase the replaced traces.
-Proposition~\ref{prop:omitted-area-comparison} and
-\eqref{eq:quadratic-area-coefficient} give
+On the other hand, Proposition~\ref{prop:omitted-area-comparison}
+gives, for reduced triples,
 $$
-\kappa=9\lambda/2\geq c_{2,0}-1/500>113/1000.
+\A(X)-\A(\Xmod)
+\geq\A_6(X)-\A_6(\Xmod)-\frac{p_2}{500}.
 $$
+Dividing by $p_2$ and letting $p_2\to0$, we obtain
+$$
+\kappa=\frac{9\lambda}{2}
+\geq c_{2,0}-\frac1{500}>\frac{113}{1000},
+$$
+where the last inequality follows from
+\eqref{eq:quadratic-area-coefficient}.
 The smaller eigenvalue of $\Hess\A(3,3)$ is therefore
-$\lambda>113/4500$. By continuity, the Hessian remains positive
-definite on a sufficiently small disk centered at $(3,3)$.
+$\lambda>113/4500$. By continuity, $\A$ is strictly convex
+on a sufficiently small disk centered at $(3,3)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:quantitative-area}]
 \emph{Cusp expansion.}
-Use the fan of Section~\ref{sec:short-systole}, with $s_X=2a$ and
-relative twist number $\tau\in[0,1)$. Put $b=\log\coth a$.
-We first study the limit as $a\to0$; all estimates in this part
-are uniform in $\tau$. Let $\A_{\mathrm{fan}}$
-be the limit of the areas of the nested fan polygons, and let
-$\widetilde l_a$ be the piecewise linear interpolation of $l_a$
-at the points $(n+\tau)a$. The edges incident to the systole
-vertices contribute zero in the limit, since $L_n\to\infty$ as
-$|n|\to\infty$. On each interval of length $a$ with endpoint values
-$L_n,L_{n+1}$, the integral of $\widetilde l_a^{-2}$ is
-$a/(L_nL_{n+1})$. Hence
+We return to the fan construction of
+Section~\ref{sec:short-systole}, with $s_X=2a$, and put
+$b=\log\coth a$. The idea is to express the limiting area
+of the fan polygons as an integral and then estimate the
+area between these polygons and the norm ball.
+All estimates below are uniform in $\tau\in[0,1)$.
+
+Let $\A_{\mathrm{fan}}$ be the limit of the areas of the
+nested fan polygons. Since $L_n\to\infty$ as $|n|\to\infty$,
+the two terms involving the systole length tend to zero. Thus
 $$
-\A_{\mathrm{fan}}=\sum_{n\in\Z}\frac1{L_nL_{n+1}}
+\A_{\mathrm{fan}}=\sum_{n\in\Z}\frac1{L_nL_{n+1}}.
+$$
+Recall that $L_n=l_a((n+\tau)a)$. Let $\widetilde l_a$
+be the piecewise linear function joining the consecutive
+points $((n+\tau)a,L_n)$. Integrating over each interval gives
+$$
+\int_{(n+\tau)a}^{(n+1+\tau)a}
+\frac{dt}{\widetilde l_a(t)^2}
+=\frac{a}{L_nL_{n+1}}.
+$$
+Summing over $n$, we obtain
+$$
+\A_{\mathrm{fan}}
 =\frac1a\int_{\R}\frac{dt}{\widetilde l_a(t)^2}.
 $$
 
-Put $g(t)=\log(1+e^{-2t})$ for $t\geq0$. By
-\eqref{eq:fan-length-function} and
-$\arccosh x=\log(2x)+O(x^{-2})$, we have
-$l_a(t)=2(b+|t|+g(|t|))+O(a^2)$ uniformly in $t$.
-The bound $0<l_a''\leq2\cosh a$ from
-\eqref{eq:fan-curvature-function} gives
-$\widetilde l_a-l_a=O(a^2)$. Since $l_a$ is convex and
-$\cosh(b+|t|)\leq\coth a\cosh t$, we have
-$\widetilde l_a(t)\geq l_a(t)\geq2(b+|t|)$.
-In particular, $\A_{\mathrm{fan}}\leq1/(2ab)$.
-The reciprocal squares of $\widetilde l_a(t)$ and
-$2(b+|t|+g(|t|))$ differ by $O(a^2(b+|t|)^{-3})$, so
+We now estimate this integral as $a\to0$.
+Set $g(t)=\log(1+e^{-2t})$ for $t\geq0$.
+Since $\arccosh x=\log(2x)+O(x^{-2})$ and
+$e^{-b}=\tanh a$, the length formula
+\eqref{eq:fan-length-function} gives
+$$
+l_a(t)=2(b+|t|+g(|t|))+O(a^2)
+$$
+uniformly in $t$. Moreover, the bound
+$0<l_a''\leq2\cosh a$ in \eqref{eq:fan-curvature-function}
+shows that the error of linear interpolation is $O(a^2)$.
+Hence
+$$
+\widetilde l_a(t)=2(b+|t|+g(|t|))+O(a^2).
+$$
+By convexity of $l_a$ and the inequality
+$\cosh(b+|t|)\leq\coth a\cosh t$, we also have
+$$
+\widetilde l_a(t)\geq l_a(t)\geq2(b+|t|).
+$$
+Integrating the reciprocal squares gives
+$\A_{\mathrm{fan}}\leq1/(2ab)$.
+The preceding estimates yield
+$$
+\frac1{\widetilde l_a(t)^2}
+=\frac1{4(b+|t|+g(|t|))^2}
++O\left(\frac{a^2}{(b+|t|)^3}\right).
+$$
+Integrating over $\R$ and using evenness of the main term,
+we obtain
 $$
 \A_{\mathrm{fan}}
-=\frac1{2a}\int_0^\infty\frac{dt}{(b+t+g(t))^2}+O(a/b^2).
+=\frac1{2a}\int_0^\infty\frac{dt}{(b+t+g(t))^2}
++O(a/b^2).
 $$
-
 We now bound the area outside the fan triangles. For two consecutive
 fan classes $u,v$, the trace across their Farey edge is that of the
 systole, so $x_{u-v}\leq\max(x_u,x_v)$. By \eqref{eq:vieta}, this
@@ -3915,12 +3966,10 @@ Markoff triples and quasifuchsian groups,
 \url{https://doi.org/10.1112/S0024611598000604}.
 
 
-\bibitem[BH99]{BridsonHaefliger}
-M. R. Bridson and A. Haefliger,
-\emph{Metric Spaces of Non-Positive Curvature},
-Grundlehren der mathematischen Wissenschaften \textbf{319},
-Springer, Berlin, 1999,
-\url{https://doi.org/10.1007/978-3-662-12494-9}.
+\bibitem[BS88]{BuserSemmler1988}
+P. Buser and K.-D. Semmler,
+The geometry and spectrum of the one holed torus,
+\emph{Comment. Math. Helv.} \textbf{63} (1988), 259--274.
 
 \bibitem[Cas59]{Cassels}
 J. W. S. Cassels,
