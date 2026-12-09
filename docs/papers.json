@@ -1,5 +1,33 @@
 [
   {
+    "id": "markoff-abc",
+    "title": "A uniform bound for Markoff multiplicity under the abc conjecture",
+    "hexagon": "2612.00839",
+    "authors": [
+      "Nhat Minh Doan"
+    ],
+    "year": 2026,
+    "section": "other",
+    "display_number": 3,
+    "venue": "Hexagon preprint 2612.00839v1.",
+    "bibliography_source": "https://hexagonmath.org/2612.00839v1",
+    "first_online": "2026-12-08",
+    "first_online_source": "https://hexagonmath.org/2612.00839v1",
+    "first_online_note": "Initial Hexagon posting, version 1.",
+    "abstract": "If the rational $abc$ inequality holds for a single exponent $1<\\kappa<4/3$, then the number of sorted Markoff triples with a prescribed maximum is uniformly bounded. Under the full conjecture, this number is at most $499$ for all sufficiently large maxima.",
+    "abstract_kind": "original",
+    "abstract_source": "https://hexagonmath.org/2612.00839v1",
+    "abstract_version": "Hexagon v1",
+    "abstract_checked_utc": "2026-12-09",
+    "abstract_license": "https://creativecommons.org/licenses/by/4.0/",
+    "subject_codes": ["math.NT", "math.GT", "MSC 11D25"],
+    "paper_links": {
+      "PDF": "https://hexagonmath.org/pdf/2612.00839v1",
+      "BibTeX": "https://hexagonmath.org/api/bibtex/2612.00839v1",
+      "TeX source": "https://hexagonmath.org/src/2612.00839v1/files"
+    }
+  },
+  {
     "id": "DLN",
     "title": "Stable-norm boundary geometry on once-punctured tori",
     "arxiv": "2605.14574",

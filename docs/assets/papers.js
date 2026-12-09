@@ -19,11 +19,12 @@ const abstractDetails=(p,paperId='')=>{
  const anchor=paperId?' id="abstract-'+esc(paperId)+'"':'';
  const text='<div class="abstract-text"'+anchor+'>'+esc(abstract)+'</div>';
  const source=link(p.abstract_source||sourceUrl(p),p.abstract_kind==='summary'?'Abstract summary':'Source');
+ const paperLinks=Object.entries(p.paper_links||{}).map(([label,url])=>link(url,label));
  const license=p.abstract_license?' · '+link(p.abstract_license,'CC BY 4.0'):'';
  const title=esc(p.display_title||p.title);
  const permalink=paperId?' · <a class="abstract-permalink" href="https://minhmath.github.io/#abstract-'+encodeURIComponent(paperId)+'" aria-label="Permanent link to abstract: '+title+'">Permalink</a>':'';
  const summary='<summary><span class="abstract-read">Read abstract</span><span class="abstract-hide">Hide abstract</span><span class="visually-hidden"> for '+title+'</span></summary>';
- return '<details class="abstract-details" name="paper-abstract">'+summary+'<div class="detail-content">'+text+'<div class="abstract-source">'+source+license+permalink+'</div></div></details>';
+ return '<details class="abstract-details" name="paper-abstract">'+summary+'<div class="detail-content">'+text+'<div class="abstract-source">'+[source,...paperLinks].join(' · ')+license+permalink+'</div></div></details>';
 };
 const bibliography=(p,url,attributes='',paperId='')=>{
  const byline=authors(p.authors);
@@ -31,7 +32,8 @@ const bibliography=(p,url,attributes='',paperId='')=>{
  const title=punctuate(p.display_title||p.title);
  const separator=byline&&venue?', ':'';
  const publication=punctuate(venue);
- const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'');
+ const subjects=(p.subject_codes||[]).join(' · ');
+ const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'');
  return '<div class="paper">'+link(url,title,attributes)+'</div>'
   +'<div class="paper-meta">'+metadata+'</div>'
   +abstractDetails(p,paperId);

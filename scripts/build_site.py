@@ -97,13 +97,15 @@ def static_abstract(p):
  if not abstract:return ''
  paper_id=escape(p['id'])
  title=escape(p.get('display_title',p['title']))
- source=external(p.get('abstract_source') or url(p),'Abstract summary' if p.get('abstract_kind')=='summary' else 'Source')
- if p.get('abstract_license'):source+=' · '+external(p['abstract_license'],'CC BY 4.0')
+ links=[external(p.get('abstract_source') or url(p),'Abstract summary' if p.get('abstract_kind')=='summary' else 'Source')]
+ links.extend(external(href,label) for label,href in p.get('paper_links',{}).items())
+ if p.get('abstract_license'):links.append(external(p['abstract_license'],'CC BY 4.0'))
  permalink=f'<a href="{BASE}#abstract-{paper_id}" class="abstract-permalink" aria-label="Permanent link to abstract: {title}">Permalink</a>'
+ source=' · '.join([*links,permalink])
  return (f'<details class="abstract-details" name="paper-abstract"><summary><span class="abstract-read">Read abstract</span>'
          f'<span class="abstract-hide">Hide abstract</span><span class="visually-hidden"> for {title}</span></summary>'
          f'<div class="detail-content"><div class="abstract-text" id="abstract-{paper_id}">{escape(abstract)}</div>'
-         f'<div class="abstract-source">{source} · {permalink}</div></div></details>')
+         f'<div class="abstract-source">{source}</div></div></details>')
 
 def paper_rows(papers,grouped=True):
  # The static table is a working fallback. papers.js enhances it when the ledger loads.
@@ -124,6 +126,7 @@ def paper_rows(papers,grouped=True):
   byline=', '.join(p.get('authors',[]))
   venue=punctuate(p.get('venue',''))
   meta=escape(byline)+(', ' if byline and venue else '')+(f'<em>{escape(venue)}</em>' if venue else '')
+  if p.get('subject_codes'):meta+=' · '+escape(' · '.join(p['subject_codes']))
   date_link='—'
   if p.get('first_online'):
    try:
@@ -152,7 +155,7 @@ def papers_table(papers,grouped=True):
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
  "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
- "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
+ "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. Under the rational abc conjecture, each sufficiently large Markoff number occurs as the maximum of at most 499 sorted Markoff triples. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
 }
 
 def related_results():
@@ -181,7 +184,7 @@ def featured_papers(papers):
  selected=[
   ('geodesic-counts', 'Which punctured torus has the fewest simple closed geodesics as the length cutoff grows?', ('DDD',)),
   ('length-ratios', 'Can we prescribe ratios between geodesic lengths by changing the surface a little?', ('density',)),
-  ('length-multiplicity', 'How many simple closed geodesics can have exactly the same length?', ('DLN', 'SSC')),
+  ('length-multiplicity', 'How many simple closed geodesics can have exactly the same length?', ('DLN', 'SSC', 'markoff-abc')),
  ]
  papers_by_id={paper['id']:paper for paper in papers}
  cards=[]
