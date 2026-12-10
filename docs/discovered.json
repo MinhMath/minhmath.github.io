@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-10T03:57:40+00:00",
+  "generated_utc": "2026-12-10T09:53:45+00:00",
   "collection_status": "partial",
   "sources": {
     "publisher_bibliographies": {
@@ -18,14 +18,14 @@
       "verified_records": 0
     },
     "openalex": {
-      "papers_attempted": 14,
-      "new_records": 12,
-      "status": "completed_requests"
+      "papers_attempted": 6,
+      "new_records": 2,
+      "status": "deferred_after_error"
     },
     "openalex_fulltext": {
-      "papers_attempted": 14,
-      "new_records": 16,
-      "status": "completed_requests"
+      "papers_attempted": 5,
+      "new_records": 4,
+      "status": "deferred_after_error"
     },
     "semantic": {
       "papers_attempted": 2,
@@ -75,6 +75,7 @@
   ],
   "errors": [
     "api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run",
+    "api.openalex.org: HTTP 429; remaining requests to this host deferred until the next run",
     "PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080",
     "zenodo.org: HTTP 429; remaining requests to this host deferred until the next run"
   ],
