@@ -2,13 +2,13 @@
 
 > **Verified lower bound, not an exact worldwide total.** Verified references and unverified discoveries are recorded separately. A missing or failed source is not evidence of zero citations.
 
-**Total citation records:** 29 | **Bibliography verified:** 27 | **Scholar-listed, full text pending:** 2 | **Self citations:** 13 | **Non-self citations:** 16
+**Total citation records:** 30 | **Bibliography verified:** 28 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 16
 
-Collection status: **partial**. Last saved discovery: 2026-12-10T11:51:43+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-10T12:36:35+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
-| [Stable-norm boundary geometry on once-punctured tori](https://arxiv.org/abs/2605.14574) | 9 | 0 | 0 |
+| [Stable-norm boundary geometry on once-punctured tori](https://arxiv.org/abs/2605.14574) | 10 | 0 | 0 |
 | [Optimal special polygons for the congruence subgroups Gamma_0(p) and Gamma_0(pq)](https://doi.org/10.1007/s12220-025-02051-y) | 5 | 0 | 0 |
 | [Measuring pants](https://doi.org/10.1090/tran/8893) | 4 | 1 | 0 |
 | [Ortho-integral surfaces](https://doi.org/10.1016/j.aim.2025.110162) | 3 | 0 | 0 |
@@ -27,6 +27,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-10T11:51:43+00:00.
 
 ### Stable-norm boundary geometry on once-punctured tori
 
+- [A uniform bound for Markoff multiplicity under the $abc$ conjecture](https://hexagonmath.org/2612.00839v1) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: Nhat Minh Doan, Xiaobin Li and Van Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3), 2026. arXiv
 - [Almost all Markoff numbers are unique.](https://hexagonmath.org/2610.00281v2) — William Y. Chen; independent. Verified in HexagonMath PDF bibliography.
   Reference excerpt: [DLN26] Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori (2026). arXiv:2605.14574v3.
 - [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298v1) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
@@ -120,13 +122,13 @@ Collection status: **partial**. Last saved discovery: 2026-12-10T11:51:43+00:00.
 | semantic | deferred_after_error |
 | opencitations | completed_requests |
 | hexagon | completed_requests |
-| zenodo | completed_requests |
+| zenodo | partial |
 
 Collection limitations:
 
-- zenodo.org: ReadTimeout; remaining requests to this host deferred until the next run
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
+- zenodo.org: ReadTimeout; remaining requests to this host deferred until the next run
 
 The dashboard and this report use [the same normalized ledger](docs/ledger.json).
 Independent citations exclude identified shared authors; incomplete or ambiguous author names are recorded separately.
