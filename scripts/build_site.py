@@ -61,6 +61,7 @@ def asset_revision(name):return hashlib.sha256((DOCS/'assets'/name).read_bytes()
 def external(url,label):return f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(label)}</a>'
 
 def url(p):
+ if p.get('current_version_url'):return p['current_version_url']
  for field,base in [('doi','https://doi.org/'),('arxiv','https://arxiv.org/abs/'),('hexagon','https://hexagonmath.org/')]:
   if p.get(field):return base+p[field]
  return '#'
