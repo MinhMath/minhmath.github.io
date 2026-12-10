@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A conditional bound of 267 for the multiplicity of a Markoff maximum.">
-  <title>Markoff multiplicity and the certificate for the bound of 267 — Nhat Minh Doan</title>
+  <meta name="description" content="A Lean-verified conditional bound of 267 for the multiplicity of a Markoff maximum.">
+  <title>A conditional bound of 267 for Markoff multiplicity — Nhat Minh Doan</title>
   <link rel="canonical" href="https://minhmath.github.io/markoff-abc-267.html">
   <style>
     body{font:17px/1.65 system-ui,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem;color:#222;background:#fff}
@@ -22,8 +22,14 @@
     <p>Let <var>R</var>(<var>m</var>) count integer pairs 1 ≤ <var>a</var> ≤ <var>b</var> ≤ <var>m</var> satisfying <var>a</var>² + <var>b</var>² + <var>m</var>² = 3<var>a</var><var>b</var><var>m</var>. Assume the rational <em>abc</em> inequality <var>C</var> ≤ <var>K</var> rad(<var>ABC</var>)<sup>1+10<sup>−8</sup></sup> for positive pairwise coprime integers <var>A</var>, <var>B</var>, <var>C</var> with <var>A</var> + <var>B</var> = <var>C</var>, where <var>K</var> ≥ 1.</p>
     <p><strong>If <var>m</var> ≥ (2<var>K</var>)<sup>11700</sup>, then <var>R</var>(<var>m</var>) ≤ 267.</strong></p>
     <p>The proof averages determinant bounds, Gaussian pair estimates, and four-point inequalities over groups of consecutive Markoff phases. It uses 175 weighted rows and allows any factorization of <var>m</var>.</p>
-    <h2>Verification status</h2>
-    <p>Lean 4.24.0 checks the exact rational certificate, the pair and four-point estimates, and the deduction of the stated threshold from the sampling inequalities. The formal proof that every grouped sampling row holds for actual Markoff phases is in progress. The earlier <a href="/markoff-abc-279.html">bound of 279</a> has a complete Lean formalization.</p>
+    <h2>Formal verification</h2>
+    <p>Lean 4.24.0 checks the full proof, including all 170 grouped sampling inequalities on the Markoff phases and the exact arithmetic for all 175 certificate rows.</p>
+    <pre><code>theorem MarkoffABC.markoff_multiplicity_le_267 {m : ℕ} {K : ℝ}
+    (habc : ABCWithConstant (1 + 1 / 100000000) K)
+    (hthreshold : (2 * K) ^ (11700 : ℕ) ≤ (m : ℝ)) :
+    multiplicity m ≤ 267</code></pre>
+    <p>The axiom audit passed. The rational <em>abc</em> inequality is an explicit hypothesis. The finite checks use <code>native_decide</code>, which relies on Lean’s compiler.</p>
+    <p>The earlier <a href="/markoff-abc-279.html">bound of 279</a> also has a complete Lean formalization.</p>
     <p><a href="https://hexagonmath.org/2612.00839v1">Read the original Hexagon preprint</a></p>
   </main>
 </body>
