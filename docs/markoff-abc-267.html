@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A conditional bound of 267 for the multiplicity of a Markoff maximum.">
+  <title>Markoff multiplicity and the certificate for the bound of 267 — Nhat Minh Doan</title>
+  <link rel="canonical" href="https://minhmath.github.io/markoff-abc-267.html">
+  <style>
+    body{font:17px/1.65 system-ui,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem;color:#222;background:#fff}
+    a{color:#174d85}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.2rem}
+    code{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f5f5f5;padding:1rem;border-radius:6px;font-size:.86rem}
+    time{color:#555}
+    @media(prefers-color-scheme:dark){body{color:#ddd;background:#171717}a{color:#9ecbff}pre{background:#242424}time{color:#bbb}}
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/#paper-markoff-abc">Nhat Minh Doan — Other writings</a></p>
+    <h1>A conditional bound of 267 for Markoff multiplicity</h1>
+    <p><time datetime="2026-12-10">10 December 2026</time> · Research update</p>
+    <p>Let <var>R</var>(<var>m</var>) count integer pairs 1 ≤ <var>a</var> ≤ <var>b</var> ≤ <var>m</var> satisfying <var>a</var>² + <var>b</var>² + <var>m</var>² = 3<var>a</var><var>b</var><var>m</var>. Assume the rational <em>abc</em> inequality <var>C</var> ≤ <var>K</var> rad(<var>ABC</var>)<sup>1+10<sup>−8</sup></sup> for positive pairwise coprime integers <var>A</var>, <var>B</var>, <var>C</var> with <var>A</var> + <var>B</var> = <var>C</var>, where <var>K</var> ≥ 1.</p>
+    <p><strong>If <var>m</var> ≥ (2<var>K</var>)<sup>11700</sup>, then <var>R</var>(<var>m</var>) ≤ 267.</strong></p>
+    <p>The proof averages determinant bounds, Gaussian pair estimates, and four-point inequalities over groups of consecutive Markoff phases. It uses 175 weighted rows and allows any factorization of <var>m</var>.</p>
+    <h2>Verification status</h2>
+    <p>Lean 4.24.0 checks the exact rational certificate, the pair and four-point estimates, and the deduction of the stated threshold from the sampling inequalities. The formal proof that every grouped sampling row holds for actual Markoff phases is in progress. The earlier <a href="/markoff-abc-279.html">bound of 279</a> has a complete Lean formalization.</p>
+    <p><a href="https://hexagonmath.org/2612.00839v1">Read the original Hexagon preprint</a></p>
+  </main>
+</body>
+</html>
