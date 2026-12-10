@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Lean-verified conditional bound of 259 for the multiplicity of a Markoff maximum.">
+  <title>A conditional bound of 259 for Markoff multiplicity — Nhat Minh Doan</title>
+  <link rel="canonical" href="https://minhmath.github.io/markoff-abc-259.html">
+  <style>
+    body{font:17px/1.65 system-ui,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem;color:#222;background:#fff}
+    a{color:#174d85}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.2rem}
+    code{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f5f5f5;padding:1rem;border-radius:6px;font-size:.86rem}
+    time{color:#555}
+    @media(prefers-color-scheme:dark){body{color:#ddd;background:#171717}a{color:#9ecbff}pre{background:#242424}time{color:#bbb}}
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/#paper-markoff-abc">Nhat Minh Doan — Other writings</a></p>
+    <h1>A conditional bound of 259 for Markoff multiplicity</h1>
+    <p><time datetime="2026-12-10">10 December 2026</time> · Research update</p>
+    <p>Let <var>R</var>(<var>m</var>) count integer pairs 1 ≤ <var>a</var> ≤ <var>b</var> ≤ <var>m</var> satisfying <var>a</var>² + <var>b</var>² + <var>m</var>² = 3<var>a</var><var>b</var><var>m</var>. Assume the rational <em>abc</em> inequality <var>C</var> ≤ <var>K</var> rad(<var>ABC</var>)<sup>1+10<sup>−8</sup></sup> for positive pairwise coprime integers <var>A</var>, <var>B</var>, <var>C</var> with <var>A</var> + <var>B</var> = <var>C</var>, where <var>K</var> ≥ 1.</p>
+    <p><strong>If <var>m</var> ≥ (2<var>K</var>)<sup>14214</sup>, then <var>R</var>(<var>m</var>) ≤ 259.</strong></p>
+    <p>The certificate uses 185 weighted rows on 260 ordered Markoff phases. A cutoff attached to each later phase selects which sampled pairs use the Gaussian estimate. The theorem allows any factorization of <var>m</var>.</p>
+    <h2>Formal verification</h2>
+    <p>Lean 4.24.0 checks the sampling inequalities for all 185 rows, including the 22 rows with pair-dependent Gaussian choices, and the exact rational certificate.</p>
+    <pre><code>theorem MarkoffABC.markoff_multiplicity_le_259 {m : ℕ} {K : ℝ}
+    (habc : ABCWithConstant (1 + 1 / 100000000) K)
+    (hthreshold : (2 * K) ^ (14214 : ℕ) ≤ (m : ℝ)) :
+    multiplicity m ≤ 259</code></pre>
+    <p>The axiom audit passed. The rational <em>abc</em> inequality is an explicit hypothesis. The finite checks use <code>native_decide</code>, which relies on Lean’s compiler.</p>
+    <p>The earlier <a href="/markoff-abc-267.html">bound of 267</a> also has a complete Lean formalization.</p>
+    <p><a href="https://hexagonmath.org/2612.00839v1">Read the original Hexagon preprint</a></p>
+  </main>
+</body>
+</html>
