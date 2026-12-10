@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{hmargin=1in,vmargin=0.91in}
+\hypersetup{hidelinks,pdftitle={A uniform bound for Markoff multiplicity under the abc conjecture},pdfauthor={Nhat Minh Doan}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\rad}{rad}
+\title{A uniform bound for Markoff multiplicity under the $abc$ conjecture}
+\author{Nhat Minh Doan}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+If the rational $abc$ inequality holds at one exponent $1<\kappa<4/3$, then the number $R(m)$ of sorted Markoff triples with maximum $m$ is uniformly bounded. At $\kappa=1+10^{-8}$ we prove $R(m)\le259$ for $m\ge(2K_\kappa)^{14214}$. We also express $R(m)$ unconditionally as the number of divisors satisfying a Dedekind-sum equality. Under the same $abc$ hypothesis, a fourth moment of these sums recovers $R(m)$ by rounding for all sufficiently large Markoff maxima.
+\end{abstract}
+\smallskip
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11D25. Secondary 11F20, 11J06.
+
+\section{Introduction}
+For a positive integer $m$, let $R(m)$ count the integral pairs $1\le a\le b\le m$ with
+$$
+ a^2+b^2+m^2=3abm.
+$$
+We call each such pair a representation of $m$. Frobenius asked whether $R(m)\le1$ for every $m$ \cite{Frobenius}. Tan and Zhang report a computational verification up to $10^{500000}$ \cite{TZ}. On the modular punctured torus, representations correspond to isometry orbits of simple closed geodesics of length $2\operatorname{arcosh}(3m/2)$ \cite{Cohn}. The bound for simple-length multiplicity in \cite[Corollary 1.5]{DLN} gives $R(m)=O((\log\log(3m))^2)$.
+
+Let $\rad(n)$ be the product of the distinct prime divisors of $n$. The rational $abc$ inequality at exponent $\kappa>1$ means that some $K_\kappa\ge1$ satisfies
+\begin{equation}\label{abc}
+ C\le K_\kappa\rad(ABC)^\kappa
+\end{equation}
+for every sum $A+B=C$ of coprime positive integers \cite{Oesterle}.
+\begin{theorem}\label{cap}
+If \eqref{abc} holds for some $1<\kappa<4/3$, then $\sup_m R(m)<\infty$. If it holds at $\kappa=1+10^{-8}$, then
+$$
+ R(m)\le259\qquad\text{for every }m\ge(2K_{1+10^{-8}})^{14214}.
+$$
+\end{theorem}
+
+Fixing $m$ puts its representations on one conic \cite{Baragar}. The first version of this paper obtained an eventual bound of 499 by applying $abc$ to the Pl\"ucker identity on the six determinants of four such points \cite{Doan}. This use of the identity follows Kravatskiy \cite[Section 4]{Kravatskiy}. Here we also apply $abc$ to a sum of two squares associated with a pair of points. The pair inequality is strongest when both smaller coordinates are small. A finite certificate combines the pair and quartet inequalities. The appendix specifies the calculation, and the LaTeX source contains the complete integer data.
+
+We also give an arithmetic description of the representations. Write
+$$
+ s(r,q)=\sum_{j=1}^{q-1}((j/q))((rj/q)),
+$$
+where $((x))=x-\lfloor x\rfloor-1/2$ for $x\notin\mathbb Z$ and $((x))=0$ otherwise. Set $s(r,1)=0$.
+\begin{theorem}\label{divisor}
+Fix a representation $(a,b)$ of $m\ge5$, let $n$ be the odd part of $m$, and put
+$$
+ z=\frac{b^2-a^2}{a(2b-3ma)}.
+$$
+Then $R(m)$ is the number of divisors $d$ of $n$ with $d<\sqrt n$ and $\gcd(d,n/d)=1$ that satisfy
+$$
+ 12s(z\bmod d^4,d^4)=-3m(1-d^{-4}).
+$$
+The denominator of $z$ is invertible modulo $d^4$. Every solution with $d>1$ satisfies $d^4\ge3m+2$.
+\end{theorem}
+
+For an attained maximum $m\ge5$ put $q=m^2$ and $t=3m$. Call a root of $r^2-tr+1=0\pmod q$ admissible if $m$ is odd or $r\equiv1\pmod4$. The roots occur in pairs $\{r,r^{-1}\}$ of size two. In fact $r=r^{-1}$ would give $tr\equiv2\pmod q$ and hence $m\mid2$. Write $y_+=\max(y,0)$ and define
+$$
+ S_r=\frac{(12s(r,q)+3-t/q)_+}{t-3},
+ \qquad H_j(m)=\sum_{\{r,r^{-1}\}}S_r^j
+$$
+over admissible inverse pairs.
+\begin{theorem}\label{moment}
+Assume \eqref{abc} at $\kappa=1+10^{-8}$. For every sufficiently large attained maximum $m$,
+$$
+ 0\le H_2(m)-R(m)<10.5,\qquad 0\le H_4(m)-R(m)<0.42.
+$$
+In particular $R(m)$ is the nearest integer to $H_4(m)$.
+\end{theorem}
+The proof also gives an unconditional expansion of $H_j(m)$ over directions of small negative norm. The contribution of the directions of norm $-m^2$ is $R(m)\prod_{p^e\parallel m,  p>2}(1+p^{-4ej})$.
+
+\section{The conic and the four-point inequality}\label{conic}
+Order the entries of a positive Markoff triple as $a\le b\le c$. The quadratic in $c$ has other root $c'=3ab-c=(a^2+b^2)/c>0$. Its value at $b$ is $a^2-(3a-2)b^2<0$ unless $a=b=1$, so in every other case $c'<b<c$. For $a=b=1$ the only possibilities are $c=1,2$. The move preserves pairwise coprimality since $c'\equiv-c$ modulo both $a$ and $b$. Descent gives pairwise coprimality of every Markoff triple and shows that $m>2$ implies $a<b<m$. An odd prime dividing a coordinate divides a sum of two coprime squares and is therefore $1$ modulo four. Consequently every odd coordinate is $1$ modulo four. If $m$ is even, the equation modulo four gives $m\equiv2\pmod4$.
+
+Let $L=\operatorname{arcosh}(t/2)$ and $\lambda=e^L$. For a positive solution of $a^2+b^2-tab=-q$, the two factors $a\lambda-b$ and $a/\lambda-b$ have product $-q$. The former is positive. Write them as $me^x$ and $-me^{-x}$, respectively. Then
+$$
+ a=m\cosh(x)/\sinh L,\qquad b=m\cosh(L-x)/\sinh L.
+$$
+The move $(a,b)\mapsto(b,tb-a)$ sends $x$ to $x-L$. Swapping $a,b$ sends it to $L-x$. Both operations and their inverses preserve positive solutions. A sorted representation has $0<x<L/2$, since $\lambda>2m$, $b\le m$ and $a<b$. Its lifts are the coordinates $x+jL$ and $-x+jL$ for integers $j$. For two lifts put $d_{ij}=|a_i b_j-a_j b_i|$. The product formulas give
+\begin{equation}\label{det}
+ d_{ij}=m^2\frac{\sinh|x_j-x_i|}{\sinh L}<m e^{|x_j-x_i|}.
+\end{equation}
+
+At an odd $p^e\parallel m$, the unit ratio $b/a$ is a root of $r^2-tr+1$ modulo $p^{2e}$. This polynomial has two simple roots with distinct residues modulo $p$. We label a point by its choice of root. Equality of labels implies $p^{2e}\mid d_{ij}$. Distinct labels imply $p\nmid d_{ij}$. At two use a constant label. Indeed the two lower entries are $1$ modulo four when $m$ is even, so $4\mid d_{ij}$. Translations preserve the labels and reflections reverse every odd label, since reflection replaces $r$ by $r^{-1}$. All admissible roots are obtained independently by choosing the odd labels, with one admissible choice modulo four when $m$ is even.
+
+Take four distinct lifts in increasing order and set $D=x_4-x_1$. The oriented minors have constant sign, so the Pl\"ucker identity reads
+$$
+ T_1+T_3=T_2,\qquad
+ (T_1,T_2,T_3)=(d_{12}d_{34},d_{13}d_{24},d_{14}d_{23}).
+$$
+Let $g=\gcd(T_1,T_2,T_3)$, $(A,B,C)=(T_1,T_3,T_2)/g$ and $V=\rad(ABC)$. Give $p^e\parallel m$ weight $e\log p/\log m$, and let $w_0,w_1,w_2$ be the weights of the unanimous, three-to-one and balanced labels. The first two patterns force $p^{4e}$ and $p^{2e}$, respectively, in $g$. In the balanced case only one pairing uses equal labels within both pairs. Its term is divisible by $p^{4e}$ and the other two are units. Hence $p^{3e}$ divides $ABC/V$. By \eqref{det},
+$$
+ T_1T_3<m^4e^{2D},\qquad T_1T_2T_3<m^6e^{4D}.
+$$
+Since $C/V^\kappa=(ABC/V)^\kappa/(AB(ABC)^{\kappa-1})$ and $AB(ABC)^{\kappa-1}=T_1T_3(T_1T_2T_3)^{\kappa-1}/g^{3\kappa-1}$, the three divisibilities give
+\begin{equation}\label{generalquartet}
+ \log\frac{C}{V^\kappa}\ge
+ ((6\kappa-2)w_0-(3\kappa-2)w_2)\log m-(4\kappa-2)D .
+\end{equation}
+
+\begin{proof}[Uniform boundedness in Theorem \ref{cap}]
+From $2h$ points choose four distinct points uniformly. If the labels at a prime occur $u$ and $v$ times, the average coefficient of $\log m$ in \eqref{generalquartet} at that prime is
+$$
+ \frac{(6\kappa-2)(\binom u4+\binom v4)-(3\kappa-2)\binom u2\binom v2}{\binom{2h}4}.
+$$
+It is minimized at $u=v=h$. Indeed, if $u>v$, replacing $(u,v)$ by $(u-1,v+1)$ decreases the first binomial sum and increases the second binomial product. The latter increases by $(u-1)v(u-v-1)/2$. The balanced value tends to $(4-3\kappa)/8>0$ as $h\to\infty$. Choose $h$ so the expectation is at least $\delta=(4-3\kappa)/16$ at every prime. If there are $2hB$ representations, divide them into $B$ consecutive blocks. Their spans sum to at most $L/2$, so one block has span at most $L/(2B)$. Since $L<\log(3m)\le2\log m$ for $m\ge3$, taking $B\ge2(4\kappa-2)/\delta$ gives $\log K_\kappa\ge(\delta/2)\log m$ by averaging \eqref{generalquartet} in that block. This bounds $R(m)$ for $m>K_\kappa^{2/\delta}$. The remaining range is finite.
+\end{proof}
+
+\begin{proposition}
+Let $m>2$ have a full odd prime-power divisor $P$, and set $Q=P$ for odd $m$ and $Q=2P$ for even $m$. If $3Q^2\ge m$, then $R(m)\le2$.
+\end{proposition}
+\begin{proof}
+From each sorted representation choose the orientation with a fixed label at $P$. Their phases are distinct modulo $L$. If there are three, let $d_1,d_2,d_3$ be their pairwise circular distances. The sum of these distances is at most $L$, since each distance is at most the corresponding arc between consecutive points. Let $F(d)=m^2\sinh(d)/\sinh L$. At primes dividing $Q$ all three determinants of nearest lifts are divisible by the squared prime power. At each remaining prime at least one pair agrees. Thus
+$$
+ m^2 Q^4\le \prod_{j=1}^3 F(d_j)\le F(L/3)^3,
+$$
+by concavity and monotonicity of $\log\sinh d$ for $d>0$. If $v=2\cosh(2L/3)$, the triple-angle formulas give $F(L/3)=m^2/(1+v)$ and $v^3-3v=9m^2-2$. Since $(1+v)^3-9m^2=3v^2+6v-1>0$, we get $m^2 Q^4<m^4/9$. This contradicts the hypothesis.
+\end{proof}
+
+\section{The finite bound}\label{sampling}
+Put $\varepsilon=10^{-8}$ and $K=K_{1+\varepsilon}$. Retain 260 sorted positions if they exist. For a pair let $G$ be the product of the agreeing powers and put $u=2\log G/\log m-1$. For a quartet let $D$ be its span, $w_0$ the unanimous weight, and $w_2$ the two-against-two weight. The three inequalities used in the computation are
+$$
+\begin{aligned}
+ u&\le |x_i-x_j|/\log m,\\
+ 2D/\log m&\ge4w_0-w_2-12\varepsilon-\log K/\log m,\\
+ 4x_j/\log m&\ge1+u-12\varepsilon-(8+2\log K)/\log m
+ \quad(0<x_i<x_j<L/2).
+\end{aligned}
+$$
+The first follows from \eqref{det}. The second follows from \eqref{abc} and \eqref{generalquartet}. To see the error term, the coefficient of $w_0$ after dividing the span coefficient by $1+2\varepsilon$ loses at most $8\varepsilon$ relative to four, and the coefficient of $w_2$ is at least $-1-3\varepsilon$. The last inequality follows from a sum of two squares, as shown in Section \ref{norms} with $M=1$.
+
+The certificate draws pairs and quartets from consecutive groups, with specified probabilities for each possible vector of sample counts. For sign values $s_i=\pm1$ the pair score is $s_i s_j$ and the quartet score is
+$$
+ (1+5\sum_{i<j}s_i s_j+s_1s_2s_3s_4)/8 .
+$$
+For a group of $n$ entries containing $v$ positive signs, the mean product of $j$ entries sampled without replacement is $[z^j](1+z)^v(1-z)^{n-v}/\binom nj$. Minimizing the resulting polynomial over all group counts gives a score valid at every odd prime. Reflection about $L/2$ changes $r$ into $r^{-1}$ and reverses every odd label. The actual constant label at two maximizes the scores. The gap coefficient for an ordinary pair or quartet is respectively one or two times the probability of crossing the gap. For a Gaussian pair it is four times the probability that its larger phase is beyond the gap.
+
+The change in this certificate is that the choice of pair inequality can depend on the individual drawn indices. For each right index $j$ a fixed cutoff selects those earlier indices for which the Gaussian inequality is used. Replacing a determinant pair of mass $p$ at $i<j$ increases the score by $p$. It changes the left side by $p(3x_j+x_i)/\log m$. The local sign polynomial is identical for the two choices. This permits the same integer enumeration of sign counts. The final certificate uses 153 ordinary grouped samples, 22 samples with individual Gaussian choices, eight signed endpoint samples, one grouped endpoint sample and one sample using fair reflections.
+
+For each of the 185 rows take its recorded positive integer multiplier. Write $U$ for the maximum combined coefficient of any normalized gap, $B$ for the sum of scores less $12\varepsilon$ per unit mass, divided by $U$, and $M_G,M_O$ for the corresponding Gaussian and remaining masses divided by $U$. The sum of the normalized gaps is $L/(2\log m)$. Therefore
+$$
+ (B-1/2)\log m < (\log 3)/2 +8M_G +(2M_G+M_O)\log K .
+$$
+The accompanying rational verifier computes $B=0.500318230551\ldots$, $M_G=0.249999998798\ldots$ and $M_O=4.023125798684\ldots$. Using the exact fractions it checks that
+$$
+14214(B-1/2)>2M_G+M_O,\qquad
+14214(B-1/2)(2/3)>3/5+8M_G.
+$$
+Since $\log 2>2/3$ and $\log3<6/5$, the displayed inequality is impossible at the cutoff in Theorem \ref{cap}. Appendix \ref{appendix} gives the complete rules for reproducing these three rational bounds from the integer data.
+
+\section{Two squares and points of small negative norm}\label{norms}
+A direction is the ratio $b/a$ of a positive integral pair. We first allow scales $1\le k\le M\le m^{10^{-6}}$ in the reduced chamber. An admissible witness consists of $a,b>0$ and an admissible root $r$ such that
+$$
+ a\le b\le ta/2,\qquad b\equiv ra\pmod q,\qquad
+ a^2+b^2-tab=-kq,\qquad 1\le k\le M .
+$$
+Normalize each point by dividing by $\sqrt{k}$ and set $x=\log((ae^L-b)/(m\sqrt k))$. Then
+$$
+ a=\frac{m\sqrt k\cosh x}{\sinh L},\qquad
+ b=\frac{m\sqrt k\cosh(L-x)}{\sinh L}.
+$$
+The chamber is $0\le x\le L/2$; different directions give different phases. At $x=0$ we have $4kq=(t^2-4)a^2$, hence $m\mid2a$ and $k\ge(t^2-4)/16$. At $x=L/2$ we have $kq=(t-2)a^2$ and obtain $m\mid2a$ and $k\ge(t-2)/4$. Both exceed $M$ eventually.
+
+The translations and reflections of Section \ref{conic} act on these witnesses, preserving $k$ and preserving or inverting the root. Choose one witness for each direction and extend to its lifts in this way. Write $d_{ij}=|a_i b_j-a_j b_i|$. Agreement still gives $G^2\mid d_{ij}$ without a primitivity condition. Also
+$$
+ d_{ij}=\frac{m^2\sqrt{k_i k_j}\sinh|x_j-x_i|}{\sinh L}
+ < m M e^{|x_j-x_i|}.
+$$
+Thus the normalized determinant row loses at most $\log M/\log m$. For the quartet, use the three matching products of the minors, with valuations $h,h,H$ in increasing order and $I=1$ if $H>h$ and $I=0$ otherwise. In the $abc$ estimate their local contribution is $h+H-I$. Unanimity forces $h\ge4e$, a three-to-one split forces $h\ge2e$, and balance forces $H\ge4e$. Hence the respective lower bounds $8e,4e,3e$ still apply. Moreover $2h+H-I\ge3e$ in every case. To see the full height estimate, divide the Pl\"ucker relation $T_1+T_3=T_2$ by its common divisor, and write $V$ for its radical. Then
+$$
+ \sum_p(h+H-I)\log p\le\log(T_1T_3)+\varepsilon\log V+\log K.
+$$
+The first term is at most $4\log(mM)+2D$, and $\log V\le 3\log m+6\log M+4D$ by the bound on $2h+H-I$. This costs at most $4\log M$ in the original quartet row after division by $1+2\varepsilon$.
+
+For the Gaussian row put $Z_i=2b_i-ta_i+2\mathrm i a_i$ and $Z_i\overline{Z_j}=X+\mathrm iY$. Let $g=\gcd(X,Y)$ and $N=(X^2+Y^2)/g^2$. The identity $|Z_i|^2=m^2(9a_i^2-4k_i)$ gives $v_p(g^2N)\ge4e$ for all $p^e\parallel m$. At an agreeing odd prime the substitutions $\mathrm i\mapsto\pm(2r-t)/2$ define the two evaluations modulo $p^{2e}$. The relation $(2r-t)^2\equiv-4\pmod{p^{2e}}$ ensures they are ring maps. One evaluation of $Z_i$ and the opposite evaluation of $\overline{Z_j}$ vanish modulo $p^{2e}$. Since their two evaluation parameters differ by a unit, $p^{2e}$ divides both $X$ and $Y$. At two both Gaussian factors are even and $v_2(m)=1$. At each agreeing prime $v_p(g^2N/\rad(N))\ge4e$, and at each remaining prime of $m$ this valuation is at least $4e-1$. Hence for $E=m/G$,
+$$
+ g^2 N/\rad(N)\ge m^4/\rad(E).
+$$
+Applying $abc$ to $(X/g)^2+(Y/g)^2=N$ now gives
+$$
+ G\le m/\rad(E)
+ \le (|XY|/m^3)K^{1/(1+\varepsilon)}N^{\varepsilon/(1+\varepsilon)} .
+$$
+Here $|Y|=4d_{ij}$, $|X|\le9m^2a_i a_j$ by the norms, $a_i\le\sqrt M e^{x_i}$, and $a_i^2\le Mm^2/(t-2)$ throughout the chamber. Thus $|XY|\le36m^3M^2e^{2x_j}$ and $N\le81m^6M^2$. The real part $X$ is positive because $ta_i-2b_i>0$ throughout the open chamber. The imaginary part is nonzero at distinct directions. Taking logarithms and using $2\log36+2\varepsilon\log81<8$ gives the Gaussian inequality of Section \ref{sampling} with an additional normalized error at most $5\log M/\log m$.
+
+For $M=1$ this proves the Gaussian inequality used in Theorem \ref{cap}. For $M\le m^{10^{-6}}$ each row loses at most $5\log M/\log m$ per unit mass. The certificate loses at most $5\cdot10^{-6}(M_G+M_O)<0.000022$, strictly below its margin over $1/2$. This proves the following extension.
+\begin{lemma}\label{directions}
+Under \eqref{abc} at $\kappa=1+10^{-8}$, for all sufficiently large attained $m$ there are at most 259 directions with an admissible witness of norm $-kq$ in the reduced chamber and $k\le m^{10^{-6}}$.
+\end{lemma}
+
+\section{From a Dedekind sum to a direction}
+For an admissible root put
+$$
+ A_r=\begin{pmatrix}t-r&(r(t-r)-1)/q\\q&r\end{pmatrix}.
+$$
+We use the Rademacher symbol in the convention of \cite[Section 3]{BvE}. For a matrix $A$ with positive trace greater than two and lower row $(c,d)$, it is
+$$
+ \Psi(A)=\frac{\operatorname{tr}A}{c}-12\operatorname{sgn}(c)s(d,|c|)-3\operatorname{sgn}(c).
+$$
+The lower left entry of an integral matrix of determinant one and trace greater than two is nonzero. The Dedekind symbol $\Phi(A)$ is given by the first two terms of this formula when $c\ne0$, and by the upper right entry divided by $d$ when $c=0$. The Dedekind reciprocity cocycle makes $\Psi$ invariant under conjugation, by homogenizing $\Phi$ along powers of $A$. Indeed the lower left entries of $A^j$ have the same sign for all positive $j$, so $\Psi(A)=\lim_{j\to\infty}\Phi(A^j)/j$. The bounded cocycle defect gives conjugacy invariance of this limit. For $A_r$ this yields $\Psi(A_r)=t/q-12s(r,q)-3$. On a positive word in $L_0=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ and $U_0=L_0^{\mathrm T}$ it equals $l-h$, where $l,h$ count the respective letters. Indeed the Dedekind symbol $\Phi$ satisfies $\Phi(AB)=\Phi(A)+\Phi(B)-3\operatorname{sgn}(c_A c_B c_{AB})$, where $c_A$ is the lower left entry of $A$. Subtracting three when $c_A>0$ makes the formula additive on nonnegative words and gives $1$ and $-1$ on the two shears \cite[Section 3]{BvE}. Every matrix of trace greater than two is conjugate to such a word. In the free product presentation of $\mathrm{PSL}_2(\mathbb Z)$ take the generators given by $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ and $JL_0$, of orders two and three respectively. A cyclically reduced infinite-order word alternates the first generator with powers $\pm1$ of the second. The two resulting blocks are represented by $L_0$ and $U_0$. Positive trace fixes the lift to $\mathrm{SL}_2(\mathbb Z)$. The trace expansion gives $t\ge2+lh$. Thus $0\le S_r\le1$, with $S_r=1$ precisely for the class with one $L_0$ and $t-2$ letters $U_0$. Equivalently it represents $-1$ by the form $v\mapsto\det(v,A_r v)$: a basis $(v,-A_rv)$ identifies it with the single companion class, which has symbol $3-t$.
+
+For $v=(z,a)^{\mathrm T}$ and $b=qz+ra$ one has
+$$
+ q\det(v,A_rv)=a^2+b^2-tab.
+$$
+A negative value permits positive $a,b$ after simultaneous negation. The operations $(a,b)\mapsto(b,tb-a)$ and $(a,b)\mapsto(b,a)$ preserve the absolute norm and move the phase respectively by a period or by reflection. They preserve lattice primitivity, sending the root to itself or its inverse. Thus the value $-1$ gives a Markoff triple in the sorted chamber. Conversely every such triple gives this value for $r=b/a\pmod q$. For $k=1$ a chamber point has $a,b\le m$, since the displayed phase formulas bound both by $m\coth L<m+1$. A root orbit can give only one sorted direction of norm one: orient two points to the same root, reflecting one about the nearest chamber endpoint if needed. Their phase distance is at most $L/2$. Their determinant is divisible by $q$ and is strictly smaller than $q$ in absolute value. A zero determinant gives equal normalized directions up to the same swaps and translations. This proves $\#\{\{r,r^{-1}\}:S_r=1\}=R(m)$.
+
+\begin{proof}[Proof of Theorem \ref{divisor}] Fix one genuine ordered pair $(a,b)$ and let $u=b/a$. Let $d$ be a product of complete odd prime powers of $m$. Change just those choices in $r_0=b/a\pmod q$, obtaining $r$. For $d>1$ define
+$$
+ D=d^4,\qquad v_d=\frac{b^2-a^2}{a(2b-ta)}\pmod D .
+$$
+Then
+$$
+ \Psi(A_r)=3-t/D+12s(v_d,D).
+$$
+In particular, the switched root is genuine if and only if
+$$-12s(v_d,d^4)=t(1-d^{-4}).$$
+Write $n$ for the odd part of $m$. Exactly $R(m)$ unitary divisors $d<\sqrt n$ satisfy this identity, counting $d=1$ by convention: the divisors $d,n/d$ correspond to inverse roots. This gives a single rational numerator and denominator to use for every divisor of the same maximum. Cauchy--Schwarz in the defining sawtooth sum gives $|12s(v_d,D)|\le(D-1)(D-2)/D$. Thus any nonempty switch to another genuine signed root requires $d^4\ge3m+2$.
+
+To verify the formula, $d^2$ is the least scale at which $(a,b)$ belongs to the lattice of pairs satisfying $b\equiv ra\pmod q$, since the original and switched roots differ by a unit at every switched odd prime. Its primitive lattice vector $V=((b-ra)d^2/q,d^2 a)$ represents $-d^4$. Complete it to a positively oriented basis $(W,V)$. In this basis $A_r$ has upper right $D$ and lower right $v$ with $v^2-tv+1=0\pmod D$. At every odd $p\mid d$, $V$ reduces to a nonzero multiple of $(1,0)$ and $A_r V=v V\pmod p$. Hence $v\equiv t-r\equiv u\pmod p$. The unique lift of this branch modulo $D$ is one Newton step for $f(X)=X^2-tX+1$: indeed $f(u)=-q/a^2$, $2u-t$ is a unit at $p$, and
+$$u-f(u)/(2u-t)=(b^2-a^2)/(a(2b-ta)).$$
+Substitution into $f$ shows that the new residual is divisible by $d^4$. Finally conjugate the basis matrix by $\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$. Its lower left entry is $-D$ and its lower right entry is the inverse of $v$ modulo $D$. The Rademacher formula and $s(v^{-1},D)=s(v,D)$ give the assertion.
+\end{proof}
+
+\section{Counting different roots on one direction}
+Fix a direction in the reduced chamber and write $(u,v)$ for its unique positive coprime coordinates. Put $f=tuv-u^2-v^2>0$. At a signed root $r$, the least positive integral scale and corresponding norm are
+$$
+ g_r=q/\gcd(q,v-ru),\qquad k_r=f g_r^2/q.
+$$
+This $k_r$ is a positive integer by the root congruence. The vector $((g_r v-rg_r u)/q,g_r u)$ is primitive: a common divisor would divide both $g_r u$ and $g_r v$ and would give a smaller admissible scale. Conversely every primitive vector on this line has exactly that scale.
+
+For odd $p^e\parallel m$ the two roots differ by a unit, so at most one has positive truncated valuation $h_p=\min(2e,v_p(v-ru))$. If $p\mid u$ both valuations are zero. Choose the larger valuation at each prime, let $h_p$ denote this maximum and let $k_0$ denote the minimum $k_r$. There is only one admissible choice at two. Independence by the Chinese remainder theorem gives, for $s>0$,
+$$
+ \sum_{r\ {\rm signed}} k_r^{-s}
+ = k_0^{-s}\prod_{p^e\parallel m,\ p>2}(1+p^{-2s h_p}).
+$$
+Each odd $p$ with $h_p=0$ satisfies $p^{2e}\mid k_0$, since its local part of $g_r$ is $p^{2e}$. Every odd prime dividing an attained $m$ is at least five, by the sum of two squares and pairwise coprimality in a Markoff triple.
+
+A primitive negative value $-k$ has $k=1$ or $k\ge5$. For any primitive lattice vector representing $-k$, the relation $a^2+b^2-tab=-kq$ excludes $k=3$: reduction modulo three gives $3\mid a,b$, contradicting $9\nmid3q$ since $3\nmid m$. If $m$ is odd and $k$ is even, parity gives even $a,b$, contradicting primitivity of $((b-ra)/q,a)$. If $m$ is even then $m=2\pmod8$ and $b\equiv a\pmod4$ on an admissible root. Indeed all odd Markoff coordinates are $1\pmod4$ by their odd prime divisors, and the Markoff equation gives the residue of $m$. Odd $a,b$ force $k$ odd modulo eight. For even $a,b$ write $A=a/2,B=b/2$. These have the same parity, and $k(m/2)^2=tAB-A^2-B^2$ is zero modulo four. This rules out $k=2$. When $k=4$, $(A,B,m)$ is a Markoff triple, so $A,B$ are odd and $1\pmod4$. One has $B\equiv rA\pmod{q/2}$ and $B\equiv rA\pmod4$, hence the congruence holds modulo $q$. Thus $((b-ra)/q,a)$ was even, a contradiction.
+
+\begin{proposition}\label{euler}
+Fix $s>0$ and put $M_0=\lfloor\sqrt{3m+1}\rfloor$. Over the reduced chamber,
+$$
+ H_s(m)=
+ \sum_{k_0\le M_0} k_0^{-s}
+ \prod_{\substack{p^e\parallel m\\p>2}}(1+p^{-2s h_p})
+ +O_s\bigl(m^{-\min(s/4,1)+o(1)}\bigr).
+$$
+The sum runs over distinct positive primitive directions $(u,v)$ with $f>0$. The terms with $k_0=1$ sum to $R(m)\prod_{p^e\parallel m,\ p>2}(1+p^{-4es})$.
+\end{proposition}
+
+\begin{proof}
+A primitive lattice vector of negative value $-k$ extends to the second column of a positively oriented basis in which $A_r$ has upper right entry $k$. With $w$ its lower right entry in that basis, the same conjugation used in the divisor formula gives
+$$
+ \Psi(A_r)=3-t/k+12s(w,k).
+$$
+For $k\ge2$, Cauchy--Schwarz in the defining sum gives $|12s(w,k)|\le(k-1)(k-2)/k$. For $k=1$ the sum is zero. Hence $S_r=1/k+O(k/m)$ uniformly for $k\le M_0$. Moreover
+$$
+ |S_r^s-k^{-s}|\ll_s m^{-\min(s/2,1)}.
+$$
+For $k\gg\sqrt m$ both powers are $O_s(m^{-s/2})$. For $k\le c\sqrt m$ with a sufficiently small fixed $c>0$, the mean value theorem bounds the difference by $O_s(k^{2-s}/m)$, which gives the displayed estimate.
+
+Each pair consisting of a reduced direction and a signed root with $k_r\le M_0$ determines a distinct admissible inverse class. To prove this, align two roots in the same inverse class by reflecting one point if needed. Use an integral translation so their phases are at distance at most $L/2$. The determinant is divisible by $q$ and its absolute value is bounded above by
+$$
+ qM_0\frac{\sinh(L/2)}{\sinh L}=\frac{qM_0}{\sqrt{t+2}}<q.
+$$
+It is zero. Proportional points have the same normalized phase. The open chamber meets each phase orbit in exactly one point and no nonidentity reflection fixes that point. Thus the original directions and signed roots agree. The chamber endpoints cannot occur here for large $m$ by the bounds on $k$ from Section \ref{norms}. In particular the number of directions with $k_0\le M_0$ is at most the number of roots, which is $m^{o(1)}$. The latter estimate follows from $2^{\omega(m)}=m^{o(1)}$, where $\omega(m)$ is the number of distinct prime divisors. For instance split the primes at a fixed threshold and then let the threshold grow.
+
+For any inverse class with $S_r>0$, use a cyclic positive word with $l$ letters $L_0$ and $h$ letters $U_0$. One has $h-l=S_r(t-3)$ and $lh\le t-2$. The longest run of $U_0$ has length $J\ge h/l$. Rotate to a word $U_0^JC$. Its upper right entry is $k=C_{12}>0$ and its trace is $Jk+\operatorname{tr}C\ge Jk$. The second standard basis vector represents $-k$. Thus $k\le t^2/h^2\ll S_r^{-2}$. Sorting by translations and reflection in the reduced chamber, this gives an admissible witness of negative norm $-kq$. An inverse class without a witness with $k\le M_0$ therefore satisfies $S_r\ll m^{-1/4}$. All such classes contribute $O_s(m^{-s/4+o(1)})$.
+
+The total error over assigned classes is $O_s(m^{-\min(s/2,1)+o(1)})$. Completing the sum over all signed roots of each direction costs $O_s(m^{-s/2+o(1)})$ in total. There are $m^{o(1)}$ pairs of directions and roots, and every added $k_r$ exceeds $M_0$. The completed sum is the product formula above. Finally a direction with $k_0=1$ comes from a representation. Coprimality gives $g_r=1$ at the minimizing root and $h_p=2e$ at all odd $p^e\parallel m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{moment}]
+In Proposition \ref{euler} we can restrict the sum to $k_0\le m^{10^{-6}}$ with an error $o(1)$. Indeed the discarded terms before multiplication into products are $k_r^{-s}$ with $k_r\ge k_0>m^{10^{-6}}$, and there are $m^{o(1)}$ of them. There are at most 259 remaining directions by Lemma \ref{directions}.
+
+For a direction with $k_0=1$, subtract the contribution of one from its genuine class. The remainder is less than $1.006/5^s$ for $s=2,4$. For a direction with $k_0>1$ one has $k_0\ge5$. If all $h_p>0$, its entire contribution is at most $5^{-s}\prod_{p\ge5}(1+p^{-2s})$. If any $h_p=0$, each such factor two is absorbed by the corresponding prime power dividing $k_0$. Their combined factor is at most $\prod_{h_p=0}2p^{-2es}\le 2\cdot5^{-2s}\le5^{-s}$. Finally for $s\ge2$,
+$$
+ \prod_{p\ge5}(1+p^{-2s})\le\exp\left(\int_4^\infty x^{-4} dx\right)<1.006.
+$$
+The same integral with exponent $4s$ gives the stated bound for the excess of a genuine direction. Consequently
+$$
+ 0\le H_s(m)-R(m)\le259(1.006)5^{-s}+o(1)
+$$
+for $s=2,4$. The nonnegativity follows because each genuine class contributes exactly one. This proves the theorem.
+\end{proof}
+
+\section{What a fixed finite group can detect}
+There is an unconditional obstruction to sieving the matrices $A_r$ by their images in finite groups. Fix any finite list of homomorphisms from $\mathrm{SL}_2(\mathbb Z)$ to finite groups and any integer $N$. Infinitely many odd Fibonacci Markoff maxima have at least $N$ nongenuine inverse pairs for which $A_r$ is conjugate to the principal companion in every listed group.
+
+To prove this, take $E$ divisible by the orders of the images of $L_0$ and $U_0$ in every group. On the ray with least entry one, the map on consecutive moving entries is $(b,m)\mapsto(m,3m-b)$. It is a bijection modulo every positive integer. Fix an odd anchor $(1,b_0,d)$ with maximum $d\ge5$. At the anchor, switching the whole odd part $d$ gives the inverse of its genuine root. At a later point $(1,b,m)$ congruent to $(1,b_0,d)$ modulo $2Ed^4$, the maximum is odd, $d$ is still a unitary divisor of $m$, and the rational Newton lift has the same residue modulo $D=d^4$ as at the anchor. In the primitive bases of the transfer formula the switched matrices at the two points both have upper right entry $D$. Conjugation by powers of $U_0$ lets us choose the same upper left entry $z$, since this entry is determined modulo $D$ by $t-v_d$. The resulting matrix is
+$$
+ B_t=\begin{pmatrix}z&D\\(z(t-z)-1)/D&t-z\end{pmatrix}
+ =U_0^{(t-3d)/D}B_{3d}.
+$$
+Its image is equal to that at the anchor in every chosen quotient. The genuine companion $P_t=\bigl(\begin{smallmatrix}0&1\\-1&t\end{smallmatrix}\bigr)$ likewise satisfies $P_t=P_{3d}L_0^{3d-t}$. The switched root therefore passes every test. Applying the same argument with the two coordinates interchanged also handles its inverse. It is nongenuine as soon as $3m+2>D$.
+
+Start at $(1,2,5)$ and repeatedly choose a larger anchor returning to the current residue pair modulo the least common multiple of all the moduli $2Ed_i^4$ chosen so far, including the current one. Invertibility of the ray recurrence supplies infinitely many such indices. This makes each earlier $d_i$ unitary in every later maximum, with all its original congruences preserved. After choosing $N$ anchors, take infinitely many later maxima larger than all $d_i^4$. The $d_i$ are distinct and all lie below $\sqrt m$, hence give distinct inverse pairs. This proves the assertion. An exact arithmetic check compares the divisor formula with direct Euclidean-algorithm evaluation at modulus $m^2$ on all 2430 oriented admissible roots of the 326 attained maxima between $5$ and $10^{18}$. It also finds exactly one direction below the cutoff in Proposition \\ref{euler} at each of those maxima. These computations are illustrations of the formulas. The finite certificate for Theorem \\ref{cap} is a separate calculation.
+
+\appendix
+\section{Verification of the finite inequality}\label{appendix}
+This appendix specifies the calculation independently of the search for the certificate. The data consist of 185 weighted rows, stored in the LaTeX source between the markers \texttt{CERTIFICATE-BEGIN} and \texttt{CERTIFICATE-END}. Concatenate the intervening comment lines after removing their initial percent characters, decode Base64 and decompress the result as a zlib stream. This gives the integer data in JSON format. No factorization or list of Markoff numbers is used in this calculation.
+
+Put $N=260$ and set $x_0=0$, $x_{N+1}=L/2$. The normalized gaps are $g_j=(x_{j+1}-x_j)/\log m$ for $0\le j\le N$. Each row has a minimum score $s$, coefficients $c_0,\ldots,c_N$ for its expected left side, and a Gaussian pair probability $f$. Its inequality is
+$$
+ \sum_{j=0}^N c_jg_j\ge s-12\varepsilon-\frac{8f+(1+f)\log K}{\log m}.
+$$
+The fields in each row are a sampling specification and a positive integer multiplier. Within a sampling specification use the listed positive weights as relative probabilities and discard zero weights. All indices and offsets in the data start at zero.
+
+\paragraph{Rows of type \texttt{T} and \texttt{F}.}
+The data for \texttt{T} are $[(n,w),o]$ and those for \texttt{F} are $[n,o,w,b]$. Take consecutive groups of sizes $n_1,\ldots,n_k$ beginning at offset $o$. For \texttt{F} they are groups of sorted positions only. For \texttt{T} the ordered list consists of the $N$ sorted positions followed by their reflections about $L/2$ in reverse order. The weights in $w$ are, first, the weights for the vectors of nonnegative counts summing to four in lexicographic order and, second, those for pairs of group indices $i\le j$ in lexicographic order. For each draw choose the prescribed number of distinct positions in each group uniformly. For \texttt{F} use the Gaussian inequality on an ordinary pair if its left index within the window is smaller than $b_j$, where $j$ is the right index within that window. The fraction of the total probability for which this happens is $f$. There is no Gaussian contribution in \texttt{T}.
+
+A pair contributes its span and a quartet contributes twice its span, divided by $\log m$. If $h_i$ of the $n_i$ entries of group $i$ lie to the left of a gap, the probability of crossing it for counts $e_i$ is
+$$
+ 1-\frac{\prod_i\binom{h_i}{e_i}+\prod_i\binom{n_i-h_i}{e_i}}{\prod_i\binom{n_i}{e_i}}.
+$$
+In \texttt{T}, the gap after $j$ entries in the reflected list has coefficient counted in $g_{\min(j,2N-j)}$, with twice the coefficient when $j=N$. To handle \texttt{F}, start with the same formula on the sorted list and replace the ordinary pair contribution $(x_j-x_i)/\log m$ by $4x_j/\log m$ for the specified individual pairs. The score receives an additional constant $f$.
+
+\paragraph{Rows of type \texttt{E}, \texttt{X} and \texttt{r}.}
+For \texttt{E} and \texttt{X}, the data are $[n,I,w]$. Group the sorted positions from right to left, beginning with the nearest to $L/2$. A pattern consists of positive and negative orientation counts $a_i,b_i$ with $a_i+b_i\le n_i$. The positive orientation retains a point and the negative orientation reflects it. List the patterns by taking nondecreasing sequences of length four for \texttt{E} and first of length four then of length two for \texttt{X}, using the ordered alphabet
+$$
+ (1,+),(1,-),(2,+),(2,-),\ldots,(k,+),(k,-).
+$$
+Discard infeasible patterns and those for which $(a_i)_i<(b_i)_i$ in lexicographic order. The list $I$ specifies the resulting pattern indices and $w$ their weights. Sample disjoint oriented subsets in each group uniformly.
+
+For a gap between the $h$ nearest positions and the others, let $h_i$ count those $h$ entries in group $i$. The sum of the crossing probabilities for the gap and its reflected copy is
+$$
+ 2-\sum_{(A,B)\in\{(a,b),(b,a)\}_{\rm list}}
+ \left(
+ \frac{\prod_i\binom{h_i}{A_i}}{\prod_i\binom{n_i}{A_i}}
+ +
+ \mathrm{1}_{\sum_i B_i=0}
+ \frac{\prod_i\binom{n_i-h_i}{A_i}}{\prod_i\binom{n_i}{A_i}}
+ \right).
+$$
+The sum uses both ordered terms even if $a=b$. The first ratio is the probability that no position of the given orientation lies beyond the gap. When the other orientation is absent, the second ratio accounts for all sampled points lying beyond it. For $h=0$ this calculation counts the gap at the endpoint twice, as required by reflection. Multiply by two for a quartet. The \texttt{r} row uses the four nearest positions with independent fair reflections. Its score is $1/8$, since the labels at every odd prime are then independent fair signs. Its last four gap coefficients, in increasing index order, are $2,3,7/2,7/2$. Indeed a gap after the $h$ nearest positions, $1\le h\le3$, is crossed on each side with probability $1-2^{-(4-h)}$, and the endpoint is crossed with probability $7/8$.
+
+\paragraph{Minimizing and combining the scores.}
+Use the pair and quartet sign polynomials from Section \ref{sampling}. In an oriented pattern, multiply the sign on a reflected point by $-1$ at each odd prime. For example the degree-four coefficient of the quartet uses the factor $(-1)^{\sum_i b_i}$. For any fixed sign counts $(v_i)_i$, average a product of $a$ distinct signs in group $i$ by the binomial coefficient formula in that section. Multiply these group averages for a monomial and sum over monomials and patterns. This gives a rational score for each $0\le v_i\le n_i$. Take the minimum. At two there are no label flips. Every score at two is maximal for its draw, so the same lower bound applies. For \texttt{T} a window can include both orientations of one position. Allowing independent choices of their signs when minimizing only enlarges the set of assignments. Thus the procedure still gives a lower bound.
+
+If $w_j^*$ denotes the multiplier of row $j$, put $U=\max_i\sum_j w_j^*c_{ji}$. Direct rational arithmetic on the data gives
+$$
+\begin{aligned}
+ B&=\frac{\sum_j w_j^*(s_j-12\varepsilon)}{U}>0.50031823,\\
+ M_G&=\frac{\sum_j w_j^*f_j}{U}<\tfrac14,\qquad
+ M_O=\frac{\sum_j w_j^*(1-f_j)}{U}<4.02313.
+\end{aligned}
+$$
+These strict rational bounds alone imply the two inequalities used at the end of Section \ref{sampling}. To perform the score minimization it suffices to tabulate, for each group and each $0\le a\le4$, the numerators of its sign moments. After clearing denominators the average is an integer sum of products of table entries. One can evaluate it over the grid by contracting one group at a time. Alternatively, use modular arithmetic with a product of moduli larger than twice the bound on the absolute value of the numerator, then recover the unique integer in that interval. A valid bound is the common denominator times the sum of the absolute coefficients of the sign-moment polynomial. No floating-point precision enters the three rational bounds.
+
+\section*{Acknowledgements}
+The author used OpenAI's ChatGPT to explore proof strategies, develop and check the finite certificate, and edit the manuscript.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{Baragar} A. Baragar, \emph{On the unicity conjecture for Markoff numbers}, Canadian Mathematical Bulletin 39 (1996), 3--9. \href{https://doi.org/10.4153/CMB-1996-001-x}{doi:10.4153/CMB-1996-001-x}.
+\bibitem{BvE} C. Burrin and F. von Essen, \emph{Windings of prime geodesics}, International Mathematics Research Notices 2024 (2024), 13931--13963. \href{https://doi.org/10.1093/imrn/rnae225}{doi:10.1093/imrn/rnae225}.
+\bibitem{Cohn} H. Cohn, \emph{Representation of Markoff's binary quadratic forms by geodesics on a perforated torus}, Acta Arithmetica 18 (1971), 125--136. \href{https://doi.org/10.4064/aa-18-1-125-136}{doi:10.4064/aa-18-1-125-136}.
+\bibitem{Doan} N. M. Doan, \emph{A uniform bound for Markoff multiplicity under the $abc$ conjecture}, first version, \href{https://hexagonmath.org/2612.00839v1}{Hexagon 2612.00839v1}, 2026.
+\bibitem{DLN} N. M. Doan, X. Li and V. Nguyen, \emph{Stable-norm boundary geometry on once-punctured tori}, \href{https://arxiv.org/abs/2605.14574v3}{arXiv:2605.14574v3}, 2026.
+\bibitem{Frobenius} G. Frobenius, \emph{\"Uber die Markoffschen Zahlen}, Sitzungsberichte der K\"oniglich Preussischen Akademie der Wissenschaften zu Berlin (1913), 458--487.
+\bibitem{Kravatskiy} A. Kravatskiy, \emph{Rudin's conjecture on squares in arithmetic progressions from the $abc$ conjecture}, \href{https://arxiv.org/abs/2611.37753v1}{arXiv:2611.37753v1}, 2026.
+\bibitem{Oesterle} J. Oesterlé, \emph{Nouvelles approches du théorème de Fermat}, Séminaire Bourbaki, exposé 694, Astérisque 161--162 (1988), 165--186. \href{https://www.numdam.org/item/SB_1987-1988__30__165_0/}{Numdam}.
+\bibitem{TZ} H. Tan and Y. Zhang, \emph{A computational verification of the Markov uniqueness conjecture for $z\le10^{500000}$}, \href{https://arxiv.org/abs/2611.01007v1}{arXiv:2611.01007v1}, 2026.
+\end{thebibliography}
+\endgroup
+\noindent\textsc{Institute of Mathematics, Vietnam Academy of Science and Technology, Vietnam}\par
+\noindent\textit{Email address.} \href{mailto:dnminh@math.ac.vn}{\nolinkurl{dnminh@math.ac.vn}}\par
+\noindent\textit{Webpage.} \url{https://minhmath.github.io}
+\end{document}
+
+% CERTIFICATE-BEGIN
+%eNrtvUmSI0mybLuVojuugTai3QLeXcEbfKKi3MTf/+Axs5oZAA8PD4/MQFYgnZMQnt4ABjWV
+%5rCIqhn+85///M///z9//PtfJSKtqAnf4lf/53/wv/rvf7V//2v9+18587c5DXyb9HPhl44v
+%pfLLxJfK37XCZ47ROp+Lp6zBX9ecZ8l8ZpRRm148+9Rr1yop8P49p7x4oDzKLOkPHGiWVlcZ
+%e0j/l0P6D4+y//G36d//wiNmrqmWPPTTfpSB4w4O9vbd41Nvv3/v9W8fHE5ewYlaHWe9HkaF
+%Yb/zuI3wM49R88jf+VuvlWdSG/6DUQIzjqf2Vuvk7yOnVDCHubdeJ8xSUmul4il43VqV87xS
+%qxGfHk2iqQdMhINEBMzIo5VZJ43V8E3J+M2sq8/AxEUaSYO7P0JtHXPGcaXold/AoEOnkkca
+%AdeofbbaaA44FXzgZwb4Uw8cvdJjO9wr0xN6O3w5og668oiUOK0Yaprrw4PVnKIVuX+LxXkY
+%ZfHsM35Mlf4Xo8MuCB+ce8hIS29Xch96k9Zm26eNod0dGzOZi5668Cb1jVPiF8HRjgLf/Wsz
+%UqI1njfON9M2Ka2FnyvGSUdpmA3FdI76A7uMxvjBEWeqKzgNa0UJTlSNMhcTCUade98TMzgD
+%GVGHs12RNHHwhlynHALzNu+OTh9bGc+pkZBg6puzqKOt49vZx8IwFp5N68CgoWNnRPgsGlYZ
+%HNYcOco8vBxGl0EwzrRdtDy8Cbwe59AVXq3m9jQX/d6jF8V0lPLxe+N0u/JuK2vksU88dUV/
+%TwhC2SO1wd+0lnrfU1ARgrIILF1CTtkX8sW92zHyOXPILGPlN9GxRjtGUNoc9KWaQICgKZL+
+%hiFhzreL5FkVCBWO17cNEEPMAb3AB7PyRX9MhhENGYN5PxKc7PNpAm/W+HYwdypdPlKG8lUf
+%fdF1kTynIjofQV8Qm0oMCy9REmvRHvPiiMnhttRi/O3u8OcfhFj9Y2M42mhGmBFmhBlhRpgR
+%9kIICyFswYpRjTAjzAgzwowwI+yFENbUcYVHz2yCmWAmmAlmgplgL0SwToIhFtd0H9EIM8KM
+%MCPMCHsphHELR8ZsIuu5CjPCjDAjzAgzwl4JYaRSYdZFQjLCjDAjzAgzwoywF0JY5iUHSDk4
+%OzPMDDPDzDAzzAx7LYaxf5gr0i+cwwwzw8wwM8wMM8Ne6cIwMmz1mN0EM8FMMBPMBDPBXopg
+%vPlIQdZdMcMMM8PMMDPMDDPDXolhIZAhZEM4M8PMMDPMDDPDzLCXYZiubs44hWhmmBlmhplh
+%ZpgZ9lIM6wJZSgNmMMPMMDPMDDPDzLBXYhgvcEY89ci+W70RZoQZYUaYEfZSCCOWRs5jzm6E
+%GWFGmBFmhBlhr4Sw9cdORog4dxLNMDPMDDPDzLCX+sSVtD9ypa+WzTAzzAwzw8wwM+ylGKZ7
+%dCD5Ik35Y8PMMDPMDDPDzLCXYhi30+PUSgszzAwzw8wwM8wMey2GEVyIhgkHMMKMMCPMCDPC
+%jLBX+uAwbqdHpl2wgpfDzDAzzAwzw8ywl2IYsQTbR2TfK9EIM8KMMCPMCHslhE32DzmbzRvr
+%jTAjzAgzwoyw10KYNiWOhUSefKtEM8wMM8PMMDPspRg2tLG+9eRbJZphZpgZZoaZYS/GsKkL
+%nHHWoc9yNsPMMDPMDDPDzLCXYZhuNJVGTfhihplhZpgZZoaZYS/EsKUtHXD2hURohplhZpgZ
+%ZoaZYa/EsKwb18M+y61EI8wIM8KMMCPslRCWdU0YZjgh3fryMEPMEDPEDDFD7LUg1nSbDkQs
+%TtkQM8QMMUPMEDPEXgpi/NzLVvvwBWJmmBlmhplhZtirMUz3S2Q7Ma9miBlihpghZogZYi8F
+%MV0itqIPzIUhZogZYoaYIWaIvRTEeI1YbvB2RJwhZogZYoaYIWaIvRLEivZ1RG0lN1dihpgh
+%ZogZYobYa0Gs76biSACZIWaIGWKGmCFmiL0SxKoudS6I0OXPcjbDzDAzzAwzw16LYdxWD4eG
+%pfo0xAwxQ8wQM8QMsZeCWGUhBv8ATXyZmCFmiBlihpgh9lIQ6+wmtjy7P4TFEDPEDDFDzBB7
+%OYgV3f2XXAi3Ew0xQ8wQM8QMsdeCWNVHOiMyvMPeEDPEDDFDzBB7NYjpHvYJBh3j4fMwsxLa
+%/b8DYKUguTMzIrthEpkcKjLUfIjSM8uOChZVfWr0hIPxOAHr5/Q9m7WOeSQlkBkKHBYHXbO1
+%1e5fMJFw6xHmTB+wzeV88JY5+zWCHswIzF+w9BvggYCIA6aE1Gas2t/ksQkuMQnhzzhVWn+O
+%Bo+53gyeAb+Jd1iZcuGY8qRfXe5CV0pp/FIDrqndpQzJ2m3AFzSg7jYACdfamA8bhNdhOObu
+%+lkFGUrWcw+ZS90D+fjzKgBWgTQ8EvFswDTzYG15jfpnJEZJMIzkaNqfHY/jMfHDLtB87zpR
+%hczsN3eB64DT95powNTpL0/8/vxfuAUwl+OvzzsUO04tHzPXydqfUV94tTS0Xg1niMa4xHlm
+%yO4/IXCh21Y9QJwBtQxZRrANSqz3IzchF5R1g2xa/W1I3Q14FKoLKtD5J+aekwrRUUst32Yt
+%ig7Nw23mkVPgBalKKfb0IIQ7TukcKSIeCSXKMZGQkXPEd+cIDhmHfCnIQkiD88HPBsqTfShm
+%v7tE8NNBXvTZ0wuDX1/ifLXVBtqyrjb+QmzVhJyYVCJ2UKLLhTPSWlofqTxUbJS1Af5EHEeC
+%jgdByJupEpgqNyvXr6iqWlHGl7LKNX1Sh/XH6Z5lAN+uzJiMH1Qu4OmRgTOqtqSasOdGGnLW
+%EdW3d8HIuob7GF9LuMsovIakKsqydhsLCiNUlvVXkiiSVpZRXUGd22avYTP1oNhVAMdss5ew
+%2cwquTrwl6dt9ho20/UPq6RWHGYvYjKmRhQZc5Rkk72GyWLfeG/2OrNt9ho2a/tTxDgxTo0v
+%YjOWoLX2ePNxOT9pMswaqkmZbPWmuYa1xmjxwYsw/63rxa2cC2sNdix5HA0/vH5quSIFCtrd
+%p8RQcz0K47HUQcKBVpvlRyc8U1PnY6jnr/5YG8dbwdMqp57rdaF2X405123uS40Yqbe3Pa3R
+%u6zPVcQiizECLovBxrOvX9olHKG2CdudD1GGob7/+Lnl5h83qGBW9v/WrJ0e3KMUrZPC9uoX
+%ZoSQmhIQSaX9VEuoFy6zsTGNeVW/trGvy1BYcCjOZESfWlot8Jt0C6GsFaQz7FfSulUrXe5b
+%2HrU0UakvWIOw/D4eGbNWlpaWgavMCO7bHCpzlYjPCR+7eJzzbu1kisyEFd4F5ITR5mRLdSn
+%w2hDa9K5ZWQEnUmqU265KleU1Z5FlsRvIGuQFu4zIVLTjLN9uJLaOXMykBr8lLG5WrSidhNm
+%hN+MFZ29/QEb8rWZYahF4Nq55qdVr/q43HW+8a+foZ/2yB5V2wkSzp0LsvC/ooZZaU2ryRj8
+%UpLnhogmu66V11AHrarjlpC/uX54nfF9J3xP9ekTj+sil9uVXDPffcJR+Sskt1610s+SnLM9
+%ZuaS/4TjMjFGW5rSgTga94M7zXFn09MRTn99OP8zEn4+4J6yo2LNzHWaAcTS2wDIkNdFBNN8
+%RuLVnJ/njRQ5uQukxyhcobhscnrh3aEP9z/D9L3Fbhh96F0iEQrrWKFG2I2iHSVjbcLfDFLX
+%ZNq5RnbzlzNC7lB3BOeVQx7e/cxOVxJ8f4rY1OVSFt6+tb0dgq/CkHV655hPF0I+1J6LcypP
+%Bz8D+m7FfeeSM+M9vumRS8+M/XuuRiPX9SS1UxV157kjBCbX605jndFToLwYLKcXnZF95rL7
+%Ax9J9Mj17259GQygVYCQcbNH5j4laoXLic6gPkd1OfeZcs4ce3v7M71fFHp455NvF0a/syoH
+%daUcA2lUbg50Dvjy+jMJnbN4BuOVI08m3MZ38ujC5mOOOYh8Yv+nbDphq34b/en+53SfMXtm
+%0NMFzkxyJfiDZ9+w9CT+u1ri0Cv/qIc6vpTumW43LAQtBC0ELQQtBC0ELQQtBC0Ev5IQZA8X
+%J5nb7MtC0ELQQtBC0ELQQtBC0ELQQvALCUEKu8JP+ZqP95e3ELQQtBC0ELQQtBC0ELQQtBD8
+%hwvBfU1ljjqml4YtBC0ELQQtBC0ELQQtBC0Ev5IQzOwD5ll6f7z5goWghaCFoIWghaCFoIWg
+%haCF4D9dCPIuCqWPfZdI60DrQOtA60DrQOtA60DrQOvAr6IDa9bnbfEzI90QtBC0ELQQtBC0
+%ELQQtBC0EPxSQrDqRu8wea4WghaCFoIWghaCFoIWghaCFoJfSQjyCpGRaUhfK2IhaCFoIWgh
+%aCFoIWghaCH4pYRg0+1j0mowvpWglaCVoJWglaCVoJWglaCV4FdSgryj9IKBkQotBC0ELQQt
+%BC0ELQQtBC0ELQS/khCksqsJVBqpWwlaCVoJWglaCVoJWglaCVoJfiUlOLVVsMPi4etFrASt
+%BK0ErQStBK0ErQStBL/UZ4vwltIlVmll+FPmrAStBK0ErQStBK0ErQStBL+UEuS9BOfMs/gW
+%MhaCFoIWghaCFoIWghaCFoJfSwjycmE442CAWAlaCVoJWglaCVoJWglaCVoJfiUlWLU4XGbO
+%2feQsRK0ErQStBK0ErQStBK0EvxSSpB3E4zeZ2vWgdaB1oHWgdaB1oHWgdaB1oFfSQfyvjE4
+%SaQZdwStBK0ErQStBK0ErQStBK0Ev5QShJ0oBWdeMXwzQStBK0ErQStBK0ErQStBK8GvpQSp
+%/2ptJZaVoJWglaCVoJWglaCVoJWgleDXUoKUdsj8HQSyErQStBK0ErQStBK0ErQStBL8UkpQ
+%nzCSA945rAStBK0ErQStBK0ErQStBK0Ev5QSXPwK+iIV+uJhS0FLQUtBS0FLQUtBS0FLwS8l
+%BQs/YS4nOGQOXz1sKWgpaCloKWgpaCloKWgp+LWk4NDVw2nANNlS0FLQUtBS0FLQUtBS0FLQ
+%UvBLSUFuFSzw85KnpaCloKWgpaCloKWgpaCloKXgl5KCnR84VxvcfvhWMpaCloKWgpaCloKW
+%gpaCloJfTAoGbyUD2ucxl6WgpaCloKWgpaCloKWgpaCl4JeSgk1fF2jSk6WgpaCloKWgpaCl
+%oKWgpaCl4JeSgpR2vfVAPvN9BS0FLQUtBS0FLQUtBS0FLQW/lhTkZSN54v8rPXzYCByCbi48
+%7f/jR8xr/GIpiOwDh8NxkVHo/FAIpdMs8OSyGCQpMXRHLvGgHT4rBy8XxTuFYiYjMyIp06yI
+%yMwcOmYMRs4CiTP5URAbTd4Bf9pBW3dab6VuNTkmGEPUZERJb0zc8DAStq0yC32x4G0Y8hTa
+%c/JFyMajrCeYM+joDF4MWJmvZyncBBemKms1pHznGNLEs2VqAAZLqe8cTVRtzDdSOjh9Sd0C
+%kVMVTakETzENRCK9o/aZpS7X3DPXakqtKOLanPlB9mUMinjvbaX2Juhg+PZrxSASh7TBaEfK
+%nJCiZHZe0d41xoJtmQELzk/PLwCGmuijM2WD2zjtpovvQQr+CRM16Q5lVLAhE7TwqRb8DVRI
+%fjh8oAaTfGAqTevdVI3Mo4JjQByTYXQzWgz+XCTUZs9UftEqGQVaF+YxnKWSay4J9BDHa071
+%4cCUJFvFYEbi7xHY6RQTJc9DG9NFOMstlZsO77O8myf6EkKARoI6zUkH6uAj3Z2qS5UEskQf
+%BA9YFWJhCkSqChl4nXJZ66T4PQISDEU9FoGX1/o+NXX8kvdrmUqYVxBPPUugr8wSBsbCEyX6
+%ZC1gA5jnMOBKUvZwnXnvc5l8GoebRPu8NXIMzhuyUdHETR4Ws1MpLeZI0oCFoRhjkN8TritP
+%bfpjLSOlxynmsfjRU8i47eVIxq3ua0Cv1W6QGWQGmUFmkBlk7SW78xn+g+x7dOf/lyRjN/yA
+%GE+et/4sDOH/nL2BhZqbabyjvh7fHLyVKIIG7FSY4ObAvH/PSjBtFRNqTLU0M2i22q3JcdTF
+%LfJ+qxoIgXzrkyCmy0cLAF29N6T2yTYK0nS0y11hZqbkjOzT1nasKefOcXk70n9/M/gGjzni
+%YPQnNKd+sWB4mgchG5EQcec7sUUQfacfvpOvswH/CjNNqRFLCTit9ra1FEkSKq2kdIUQq+v2
+%1ylR8GAMfn6pLDxWz7IixjTWTS6NVD/TAyps17JPCR/ZiSul/OxUj7OkloNym2PTLadbRkOC
+%6h/mlcNTKFtgDjg0hi/ROWSHdejRfJhEbeMjrGkevqMUCCOcZ0xecCZoK2KPWXL/na9fd49r
+%ya7rvfOPHg+JB1oiRr1zmzvtzDG2N24DSfvuLBRebVDPJ6m3KfESElq1paPlvVv1YMWiDq21
+%lz3XwP+Qos+7gV4b4PdTWhPiVNqrR5uaKmqM+XRlgBNTpxfwVcsXE9pvWh/pbHwoCP9Gt8mP
+%3nI92k/6DHhcZnvMNKEjXRVXffCaHKlRPqCGST80CCqq2t4kibba1uc4TuqcmQapsp/UUBxk
+%+V9tWocrg2fe0169Qdimj90IB+0HzxD4pOOc8EYVR/ttn+Q7IFZiEDQk35DEV1XyO7MmI2HQ
+%v1AragWsDzg4dcVCGrkpgbVjdw5UF+WhMmvfqVn+60n0enw2GhgKCO0OSXWkz/+PsXA/9Hye
+%zz4BlnGavawMt3PU0OIsz0VZT6scTWuM/MI/dBE8lBx5fk085BeeWtaPPGGdsU6zaM2EI6lC
+%/F7t4hzsyoxf1Cbg7yQ9/4PaGGKP+MsLVUq6++b6E0oT4RtVH8TaHgt7D6zSulaxCuuUIpay
+%OuVr61A9A7Gumg35nYdAQT53KZJ6YfQh0CQyEAKZNT4KI6oLnPexzwKqP3iatQDPmxkJkc3V
+%mxiYGdXIIIAqKhx1JfojapOlJaSq6lc+0Bh3lMyoHgl6iNKlsGc5XLSqijKY1QkULzJC1r4Z
+%VCidJm+YFrh3+8bk21V1wd02d5Yrqu2yjf7G3kpW9bT8W6OHyjWtbV1W7prhy9RF86s1tsve
+%/TS11s22gfmHrr6HOj9yymB+pLK+voFfpC22kEerUNa5okdvxpzx3WDGnJiwUAnolAYUIU+2
+%Zi0Mc11ci5nIBpmyryEXT55Pa233FWpXuYjZHFVqAHbnnCNPQHfRLCzqaWjkxujKIg3pX/NU
+%kallOvhGHBotFVkKgGiqpSs7cPQTPF1ejrMqSgQtxqYQjrOYbzHMquoCvlZTyAtxvkt6Gs+t
+%/fyshdPM+T41PcZ23fEt5ihOVUiPvYGAX5q6Ifwit1f7aT2GsmwuW8ZpS6bPMvRFVfZufNBX
+%s7om/MLjrb0WrJngyav7V7XSqT6Z4MsvwjDPmU5YZZIdkPxDqKiTxXeHg+c4MvsUsftmqtNX
+%WpzEu2+uP11PjpW01QCR37czVrY5hqqE3exYo2vTEFjbluYDP6vuhG/T4tBzfey0iN9p0DMV
+%DXzg6HlHc6jxWqvKR/jXMbfHsdooeym+Vwwkq3Ow6tLqcURi6ARibLsIEkHsGpddFdWofWbt
+%rEH62VWA3h/+nqYwEtAKzFR4Or0t8iyKOIy3ccbHaJM/N27NUCqH9j1PFw6hoXFvyO4mzy5n
+%2l1EJOBWducu1PCMEvju+HA4vDr6+A562s+S523+SRd5xqOTfgI1/YE3IfoOte4e8NPTlZh0
+%Gpmzf+w364sefX1z/Sl611G5GWIbYMHwYkxqU1sZamNtSm3Sd2lLjIlFNIEipsXxm53nRxvq
+%OtYx1UWZGdlrb3oIbVIDVfCave0L71/kGGAgDd5bXepaITXqNLkNrO6EhXhNm5Pw8SCO0poK
+%X0BNu02QSuGF27QYHmvexRY/d2KUI8VVNcBiknIKZBSmbJbidVCsW5Ijt5X8GSb1d8D0Ez7x
+%AZNuONLUrm+ZJE+4A9MbJiH6dqP0+gZze7B+jKW5HfB6KqA+d0WJeFTgw56JCGLpqVNJFBC0
+%GCRJUiMfiZKLCtEQqUkUidg+jcxLo3Q4G12+I/l3jhDaJoeUT4Fz0f2ARkSA5guhGnSS2eEU
+%iuc+ESdHW7VqPx4IJgxw9WX3T4E9BRCSlFwxVtZkMhcobc401a2vjbtqiD9o6Hpu3AjQ7peI
+%zfwdG39WXd6Zt30b7W9jXOENxCIetXBSx6IfXd/c/QnxEbIznLvpeIgmRnPZu4wYiTMppSB2
+%dd6wJmc5MJ4pO7S97afS8lJYS2fDwjJXefLKytZ8hdyIDYguKwJWWQBvDXJoiI/w/K0gMrWI
+%NGDX9imIJ4Se1pgwr2tjuqqzzW64Kn/YWiQu7HyMHQZZsRQpcYR/qKk7IYhn/yVyI1+aY2rl
+%4FFu3JRG/1NyYyuN8ig3yiflxjtKg0m0SoUdmkMLVEpZtcN82+Y9VGZ2pvJ29831p+vJQVWv
+%dRGYRNZeSJtybvhFm9t7uUOSNUDVhu/Wp4CXuDLIHAy77L3WoP7YIbGU95mttWcWWkH/RwrZ
+%7UIUNlqhwDOkIfCLXsrcG6tjxhaeuSjyFiyvgmXBW2Wq1PdibhplT18qasIjjbV26Je82ziI
+%1L1LudSyWx7g114SA3E0lSt1zS5AtKZs1dnoVT8k7bWfDIEm5ZSqGpsRWe7JZSS6QedOxLHZ
+%Eor51YO2g69Xbbeds8l3WUKM+87z7ikxd/2hWvk/d9ueaxEsa+/r7A1lFV9sm51NhlbzL+5b
+%ANZ7/zvcXn0igAexq6zIKJSACFWRbN89rPj+TV2J3ZlQooc+LNfevHMhaD/UWkt3rbWx6H4o
+%hOutzQLXKVcnCapCSu6X7nuAHg8hoBepE8ihqUjJa1bFeUMBrus9uGm2HIaFFebfP6fH66ta
+%NtBoGN+jt57i6HFqk9wB2Xxr8npsxWD+3vplnctRyAFt9l/ssRCfZe7NHKmLYrMrteLdIRZV
+%h4+q2gOR+LBn+L82uwv5B8niPYxVDWEeIzsYtjfY64v6CXFVynsNULqNX0IaSaC8BMo4tQnZ
+%d2BK8p7PUztKm0iWqtAilcHEyh93m2df83NxSb/TwNYFp7jglHV/TXYwtEOFf+X71l04dMkN
+%dVZAkyE5iZCQqLq+uf40IeY14YUNjamUR9GoExJnkP+TTJFY3SjJ571UgiHu7etkmPbIDB2T
+%OyayaNbPbQZIqbokCWqgbBGt/R/Belq5f5IS+7qdIvmGGrn1DeR06Ih9qQXk6lbRSPYqCxHu
+%W0tBUehdoJ60CRvyiWKGHsUeXFPIhZCCZ64qNQ5JNCQaqbmP0hElkppHHLfqc9BZEQh7aNG7
+%cKvSbo71LBhjirQxPFh6da0Gh5iE0hs1V6THRYodAutuZatc0Y4BdhYS5O23kQxsakeSPAb0
+%u2uIQyO+XZMGsZkYem5S4JjDdGvs54VUocDhpnvJgx57itMth1D2zoel1Rq3bSZA9w537oOi
+%FSZl625qxnxe+7+y/U8OtVbb+O33VkyAXCFaZNOYS7v+R2vR767dWLLnpK+vn9sW8Ox1inat
+%2l2P/vEC3Q82/tdA6fG42NveDPchKkobUp/a9zZW/ubik1B3mTvylnp9UT5Y30cWUGBMhH5+
+%3J6kJVNWZ2s/706/sBf2g51FSKu72KExyyUiez92SC1FD7Ki3r6irj+fhcBM2vLCHsD1jrW1
+%v7jbgG1Pcg2ZV1d98RrAemrgsdrvdhkVL1dbatv2uVtfqeYHWxYu1MRP75x5rRCpZGO0+k2I
+%jGOo34YIyn01DvYlzvXbq9JULMnLy90FWrknbcl9lNVDTUHut9vbIKnu+4Nbcc/ptcu1XPYg
+%r1P7aEfNTLoADKPYNXob8y5R7h55FLXnUCXvMh95vrXb4m0u61ftrCPemE4GJIguSOup1XbE
+%O0MZo4vfK0JG1WRAWuxlKUjwhz3dhRuF1QOB6vlnRsleGUvw8rgvTq9m8zyGuN7W/WlLvnHs
+%D+TiBRd+2QGBNNeOgsH9gDpX1LLvF1N4wkqr/WkfhEzkXuh/2DV9v+KB2OvjuAxVFRJV/dxX
+%TIOVSyqq76QkP1cFMrjKzsQA5US37C2vc/t7IVp1HXWvhCG1KbLZsUkEFdH9xsC/t2rVmv9x
+%jPNfvv0beu/7R3l8aAEO4oI1XLm/7OQoLvIVbP1h+2gvWjhpddwuoEX9VfYJrNr2Vcta0G4o
+%ZXfJGGOXebMd+8z6+lS6Yl2oTuvUagt74Kp/ef2C7u3QVU9yG8TPqRFWkxxiVytN2yZ2V7xq
+%/QpBWtWVqKuWhzs8tK7tFdzooY4m14rVQZ2HGuMWADWBB6rReMgddeQ/0cKCfVTCc0FZXTLe
+%CW+3ZncXucajDp19nm01tXswHHU8177+fannkMrjrjA8OafyztbAfCmnm7asiKL1d+8OLmko
+%c092lcYP9X+1/rf+/330/7v/2v439bjfytr0hn8qTKgP4mEl4xQ049gw+BAc7xu+Q2hrfbJW
+%doirGpJl3zlkk++jLfAZajht7qIGOIIALhRNV1yxLZj2PIEm2indKOWrSDEj9lV/SNHpM0kG
+%kJm3C/p4LdwgIXlZUNvLoouXIh2XIHJpWueD/JnVWny8B8bSoiH3txyrakja+f46Ja6q/eIL
+%M17Fvb7flGll9XFWnFtHvON1drnfwOX+oCD4Q3tYuC+l2GavYTPK8EFt8vgpuTbZ72syilRu
+%nOmoTG2zl7DZcV+hmlEnPCywv2Oz+QOzjTqWFr+57L53pfOWa/NoLsREofCBFp28ilRXCUfV
+%lQpqB0B1a0W5dBxnX8iQuZK4L8Eeed9MgfvEh65vbFxR/UzzpKVbIzAHCva9VbjUtq8I422m
+%joKHV7Xrsnp2ciO9tdqa2nCfUY1MbWfvo/c+b39vv3KjwZ/UUO/9S/vfm37J31DZrsIuwpsU
+%8f7j567l5cJ0+cEumN7ohQ25Ye0Ld6Zu0rC4zq1frK6b+SE+5yhqtOf8c/eHiLmPAPdUR4J7
+%1WJvDKtZ93kI9oq6ml4QJX28fX1Nu+nS9lZmhP3Yu+Lgk9oQUca+zpeb4NZtnXpONYx444Zf
+%Xq0isSknzuNOH5kdH92RLbQJe6+4x7FtKfcIZbgyETNDmzo4L4+3QYgVx5q09vrvho3ehdcF
+%ZV23UHe0T6gB3dGP9zM5AKD9+VUZc+yrDlrjpQqPV0Tvd33KnPxcK3tMbeDkLVMGnQ/58PxF
+%5D1FPfLOIWn144LYtXcErzG1eyu1qS3y1znfseiY6dMN3r2hb+jSnTFH3Rs/YmgLc1vayDG4
+%MVHLWX3Uft7Rr+7JvQZ1Z4LbXot9pcSjQ55dtcPJvxNKZ1D+OHx/8daIlnVRUZ/7QhBeUaIu
+%acX5KEMiU9HVzxkQDKIoOE+DnD54d1eLw/O/l6J0oTUmuMmxR83ag9OPGx5qh2i/t0W6G8nN
+%Q854uB35DMMrOzw435lxrrz2vfzY98U6Ze8wnUmLl5Umug329Jt0m7TTmc/AvYH9yBdnFnts
+%YR2Z8Uy/r7UEc0bnZ/e2rDguoFfvvetmPafdzxBMd/535oUzCd7184/ceyHhsZF5YOaC2fs3
+%T+BVNod229Y+BnjzzSNNpFuMXMnrTNTf8OHC1uOALxYewP3J+wyPRi16DPn00rt4OjPbXVhf
+%+fZAyzuIfYfapzL4x91DNELt0lxu9xyx+LL4sviy+LL4sviy+LL4svh6mvjieob2KLRk7WXt
+%Ze1l7WXtZe1l7WXtZe31ZO3FjQljMVytvay9rL2svay9rL2svay9rL2erb20v3DwIwGWd3xZ
+%fFl8WXxZfFl8WXxZfFl8PVt8Le22r4U397f4sviy+LL4sviy+LL4sviy+Hry58Pq/j1lVH6s
+%pvfbW31ZfVl9WX1ZfVl9WX1ZfT1dfVFN8TMvW8leeLT6svqy+rL6svqy+rL6svp6uvricmNe
+%lR851a2+rL6svqy+rL6svqy+rL6svp6svvSx8sgRCz47rL6svqy+rL6svqy+rL6svqy+nq2+
+%sj5qcNQa7n1ZfVl9WX1ZfVl9WX1ZfVl9PV99Fd11YoEb070vqy+rL6svqy+rL6svqy+rr2er
+%r6JPWw+43yjN6svqy+rL6svqy+rL6svqy+rryeqrct9XHx0n6NaXxZfFl8WXxZfFl8WXxZfF
+%19PFF7d9jTYyztTiy+LL4sviy+LL4sviy+LL4uvJ4iu466vUVFL3uqPVl9WX1ZfVl9WX1ZfV
+%l9XX09VX0xWPk3aYvtO91ZfVl9WX1ZfVl9WX1ZfV19PVF3tfdc1exvEhj/9L8UXIfvvQzVk/
+%Fl+R8qwfC6NS20zfTmZpo2dJiNzleJn3IBtNrbnWaIYogRfzubnU+j7Nvvuua7XFpJVH74vZ
+%LPKMWeQSbTFc4EhzJpEPnjnXW2CVYA4D03oTUWMAYGP/ZdEFI/EI/A3y7lqXLwXAIL0yvuXg
+%XxVgqxOerZVKt4bnr0ZajdQ4ma23yggdETrXM0Xliix7G9g3pkiZo88g+xAfcDZTWQBCfVXl
+%/lWiFmmPnPJ1UucbvZmBdDepf8J4v/zR82iFhhoLVtSgOu84TNQmeAZzGZBbetyd6n7pOaWX
+%se9z5+E/p5++M7VITQM8bsg1CW8HWRDMWoibJl8/x3FN+SURZNjL6e4Qf/jxFS+/YbKpa8fM
+%eZqjR1r1brYvxzrsc/jvFVr3gnlH65UV3ktCMZj/FxRSuZvscxSX1S8HP0x7RNEV4rfxn1nj
+%yk6fhVTwFG9DOu1/74NHtD0E9JltvslfZ5p8L6N+Ivn+V4Gz0cGzw4xiuJhxTAPOWXX92nQR
+%A8r7/3YDIOvxuyIVhoIZUv4UTbNpapqapqapaWqaPo2m7/wbevz29Wm01SsC8lMwLYapYWqY
+%GqaGqWH6FJi+86/r8RK93rlSLWver7F/F6YGqUFqkBqkBqlB+tNF214oLAnzsEwb08a0MW1M
+%G9PmKbRpad+9qK06umlj2pg2po1pY9o8hzbaL1l0BYFrG9PGtDFtTBvT5km04e0oCuwxWzVs
+%DBvDxrAxbAyb58Cmq7SpDbYxbAwbw8awMWwMm+fAhp8xUXDms6Rh2pg2po1pY9qYNs+hDTc9
+%l2jRIzfTxrQxbUwb08a0eQ5t9DnGNeXUS5g2po1pY9qYNqbNU2jTkz69ouVVZjJtTBvTxrQx
+%bUyb59CG97WbpU+kHsPGsDFsDBvDxrB5Dmz0wXyJIx3e/2zamDamjWlj2jyJNqEPxKgNE23a
+%mDamjWlj2pg2T6KNLu3sq40a3gBt2pg2po1pY9o8iTa8tjP3lXAy3gBt2pg2po1pY9o8iTYs
+%aCZmE7wxbAwbw8awMWwMm+fARtd2lpVmeJOAaWPamDamjWnzJNrkVNRJwyzO7o8bMG6MG+PG
+%uDFunoUbljQ5pzTT8L0EjBvjxrgxboybZ+Fm6IOiYdVafX2ncWPcGDfGjXHzLNxw7SYXzG9K
+%vneNcWPcGDfGjXHzLNyQIDlSTUO7Bowb48a4MW6MG+PmCbjJLGlGbbCIe2mmjWlj2pg2ps2T
+%aFO1D3rAvSObNqaNaWPamDamzZNoo8+4yX3Ao00b08a0MW1MG9PmObQJ7oKO1HqpvubGtDFt
+%TBvTxrR5Fm2WOmlzwWndSjNujBvjxrgxbp6Em5ZU3MCJZ/YmaOPGuDFujBvj5lm4YUmD+V1j
+%Fi/dGDfGjXFj3Bg3z8LN/gzPVDlo48a4MW6MG+PGuHkSbrhToEYaUR4vuuniS6YjM/WUG2jy
+%gOv3xg/JWbN+mz8bwi3xtXkis2GS54jx3QSDKKl0tF5Dk5Vhon6bfxyr0TFHiyOrIZOlcs0q
+%3qTn8gFnRi8TB8gLYclckGu0evNeDI1/RP7liGemc9c0clxOPhHhbwbfah2HIyL6+1MsU/RR
+%EGPNEiOOuvN/aZnJ6KQVtnX4p/hYBNQ+U6XXI9FjbunvZfYycJ5HdM9aP4iZOmFPQaaUXsbh
+%4zkaX58rxEpiBgDCSkFu5vwgrTDKMI0Ritec8XbrM8KA2fN6Ym4pjdJphQ7bTF2UHHXGHkWe
+%ae7zQZ7Oq785CySrMkI+1SozDtwd1LtNTBozfWpUnzPbNgPTBY4ts9CxYUWMf4eTPPYIKxox
+%jvDqh0F5gsSfRBXzMWd6/30LvnE+uh7PSAnQIL2lh1vDv+NzdrjfwOH4sTEsEmqaZYKWttlr
+%2IzGWA3S5fHSI5vstzUZKrR9A6aVx+ONZWWxeuT0tPN1/MByxySkCWFdPnwOZqTV+Y7toNny
+%X9GWGe63Pp6iCduO2wtK6nc/QQV2yn14Rl3PELkQ6j1mO967rZIfpqXFRzOXC0uaqxJsJd+q
+%f1QfVaUfXLx941j9SVSdvFNk42ShJLf/2H9+1n/I+bUSy5i7auDSmPNQlyzU0me853aua709
+%j5GTWmow0Z61QBmm7tIqSe2BHiq/UXuxssvI7uyCZLjjUSaX6LNI5rbe4x0HHFNsKY3itoxV
+%1U5Zqy4Wg7UPNRVGm98iDLyKj/t20Xpbv23l/ed6NqiBu3LETLmqmEDgqAWaoovfc6TOPmIL
+%VOZwiJZmdJUbAxNWqQhyH/m/W8tQSNDfisy+f75yYH78N/Xe949yPRQVCzJitLcRsR/9Nswz
+%KKIcMifDr94Nf6jomX+6e9nKYaPWx03j9LQePB/Ond44c42W758yUfAvpqdyDA9h1EMzGWf/
+%NlJTg6oi2aRfkm0wG2seyinXyNKR6ciPuWGI8dg5PkaCE2zxz4qyV0oIbXV2vlcaLbGJO2sE
+%nSeV1oSDSn9kNs9H5kBSZBjVUM8MQjbTzZBXhtZLJp5Ybq3x9M2iy2tnDD3yfih7dCTD2h5z
+%x4FSPrP/GKV1LgQ141Z1SJ9dpnhA0cyT3dI2EMGZ5irvCLLfyK0qyj1NAZSj8JL7HKFmcC5q
+%dje2bEPLBlU6YaQRXYs0OX2nG/sS7rG9AvKutP5xy7W5NP/ntlz589Sj3z3qsxZhJmqRWudf
+%6QTBIpMLZwUIoAiUUYHp+XF1CHeC+Of2ttWo3xusW/LlbsABZ6rGnEuOB2GJsrGSMW1oXQZ6
+%KZES8DQKsU+tkUPc3GovODPeqdDdCjTO1H3guIaar/q1yzSA3TcxUxLXAZWiUFDQsiBZ3FaB
+%EXOR169tBPWmdhALytH/+OP/AS28vvQ=
+% CERTIFICATE-END
