@@ -159,7 +159,7 @@ def papers_table(papers,grouped=True):
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
  "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
- "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. Under the rational abc conjecture, each sufficiently large Markoff number occurs as the maximum of at most 487 sorted Markoff triples (Lean-verified improvement, 10 December 2026; the original Hexagon v1 gives 499). This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
+ "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. Under the rational abc conjecture, each sufficiently large Markoff number occurs as the maximum of at most 279 sorted Markoff triples. Lean verified this bound on 10 December 2026. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
 }
 
 def related_results():

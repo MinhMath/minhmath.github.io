@@ -5,6 +5,7 @@
 <p>Let R(m) count the pairs of integers 1 ≤ a ≤ b ≤ m satisfying a² + b² + m² = 3abm. Assume the rational abc inequality C ≤ K rad(ABC)<sup>1+10<sup>−8</sup></sup> for positive pairwise coprime integers A, B, C with A+B=C, where K ≥ 1.</p>
 <p><strong>If m ≥ (K/75)<sup>10405</sup>, then R(m) ≤ 487.</strong></p>
 <p>This improves the eventual bound of 499 in <em>A uniform bound for Markoff multiplicity under the abc conjecture</em> (<a href="https://hexagonmath.org/2612.00839v1">Hexagon v1, 8 December 2026</a>). The original abstract and posting date remain unchanged. This note is a later research update, not a new Hexagon version.</p>
+<p>The <a href="/markoff-abc-279.html">Lean-verified bound of 279</a> gives a smaller eventual bound with its own explicit threshold.</p>
 <h2>Formal verification</h2><p>The complete theorem, including the arithmetic reduction, four-point sampling, odd-prime reflection labels, prime averaging, matrix residual estimate, and all 489 gap coefficients, passed a clean Lean 4.24.0 build and an axiom audit. The exact formal statement is:</p>
 <pre>theorem markoff_multiplicity_le_487 {K : ℝ}
     (habc : ABCWithConstant (1 + 1 / 100000000) K)
