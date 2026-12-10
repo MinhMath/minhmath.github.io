@@ -15,9 +15,9 @@
     "first_online_source": "https://hexagonmath.org/2612.00839v2",
     "first_online_note": "First posted 8 December 2026; open Hexagon version 2.",
     "research_update": {
-      "text": "10 Dec 2026. The revised manuscript proves the conditional bound of 259 for maxima at least (2K)¹⁴²¹⁴ and gives an unconditional Dedekind-sum formula. Lean 4.24.0 verified the bound of 259.",
-      "url": "https://minhmath.github.io/markoff-abc-259.html",
-      "label": "Proof and verification"
+      "text": "10 Dec 2026. Hexagon v2 proves the conditional bound of 259 for maxima at least (2K)¹⁴²¹⁴ and gives an unconditional Dedekind-sum formula. Lean 4.24.0 verified the bound of 259.",
+      "url": "https://hexagonmath.org/2612.00839v3",
+      "label": "Every sufficiently large Markoff number is unique under Vojta’s conjecture (Hexagon v3, 31 pages)"
     },
     "abstract": "If the rational $abc$ inequality holds at one exponent $1<\\kappa<4/3$, then the number $R(m)$ of sorted Markoff triples with maximum $m$ is uniformly bounded. At $\\kappa=1+10^{-8}$ we prove $R(m)\\le259$ for $m\\ge(2K_\\kappa)^{14214}$. We also express $R(m)$ unconditionally as the number of divisors satisfying a Dedekind-sum equality. Under the same $abc$ hypothesis, a fourth moment of these sums recovers $R(m)$ by rounding for all sufficiently large Markoff maxima.",
     "abstract_kind": "original",
