@@ -4,7 +4,7 @@
 
 **Total citation records:** 30 | **Bibliography verified:** 28 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 16
 
-Collection status: **partial**. Last saved discovery: 2026-12-10T12:36:35+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-10T14:37:41+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -128,7 +128,7 @@ Collection limitations:
 
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
-- zenodo.org: ReadTimeout; remaining requests to this host deferred until the next run
+- zenodo.org: HTTP 429; remaining requests to this host deferred until the next run
 
 The dashboard and this report use [the same normalized ledger](docs/ledger.json).
 Independent citations exclude identified shared authors; incomplete or ambiguous author names are recorded separately.
