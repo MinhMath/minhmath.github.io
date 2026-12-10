@@ -36,6 +36,7 @@ const bibliography=(p,url,attributes='',paperId='')=>{
  const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'');
  return '<div class="paper">'+link(url,title,attributes)+'</div>'
   +'<div class="paper-meta">'+metadata+'</div>'
+  +(p.research_update?'<div class="paper-meta research-update">'+esc(p.research_update.text)+' '+link(p.research_update.url,p.research_update.label)+'</div>':'')
   +abstractDetails(p,paperId);
 };
 

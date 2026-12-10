@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Markoff multiplicity: verified bound of 487 — Nhat Minh Doan</title><link rel="canonical" href="https://minhmath.github.io/markoff-abc-487.html"><style>body{font:17px/1.65 system-ui,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem;color:#222;background:#fff}a{color:#174d85}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.2rem}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f5f5f5;padding:1rem;border-radius:6px;font-size:.86rem}time{color:#555}@media(prefers-color-scheme:dark){body{color:#ddd;background:#171717}a{color:#9ecbff}pre{background:#242424}time{color:#bbb}}</style></head>
+<body><main><p><a href="/#paper-markoff-abc">Nhat Minh Doan — Other writings</a></p>
+<h1>A conditional bound of 487 for Markoff multiplicity</h1><p><time datetime="2026-12-10">10 December 2026</time> · Research update</p>
+<p>Let R(m) count the pairs of integers 1 ≤ a ≤ b ≤ m satisfying a² + b² + m² = 3abm. Assume the rational abc inequality C ≤ K rad(ABC)<sup>1+10<sup>−8</sup></sup> for positive pairwise coprime integers A, B, C with A+B=C, where K ≥ 1.</p>
+<p><strong>If m ≥ (K/75)<sup>10405</sup>, then R(m) ≤ 487.</strong></p>
+<p>This improves the eventual bound of 499 in <em>A uniform bound for Markoff multiplicity under the abc conjecture</em> (<a href="https://hexagonmath.org/2612.00839v1">Hexagon v1, 8 December 2026</a>). The original abstract and posting date remain unchanged. This note is a later research update, not a new Hexagon version.</p>
+<h2>Formal verification</h2><p>The complete theorem, including the arithmetic reduction, four-point sampling, odd-prime reflection labels, prime averaging, matrix residual estimate, and all 489 gap coefficients, passed a clean Lean 4.24.0 build and an axiom audit. The exact formal statement is:</p>
+<pre>theorem markoff_multiplicity_le_487 {K : ℝ}
+    (habc : ABCWithConstant (1 + 1 / 100000000) K)
+    {m : ℕ}
+    (hthreshold : (K / 75) ^ (10405 : ℕ) ≤ (m : ℝ)) :
+    multiplicity m ≤ 487</pre>
+<p>The transitive dependencies are <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, <code>Lean.ofReduceBool</code> and <code>Lean.trustCompiler</code>. The finite calculations use <code>native_decide</code>; no <code>sorryAx</code> occurs. The 487 development remains in a private repository; independent human review is not claimed. The earlier 499 development is <a href="https://github.com/MinhMath/minhmath.github.io/tree/main/lean/markoff-abc">publicly available</a>.</p>
+<p>The result is conditional on abc and does not resolve the Markoff uniqueness conjecture. No bound of 486 is claimed.</p>
+<p><a href="https://hexagonmath.org/2612.00839v1">Read the original Hexagon version (8 December 2026)</a></p></main></body></html>

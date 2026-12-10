@@ -32,3 +32,8 @@ The main declarations print their dependencies. The uniform bound uses the stand
 For uniform boundedness, the formalization uses a short consecutive block found by telescoping the spans of disjoint blocks. It compares exact binomial counts for sampling without replacement to the with-replacement score. For 499, it uses the manuscript's weights, mirror symmetry, and endpoint choices, then checks their exact rational score and gap estimates.
 
 The auxiliary three-representation and obstruction propositions have separate algebraic checks. The main theorem is the scope of this formalization.
+
+## Later improvement (10 December 2026)
+
+A subsequent Lean development verifies the eventual conditional bound of 487 at the abc exponent 1 + 10⁻⁸ and threshold (K/75)¹⁰⁴⁰⁵. See the [verification update](https://minhmath.github.io/markoff-abc-487.html). This directory still contains the original uniform boundedness and 499 development for [Hexagon v1](https://hexagonmath.org/2612.00839v1); it has not been replaced by the later private source.
+

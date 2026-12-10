@@ -127,17 +127,21 @@ def paper_rows(papers,grouped=True):
   venue=punctuate(p.get('venue',''))
   meta=escape(byline)+(', ' if byline and venue else '')+(f'<em>{escape(venue)}</em>' if venue else '')
   if p.get('subject_codes'):meta+=' · '+escape(' · '.join(p['subject_codes']))
+  update=p.get('research_update')
+  research_update=(f'<div class="paper-meta research-update">{escape(update["text"])} {external(update["url"],update["label"])}</div>' if update else '')
   date_link='—'
   if p.get('first_online'):
    try:
     first=date.fromisoformat(p['first_online'])
     date_link=external(p.get('first_online_source') or url(p),f'{first.day} {first:%b %Y}')
+    if p.get('first_online_note'):
+     date_link=date_link.replace(' rel="noopener noreferrer"',' rel="noopener noreferrer" title="'+escape(p['first_online_note'])+'"',1)
    except ValueError:
     pass
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
   count_text=str(count) if count else '<span class="empty">—</span>'
   return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy">'
-          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{static_abstract(p)}'
+          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{static_abstract(p)}'
           f'</div></td><td class="date">{date_link}</td><td class="citation-count">{count_text}</td></tr>')
  if not grouped:return '\n'.join(row(p) for p in ordered)
  main=[row(p) for p in ordered if p.get('section')!='other']
@@ -155,7 +159,7 @@ def papers_table(papers,grouped=True):
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
  "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
- "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. Under the rational abc conjecture, each sufficiently large Markoff number occurs as the maximum of at most 499 sorted Markoff triples. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
+ "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. Under the rational abc conjecture, each sufficiently large Markoff number occurs as the maximum of at most 487 sorted Markoff triples (Lean-verified improvement, 10 December 2026; the original Hexagon v1 gives 499). This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
 }
 
 def related_results():
