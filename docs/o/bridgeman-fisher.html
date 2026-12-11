@@ -1,7 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fisher information geometry of the orthospectrum</title>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Google tag -->
+<script>
+ (function(){
+  var excluded=window['ga-disable-G-0R548MHC6P']===true;
+  var url=new URL(window.location.href);
+  var preference=url.searchParams.get('exclude_me');
+  var ownerActivation=url.searchParams.get('owner_dashboard')==='1';
+  if(preference==='1'||ownerActivation)excluded=true;
+  try{
+   if(preference==='1'||ownerActivation)localStorage.setItem('nhat-minh-doan:analytics-excluded','1');
+   if(preference==='0')localStorage.removeItem('nhat-minh-doan:analytics-excluded');
+   excluded=excluded||localStorage.getItem('nhat-minh-doan:analytics-excluded')==='1';
+  }catch(error){}
+  if(preference!==null){
+   url.searchParams.delete('exclude_me');
+   window.history.replaceState(null,'',url.pathname+url.search+url.hash);
+  }
+  window.nhatMinhAnalyticsExcluded=excluded;
+  window['ga-disable-G-0R548MHC6P']=excluded;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag=function(){window.dataLayer.push(arguments);};
+  if(excluded)return;
+  gtag('js', new Date());
+  var tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-NMHRF7PC';
+  document.head.appendChild(tag);
+ })();
+</script>
+<!-- End Google tag --><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fisher information geometry of the orthospectrum</title>
 <style>body{max-width:48rem;margin:2rem auto;padding:0 1.2rem;font:1.08rem/1.65 Georgia,serif;color:#17212b}h1{line-height:1.2}h2{margin-top:2rem}a{color:#174775}.status{font: .9rem/1.5 system-ui,sans-serif;border-bottom:1px solid #ccc;padding-bottom:1rem}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}</style>
-<script>window.MathJax={tex:{inlineMath:[['$','$']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script><link rel="stylesheet" href="/assets/site.css?v=ec6029c62d59">
+<link data-site-theme rel="stylesheet" href="/assets/theme.css?v=d6caa86745cc">
+<script data-site-theme src="/assets/theme.js?v=886645e210f5"></script>
+</head><body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+ <a class="site-name" href="/"><span class="site-avatar"><img class="site-portrait" src="/assets/portrait.png?v=c06f4d04a8ff" width="33" height="41" alt=""></span>Nhat Minh Doan (Đoàn Nhật Minh)</a>
+ <nav class="site-nav" aria-label="Main navigation">
+  <a href="/#papers">Papers</a>
+  <a href="/#academic-background">About</a>
+  <a href="/#cv">CV</a>
+ </nav>
+</header><main id="main" class="reading-page">
 <p><a href="./#bridgeman">Back to research notes</a></p>
 <h1>Fisher information geometry of the orthospectrum</h1>
 <p class="status">Research manuscript, 4 December 2026. Preliminary draft; independent verification and literature review pending.</p>
@@ -54,4 +96,4 @@ Consequently the square-root vectors converge strongly if and only if every comp
 <p>For a finite-area component with nonempty geodesic boundary, the classical orthospectral identity has the same normalization as in the compact case. To see this directly, double the component along its geodesic boundary. The double is a complete finite-area hyperbolic surface. Ergodicity of its Liouville geodesic flow implies that almost every vector based in one copy visits the interior of the other copy in both forward and backward time. Thus almost every vector belongs to a finite geodesic segment with both endpoints on the original geodesic boundary. The usual Bridgeman cell decomposition and its local dilogarithm volume computation apply to these segments; cusps contribute no positive-measure exceptional set. The sum of the cell volumes is therefore the entire unit tangent volume of the component. Gauss–Bonnet gives the normalization $-\pi^2\chi(Y_i)/2$ in the unoriented convention. Components with no original boundary contribute no labels. Summing proves the formula. Since Euler characteristic is additive under cutting along circles, $m=1$ precisely when all components have original boundary. The discrete Scheffé lemma gives strong square-root convergence when $m=1$; when $m&lt;1$, any strong limit would have squared norm $4m$ instead of four. This excludes intrinsic Cauchy convergence. ∎</p>
 <p>In particular, nonseparating interior pinching has a strong extrinsic limit, whereas separating off a subsurface without original boundary has infinite length along every path of the stated degeneration type. Strong extrinsic convergence does not establish finite intrinsic length. The next problem is an integrable upper bound for the Fisher speed along a pinching path. The proposition uses the standard ergodicity theorem for finite-area hyperbolic surfaces and the local Bridgeman cell formula; precise references and an independent review of the marked-label identification remain necessary.</p>
 <h2>5. Open problems</h2><p>Classify the intrinsic completion, including interior pinching and unbounded boundary lengths. Determine curvature and compare the restriction to fixed boundary lengths with Weil–Petersson geometry. Study the finite-graded identity separately; neither normal convergence of its Fisher series on cusped surfaces nor finite intrinsic distance to cusp strata is proved here.</p>
-<h2>References</h2><p>[1] M. Bridgeman, <em>Orthospectra of geodesic laminations and dilogarithm identities on moduli space</em>, Geometry &amp; Topology 15 (2011), 707–733.</p><p>[2] S. Amari and H. Nagaoka, <em>Methods of Information Geometry</em>, AMS and Oxford University Press, 2000.</p><p>Bibliographic details for the quasi-Fuchsian complex-length extension, convex cocompact critical exponent, and hexagon coordinates still require precise source verification before submission.</p></body></html>
+<h2>References</h2><p>[1] M. Bridgeman, <em>Orthospectra of geodesic laminations and dilogarithm identities on moduli space</em>, Geometry &amp; Topology 15 (2011), 707–733.</p><p>[2] S. Amari and H. Nagaoka, <em>Methods of Information Geometry</em>, AMS and Oxford University Press, 2000.</p><p>Bibliographic details for the quasi-Fuchsian complex-length extension, convex cocompact critical exponent, and hexagon coordinates still require precise source verification before submission.</p></main></body></html>

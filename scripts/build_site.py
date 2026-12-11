@@ -90,7 +90,12 @@ def build_legacy_paths():
 def header():
  return f'''<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
- <a class="site-name" href="./"><span class="site-avatar"><img class="site-portrait" src="assets/portrait.png?v={asset_revision('portrait.png')}" width="33" height="41" alt=""></span>Nhat Minh Doan (Đoàn Nhật Minh)</a>
+ <a class="site-name" href="/"><span class="site-avatar"><img class="site-portrait" src="/assets/portrait.png?v={asset_revision('portrait.png')}" width="33" height="41" alt=""></span>Nhat Minh Doan (Đoàn Nhật Minh)</a>
+ <nav class="site-nav" aria-label="Main navigation">
+  <a href="/#papers">Papers</a>
+  <a href="/#academic-background">About</a>
+  <a href="/#cv">CV</a>
+ </nav>
 </header>'''
 
 def static_abstract(p):
@@ -469,6 +474,15 @@ def main():
   if LEGACY in page_path.parents or page_path==DOCS/'statistics-browser.html':continue
   original=page_path.read_text(encoding='utf-8')
   page=original
+  reading_page=page_path.name.startswith('markoff-') or page_path.parent==DOCS/'o'
+  if reading_page:
+   if 'assets/site.css' not in page:
+    page=page.replace('</head>',f'<link rel="stylesheet" href="/assets/site.css?v={asset_revision("site.css")}">\n</head>',1)
+   if '<main' not in page:
+    page=page.replace('<body>','<body><main>',1).replace('</body>','</main></body>',1)
+   if 'class="site-header"' not in page:
+    page=page.replace('<body>','<body>\n'+header(),1)
+   page=re.sub(r'<main(?:\s[^>]*)?>','<main id="main" class="reading-page">',page,count=1)
   if 'assets/site.css' in page:
    page=re.sub(r'\n?<(?:link|script)\b[^>]*data-site-theme[^>]*>(?:</script>)?', '', page)
    theme_assets=(f'<link data-site-theme rel="stylesheet" href="/assets/theme.css?v={asset_revision("theme.css")}">\n'
