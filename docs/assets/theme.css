@@ -11,14 +11,14 @@ html[data-theme] {
   background: var(--page);
 }
 html[data-theme="night"] {
-  --page: #151b22;
-  --surface: #1c2530;
-  --panel: #25313e;
-  --ink: #dce3e9;
-  --muted: #a9b7c5;
-  --edge: #425263;
-  --link: #91c5ff;
-  --heading: #c5e1f3;
+  --page: #303b49;
+  --surface: #3a4758;
+  --panel: #465569;
+  --ink: #edf0f4;
+  --muted: #c8d2de;
+  --edge: #6a7e94;
+  --link: #add4ff;
+  --heading: #d9eafa;
   --blue: #214a67;
   color-scheme: dark;
 }
@@ -125,17 +125,17 @@ html[data-theme="night"] .citation-chart .chart-bar {
   fill: #86a4bf;
 }
 html[data-theme="night"] .cv-sheet > img {
-  filter: invert(.88) hue-rotate(180deg);
+  filter: invert(.76) hue-rotate(180deg);
 }
 html[data-theme="night"] .cv-sheet {
   background: var(--surface);
 }
 html[data-theme="night"] .intro-illustration img {
   mix-blend-mode: normal;
-  filter: invert(.88) hue-rotate(180deg);
+  filter: invert(.76) hue-rotate(180deg);
 }
 html[data-theme="night"] #academic-background img {
-  filter: brightness(.8);
+  filter: brightness(.92);
 }
 html[data-theme] .meeting-note {
   background: var(--panel);
