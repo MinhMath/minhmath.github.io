@@ -91,11 +91,6 @@ def header():
  return f'''<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
  <a class="site-name" href="/"><span class="site-avatar"><img class="site-portrait" src="/assets/portrait.png?v={asset_revision('portrait.png')}" width="33" height="41" alt=""></span>Nhat Minh Doan (Đoàn Nhật Minh)</a>
- <nav class="site-nav" aria-label="Main navigation">
-  <a href="/#papers">Papers</a>
-  <a href="/#academic-background">About</a>
-  <a href="/#cv">CV</a>
- </nav>
 </header>'''
 
 def static_abstract(p):
