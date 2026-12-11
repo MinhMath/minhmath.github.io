@@ -130,8 +130,19 @@ html[data-theme="night"] .cv-sheet > img {
 html[data-theme="night"] .cv-sheet {
   background: var(--surface);
 }
-html[data-theme="night"] :is(.intro-illustration img, #academic-background img) {
+html[data-theme="night"] .intro-illustration img {
+  mix-blend-mode: normal;
+  filter: invert(.88) hue-rotate(180deg);
+}
+html[data-theme="night"] #academic-background img {
   filter: brightness(.8);
+}
+html[data-theme] .meeting-note {
+  background: var(--panel);
+}
+html[data-theme] .travel-map button[aria-pressed="true"] {
+  background: var(--heading);
+  color: var(--page);
 }
 @media (max-width: 450px) {
   html[data-theme] .site-header {
