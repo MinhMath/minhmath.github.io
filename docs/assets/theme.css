@@ -1,5 +1,7 @@
 html[data-theme] {
   --surround: #242c28;
+  --hex-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23608373%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
+  --margin-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23a5baa8%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
   --page: #edf2ec;
   --surface: #fafbf6;
   --panel: #e3ece3;
@@ -16,6 +18,7 @@ html[data-theme] {
   background: var(--surround);
 }
 html[data-theme="night"] {
+  --hex-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23a5baa8%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
   --page: #2d3530;
   --surface: #353f38;
   --panel: #414c43;
@@ -419,4 +422,15 @@ html[data-theme] :is(.featured-action, .home-primary, .abstract-details > summar
   .papers-content th, .pdf-action) {
   font-size: 13px;
   font-weight: 600;
+}
+
+html[data-theme] body {
+  background-image: var(--margin-pattern);
+}
+html[data-theme] body > main {
+  background-image: var(--hex-pattern);
+}
+html[data-theme] .home-intro {
+  background: transparent;
+  isolation: auto;
 }
