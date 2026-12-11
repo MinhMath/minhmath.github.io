@@ -193,7 +193,7 @@ def highlight_markoff_preprint(papers):
  summary=paper['research_update']['text']
  return f'''<section class="preprint-highlight" aria-labelledby="preprint-highlight-title">
     <p class="preprint-label">New preprint</p>
-    <h2 id="preprint-highlight-title">{external(url(paper),title)}</h2>
+    <h2 id="preprint-highlight-title"><a href="/markoff-uniqueness.html">{escape(title)}</a></h2>
     <p>{escape(summary)}</p>
    </section>'''
 
