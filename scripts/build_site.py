@@ -190,7 +190,7 @@ def highlight_markoff_preprint(papers):
  if not paper:
   return ''
  title=paper.get('display_title',paper['title'])
- summary=paper['research_update']['text']
+ summary=paper['homepage_summary']
  return f'''<section class="preprint-highlight" aria-labelledby="preprint-highlight-title">
     <p class="preprint-label">New preprint</p>
     <h2 id="preprint-highlight-title"><a href="/markoff-uniqueness.html">{escape(title)}</a></h2>

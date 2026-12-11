@@ -9,38 +9,18 @@
     "year": 2026,
     "section": "other",
     "display_number": 3,
-    "venue": "Hexagon preprint 2612.00839v4. Revised manuscript, 11 December 2026.",
+    "venue": "hexagon:2612.00839v4.",
     "bibliography_source": "https://hexagonmath.org/2612.00839v4",
     "first_online": "2026-12-08",
     "first_online_source": "https://hexagonmath.org/2612.00839v2",
     "first_online_note": "First posted 8 December 2026; open Hexagon version 2.",
-    "research_update": {
-      "text": "Full Markoff uniqueness follows from Vojta’s conjecture with truncated counting and the 41-variable case of Tyszka’s proposed height bound.",
-      "url": "https://minhmath.github.io/markoff-abc-259.html",
-      "label": "Hexagon v2 proof and Lean verification"
-    },
     "abstract": "Vojta’s conjecture with truncated counting gives finitely many possible exceptions to Markoff uniqueness. The 41-variable case of Tyszka’s proposed height bound places those exceptions within the range certified by exact lattice calculations. The manuscript also proves unconditionally that each Markoff number $m\\le 10^{8.52\\times 10^{40}}$ determines a unique triple.",
     "abstract_kind": "summary",
     "abstract_source": "https://hexagonmath.org/2612.00839v4",
     "abstract_version": "Hexagon v4",
     "abstract_checked_utc": "2026-12-11",
-    "abstract_license": "https://creativecommons.org/licenses/by/4.0/",
-    "subject_codes": [
-      "math.NT",
-      "math.GT",
-      "MSC 11D25",
-      "MSC 11F20",
-      "MSC 11J06"
-    ],
-    "paper_links": {
-      "Hexagon v3": "https://hexagonmath.org/2612.00839v3",
-      "Hexagon v2": "https://hexagonmath.org/2612.00839v2",
-      "Revised PDF": "https://minhmath.github.io/assets/markoff_abc_v2.pdf",
-      "Revised TeX source": "https://minhmath.github.io/assets/markoff_abc_v2.tex",
-      "Hexagon v1": "https://hexagonmath.org/2612.00839v1",
-      "BibTeX (v1)": "https://hexagonmath.org/api/bibtex/2612.00839v1"
-    },
-    "current_version_url": "https://hexagonmath.org/2612.00839v4"
+    "current_version_url": "https://hexagonmath.org/2612.00839v4",
+    "homepage_summary": "Full Markoff uniqueness follows from Vojta’s conjecture with truncated counting and the 41-variable case of Tyszka’s proposed height bound."
   },
   {
     "id": "DLN",
