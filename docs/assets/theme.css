@@ -1,0 +1,147 @@
+html[data-theme] {
+  --page: #f5f3ee;
+  --surface: #f8f7f3;
+  --panel: #eeede7;
+  --ink: #242a30;
+  --muted: #56616a;
+  --edge: #d3d9dd;
+  --link: #1756a0;
+  --heading: #23485d;
+  color-scheme: light;
+  background: var(--page);
+}
+html[data-theme="night"] {
+  --page: #151b22;
+  --surface: #1c2530;
+  --panel: #25313e;
+  --ink: #dce3e9;
+  --muted: #a9b7c5;
+  --edge: #425263;
+  --link: #91c5ff;
+  --heading: #c5e1f3;
+  --blue: #214a67;
+  color-scheme: dark;
+}
+html[data-theme] body {
+  background: var(--page);
+  color: var(--ink);
+}
+html[data-theme] a {
+  color: var(--link);
+}
+html[data-theme] .site-header {
+  background: #21536f;
+  gap: 12px;
+}
+html[data-theme] .site-header .site-name {
+  color: #f1f5f7;
+  min-width: 0;
+  font-size: clamp(14px, 3vw, 22px);
+  white-space: normal;
+}
+.theme-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 20px 0;
+}
+.theme-toggle {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 14px/1.3 Arial, sans-serif;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  background: var(--panel);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+html[data-theme] :is(.home-intro, .featured-paper, .preprint-highlight,
+  .detail-content, .citing-row .detail-content, .insight-box, .travel-map,
+  .proof-branch, .tree-node, .skip-link) {
+  background: var(--surface);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+html[data-theme] :is(.paper-section > th, .paper-section > td, .citation-list,
+  .paper-selected, .proof-conclusion, .travel-map figcaption) {
+  background: var(--panel);
+  color: var(--ink);
+}
+html[data-theme] :is(.intro-copy, .related-result, .paper-load, .paper-copy .paper-meta,
+  .papers-content th, .papers-content .paper-section h2, .citing-date, .totals,
+  .coauthor-list .joint-count, .citation-work-count, .citation-year-audit small,
+  .travel-map-credit) {
+  color: var(--muted);
+}
+html[data-theme] :is(.intro-question, .featured-papers h2, .featured-paper h3,
+  .related-papers-heading h2, .preprint-highlight .preprint-label, .insight-box h2,
+  .proof-branch h3, .citation-year-audit h3, .totals strong) {
+  color: var(--heading);
+}
+html[data-theme] :is(.abstract-details > summary, .paper-load button,
+  .travel-map button, .travel-map select) {
+  background: var(--panel);
+  border-color: var(--edge);
+  color: var(--link);
+}
+html[data-theme] :is(.abstract-details > summary:hover, .home-primary) {
+  background: var(--heading);
+  color: var(--page);
+}
+html[data-theme] .home-primary:hover {
+  background: var(--link);
+}
+html[data-theme] :is(.papers-content th, .papers-content td, .coauthor-list li,
+  .citation-year-audit, .proof-conclusion, .travel-map) {
+  border-color: var(--edge);
+}
+html[data-theme] .tree-node strong {
+  color: var(--link);
+}
+html[data-theme] .tree-more {
+  color: var(--muted);
+}
+html[data-theme="night"] .proof-diagram {
+  --proof-line: #91a4b5;
+}
+html[data-theme="night"] :is(.markoff-tree li::before, .markoff-tree li::after,
+  .markoff-tree ul::before) {
+  border-color: #91a4b5;
+}
+html[data-theme="night"] .citation-chart text {
+  fill: var(--muted);
+}
+html[data-theme="night"] .citation-chart .chart-grid {
+  stroke: var(--edge);
+}
+html[data-theme="night"] .citation-chart .chart-bar {
+  fill: #86a4bf;
+}
+html[data-theme="night"] .cv-sheet > img {
+  filter: invert(.88) hue-rotate(180deg);
+}
+html[data-theme="night"] .cv-sheet {
+  background: var(--surface);
+}
+html[data-theme="night"] :is(.intro-illustration img, #academic-background img) {
+  filter: brightness(.8);
+}
+@media (max-width: 450px) {
+  html[data-theme] .site-header {
+    padding-inline: 12px;
+  }
+  html[data-theme] .site-name {
+    gap: 8px;
+  }
+  .theme-toggle {
+    min-height: 44px;
+    padding-inline: 9px;
+  }
+}

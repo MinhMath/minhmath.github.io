@@ -469,6 +469,11 @@ def main():
   if LEGACY in page_path.parents or page_path==DOCS/'statistics-browser.html':continue
   original=page_path.read_text(encoding='utf-8')
   page=original
+  if 'assets/site.css' in page:
+   page=re.sub(r'\n?<(?:link|script)\b[^>]*data-site-theme[^>]*>(?:</script>)?', '', page)
+   theme_assets=(f'<link data-site-theme rel="stylesheet" href="/assets/theme.css?v={asset_revision("theme.css")}">\n'
+                 f'<script data-site-theme src="/assets/theme.js?v={asset_revision("theme.js")}"></script>\n')
+   page=page.replace('</head>',theme_assets+'</head>',1)
   page=re.sub(r'(?<=src=")((?:\.\./)?assets/site\.js)(?:\?[^" ]*)?',lambda match:match[1]+'?v='+asset_revision('site.js'),page)
   tagged=add_google_tag(page)
   if tagged!=original:page_path.write_text(tagged,encoding='utf-8')
