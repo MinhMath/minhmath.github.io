@@ -88,8 +88,13 @@ html[data-theme] .site-header .site-name {
   outline-offset: 3px;
 }
 html[data-theme] :is(.home-intro, .featured-paper, .preprint-highlight,
-  .detail-content, .citing-row .detail-content, .insight-box, .travel-map,
+  .detail-content, .insight-box, .travel-map,
   .proof-branch, .tree-node, .skip-link) {
+  background: var(--surface);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+html[data-theme] .citing-row .detail-content {
   background: var(--surface);
   border-color: var(--edge);
   color: var(--ink);
@@ -116,7 +121,7 @@ html[data-theme] :is(.abstract-details > summary, .paper-load button,
   border-color: var(--edge);
   color: var(--link);
 }
-html[data-theme] :is(.abstract-details > summary:hover, .home-primary) {
+html[data-theme] .abstract-details > summary:hover {
   background: var(--heading);
   color: var(--page);
 }
@@ -228,7 +233,7 @@ html[data-theme] .home-intro {
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: var(--page);
 }
 html[data-theme] .intro-copy {
   max-width: 72ch;
