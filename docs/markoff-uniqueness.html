@@ -71,6 +71,93 @@
     .proof-conclusion::before {
       bottom: 100%;
     }
+    .tree-figure {
+      margin: 1rem 0 1.75rem;
+    }
+    .tree-scroll {
+      overflow-x: auto;
+      padding-block: .5rem 1rem;
+    }
+    .markoff-tree,
+    .markoff-tree ul {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      margin: 0;
+      padding: 1.25rem 0 0;
+      list-style: none;
+    }
+    .markoff-tree {
+      min-width: 620px;
+      padding-top: 0;
+    }
+    .markoff-tree li {
+      position: relative;
+      flex: 1;
+      padding: 1.25rem .2rem 0;
+      text-align: center;
+    }
+    .markoff-tree li::before,
+    .markoff-tree li::after {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 1.25rem;
+      border-top: 1px solid #557185;
+      content: "";
+    }
+    .markoff-tree li::before {
+      right: 50%;
+    }
+    .markoff-tree li::after {
+      left: 50%;
+      border-left: 1px solid #557185;
+    }
+    .markoff-tree li:first-child::before,
+    .markoff-tree li:last-child::after {
+      border: 0;
+    }
+    .markoff-tree li:last-child::before {
+      border-right: 1px solid #557185;
+    }
+    .markoff-tree li:only-child {
+      padding-top: 0;
+    }
+    .markoff-tree li:only-child::before,
+    .markoff-tree li:only-child::after {
+      display: none;
+    }
+    .markoff-tree ul::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      height: 1.25rem;
+      border-left: 1px solid #557185;
+      content: "";
+    }
+    .tree-node {
+      display: inline-block;
+      padding: .45rem .55rem;
+      border: 1px solid #c6deee;
+      border-radius: 7px;
+      background: #fff;
+      color: #17364e;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-size: .9rem;
+    }
+    .tree-node strong {
+      color: #1155cc;
+    }
+    .tree-more {
+      display: block;
+      margin-top: .3rem;
+      color: #557185;
+    }
+    .tree-figure figcaption {
+      margin-top: .5rem;
+      font-size: .9rem;
+    }
     @media (max-width: 370px) {
       .proof-branches {
         grid-template-columns: 1fr;
@@ -95,6 +182,41 @@
       <h2>Abstract</h2>
       <p>Can two distinct sorted Markoff triples have the same largest entry? Vojta’s conjecture with truncated counting over the rationals implies that only finitely many Markoff numbers can occur as repeated maxima. The 41-variable case of Tyszka’s proposed height bound implies that even one repeated maximum would force infinitely many. Together, the two assumptions rule out every repeated maximum and prove Frobenius’s unicity conjecture.</p>
       <p>An exact lattice calculation proves unconditionally that every Markoff number up to 10<sup>8.52 × 10<sup>40</sup></sup> is the largest entry of exactly one sorted triple.</p>
+      <section aria-labelledby="markoff-tree-heading">
+        <h2 id="markoff-tree-heading">The Markoff tree</h2>
+        <p>Start with (1, 1, 1). If the other two entries are <var>a</var> and <var>b</var>, replace <var>c</var> by 3<var>a</var><var>b</var> − <var>c</var>, then sort the triple. Follow the moves that increase the largest entry to grow the tree.</p>
+        <figure class="tree-figure">
+          <div class="tree-scroll" tabindex="0" role="region" aria-label="First levels of the Markoff tree, scroll horizontally on a small screen">
+            <ul class="markoff-tree" role="list">
+              <li><span class="tree-node">(1, 1, <strong>1</strong>)</span>
+                <ul role="list">
+                  <li><span class="tree-node">(1, 1, <strong>2</strong>)</span>
+                    <ul role="list">
+                      <li><span class="tree-node">(1, 2, <strong>5</strong>)</span>
+                        <ul role="list">
+                          <li><span class="tree-node">(1, 5, <strong>13</strong>)</span>
+                            <ul role="list">
+                              <li><span class="tree-node">(1, 13, <strong>34</strong>)</span><span class="tree-more" aria-label="Branches continue">⋮</span></li>
+                              <li><span class="tree-node">(5, 13, <strong>194</strong>)</span><span class="tree-more" aria-label="Branches continue">⋮</span></li>
+                            </ul>
+                          </li>
+                          <li><span class="tree-node">(2, 5, <strong>29</strong>)</span>
+                            <ul role="list">
+                              <li><span class="tree-node">(2, 29, <strong>169</strong>)</span><span class="tree-more" aria-label="Branches continue">⋮</span></li>
+                              <li><span class="tree-node">(5, 29, <strong>433</strong>)</span><span class="tree-more" aria-label="Branches continue">⋮</span></li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <figcaption>The largest entry is highlighted in blue. Frobenius’s conjecture asks whether two different vertices can ever have the same largest entry. For example, (1, 2, 5) gives (1, 5, 13) because 3 × 1 × 5 − 2 = 13.</figcaption>
+        </figure>
+      </section>
       <section aria-labelledby="proof-heading">
         <h2 id="proof-heading">Why the two assumptions give uniqueness</h2>
         <div class="proof-diagram">
