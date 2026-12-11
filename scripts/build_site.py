@@ -160,7 +160,7 @@ def papers_table(papers,grouped=True):
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
  "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
- "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. Under the rational abc conjecture, each sufficiently large Markoff number occurs as the maximum of at most 259 sorted Markoff triples. Lean verifies the full proof of the bound of 259. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
+ "length-multiplicity": "On each fixed once-punctured torus, we bound multiplicity at length L ≥ 2 by C(log L)² and show that almost every distinct simple length corresponds to a single isometry orbit. An earlier version of the Markoff preprint gives a Lean-verified bound of 259 sorted triples per sufficiently large Markoff maximum under the rational abc conjecture. This work is motivated by the Markoff Uniqueness Conjecture, the Schmutz Schaller conjecture for once-punctured tori, and Rivin’s conjecture on simple-length multiplicities for general hyperbolic surfaces.",
 }
 
 def related_results():
@@ -184,6 +184,18 @@ def papers_panel(papers):
  </section>
 </section>
 </div>'''
+
+def highlight_markoff_preprint(papers):
+ paper=next((paper for paper in papers if paper['id']=='markoff-abc'),None)
+ if not paper:
+  return ''
+ title=paper.get('display_title',paper['title'])
+ summary=paper['research_update']['text']
+ return f'''<section class="preprint-highlight" aria-labelledby="preprint-highlight-title">
+    <p class="preprint-label">New preprint</p>
+    <h2 id="preprint-highlight-title">{external(url(paper),title)}</h2>
+    <p>{escape(summary)}</p>
+   </section>'''
 
 def featured_papers(papers):
  selected=[
@@ -346,6 +358,7 @@ def main():
   <section class="home-intro" aria-labelledby="home-title">
    <h1 id="home-title" class="visually-hidden">Nhat Minh Doan</h1>
    <p class="intro-copy">I’m Minh, a researcher at the Institute of Mathematics, VAST. I study hyperbolic surfaces and their length spectra.</p>
+   {highlight_markoff_preprint(papers)}
    <figure class="intro-illustration"><img src="assets/surfaces-banner.png?v={asset_revision("surfaces-banner.png")}" width="2046" height="652" alt="Illustrations of surfaces, curves, and decompositions"></figure>
    <p class="intro-question">In the universe of surfaces, curves are the citizens. How does a surface’s geometry determine the lengths of its curves, and what can those lengths reveal about the surface?</p>
   </section>

@@ -71,6 +71,19 @@ button, input { font: inherit; }
   color: #344b60;
   font-size: clamp(14px, 1.95cqi, 16px);
 }
+.preprint-highlight {
+  margin-top: 16px;
+  padding: 14px clamp(12px, 3cqi, 22px);
+  border: 1px solid #c6deee;
+  border-inline-start: 4px solid var(--blue);
+  border-radius: 8px;
+  background: #fff;
+  color: #344b60;
+}
+.preprint-highlight p { margin: 0; font-size: 15px; }
+.preprint-highlight .preprint-label { color: #164e76; font-size: 13px; font-weight: 700; }
+.preprint-highlight h2 { margin: 3px 0 5px; font-size: clamp(18px, 3.5cqi, 24px); line-height: 1.2; }
+.preprint-highlight h2 a { text-decoration: underline; text-underline-offset: 3px; }
 .home-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px 24px; }
 .home-actions :is(a, button) {
   display: inline-flex;
