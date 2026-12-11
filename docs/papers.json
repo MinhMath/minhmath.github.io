@@ -1,7 +1,7 @@
 [
   {
     "id": "markoff-abc",
-    "title": "A uniform bound for Markoff multiplicity under the abc conjecture",
+    "title": "A conditional proof of Markoff uniqueness",
     "hexagon": "2612.00839",
     "authors": [
       "Nhat Minh Doan"
@@ -9,21 +9,21 @@
     "year": 2026,
     "section": "other",
     "display_number": 3,
-    "venue": "Hexagon preprint 2612.00839v2. Revised manuscript, 10 December 2026.",
-    "bibliography_source": "https://hexagonmath.org/2612.00839v2",
+    "venue": "Hexagon preprint 2612.00839v4. Revised manuscript, 11 December 2026.",
+    "bibliography_source": "https://hexagonmath.org/2612.00839v4",
     "first_online": "2026-12-08",
     "first_online_source": "https://hexagonmath.org/2612.00839v2",
     "first_online_note": "First posted 8 December 2026; open Hexagon version 2.",
     "research_update": {
-      "text": "10 Dec 2026. Hexagon v2 proves the conditional bound of 259 for maxima at least (2K)¹⁴²¹⁴ and gives an unconditional Dedekind-sum formula. Lean 4.24.0 verified the bound of 259.",
-      "url": "https://hexagonmath.org/2612.00839v3",
-      "label": "Every sufficiently large Markoff number is unique under Vojta’s conjecture (Hexagon v3, 31 pages)"
+      "text": "Full Markoff uniqueness follows from Vojta’s conjecture with truncated counting and the 41-variable case of Tyszka’s proposed height bound.",
+      "url": "https://minhmath.github.io/markoff-abc-259.html",
+      "label": "Hexagon v2 proof and Lean verification"
     },
-    "abstract": "If the rational $abc$ inequality holds at one exponent $1<\\kappa<4/3$, then the number $R(m)$ of sorted Markoff triples with maximum $m$ is uniformly bounded. At $\\kappa=1+10^{-8}$ we prove $R(m)\\le259$ for $m\\ge(2K_\\kappa)^{14214}$. We also express $R(m)$ unconditionally as the number of divisors satisfying a Dedekind-sum equality. Under the same $abc$ hypothesis, a fourth moment of these sums recovers $R(m)$ by rounding for all sufficiently large Markoff maxima.",
-    "abstract_kind": "original",
-    "abstract_source": "https://minhmath.github.io/markoff-abc-259.html",
-    "abstract_version": "Revised manuscript",
-    "abstract_checked_utc": "2026-12-10",
+    "abstract": "Vojta’s conjecture with truncated counting gives finitely many possible exceptions to Markoff uniqueness. The 41-variable case of Tyszka’s proposed height bound places those exceptions within the range certified by exact lattice calculations. The manuscript also proves unconditionally that each Markoff number $m\\le 10^{8.52\\times 10^{40}}$ determines a unique triple.",
+    "abstract_kind": "summary",
+    "abstract_source": "https://hexagonmath.org/2612.00839v4",
+    "abstract_version": "Hexagon v4",
+    "abstract_checked_utc": "2026-12-11",
     "abstract_license": "https://creativecommons.org/licenses/by/4.0/",
     "subject_codes": [
       "math.NT",
@@ -33,13 +33,14 @@
       "MSC 11J06"
     ],
     "paper_links": {
+      "Hexagon v3": "https://hexagonmath.org/2612.00839v3",
       "Hexagon v2": "https://hexagonmath.org/2612.00839v2",
       "Revised PDF": "https://minhmath.github.io/assets/markoff_abc_v2.pdf",
       "Revised TeX source": "https://minhmath.github.io/assets/markoff_abc_v2.tex",
       "Hexagon v1": "https://hexagonmath.org/2612.00839v1",
       "BibTeX (v1)": "https://hexagonmath.org/api/bibtex/2612.00839v1"
     },
-    "current_version_url": "https://hexagonmath.org/2612.00839v2"
+    "current_version_url": "https://hexagonmath.org/2612.00839v4"
   },
   {
     "id": "DLN",
