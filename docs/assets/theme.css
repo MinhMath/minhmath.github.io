@@ -1,4 +1,5 @@
 html[data-theme] {
+  --surround: #272521;
   --page: #f3eee3;
   --surface: #faf6ec;
   --panel: #e9e1d0;
@@ -10,7 +11,7 @@ html[data-theme] {
   --masthead: #403a30;
   --blue: #927046;
   color-scheme: light;
-  background: var(--page);
+  background: var(--surround);
 }
 html[data-theme="night"] {
   --page: #302e2b;
@@ -26,8 +27,16 @@ html[data-theme="night"] {
   color-scheme: dark;
 }
 html[data-theme] body {
-  background: var(--page);
+  background: var(--surround);
   color: var(--ink);
+}
+html[data-theme] body > main {
+  background: var(--page);
+  min-height: 100vh;
+}
+html[data-theme] body > #main {
+  max-width: 1000px;
+  margin-inline: auto;
 }
 html[data-theme] a {
   color: var(--link);
@@ -133,9 +142,14 @@ html[data-theme="night"] .cv-sheet > img {
 html[data-theme="night"] .cv-sheet {
   background: var(--surface);
 }
+html[data-theme="day"] .intro-illustration img {
+  mix-blend-mode: multiply;
+  filter: none;
+}
 html[data-theme="night"] .intro-illustration img {
-  mix-blend-mode: normal;
-  filter: brightness(.85);
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
+  opacity: .85;
 }
 html[data-theme="night"] #academic-background img {
   filter: brightness(.92);
