@@ -377,6 +377,27 @@ html[data-theme] .reading-page :is(button, .pdf-action) {
   background: var(--panel);
   color: var(--link);
   border-color: var(--edge);
+  border-radius: 0;
+  font: 12px/1.5 var(--mono);
+}
+html[data-theme] .reading-page nav[aria-label="Sections"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0;
+}
+html[data-theme] .reading-page nav[aria-label="Sections"] a {
+  padding: 10px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--link);
+  font: 12px/1.5 var(--mono);
+}
+html[data-theme] .reading-page nav[aria-label="Sections"] a[aria-current] {
+  border-bottom: 2px solid var(--accent);
+  background: var(--panel);
+  color: var(--heading);
 }
 @media (max-width: 750px) {
   html[data-theme] .site-header {
