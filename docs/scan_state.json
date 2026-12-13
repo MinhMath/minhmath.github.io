@@ -1,6 +1,6 @@
 {
   "hexagon_html_schema": 2,
-  "hexagon_catalog_next": "https://hexagonmath.org/search?cursor=eyJ2IjoxLCJzb3J0RGF0ZSI6IjIwMjYtMTEtMDRUMTc6NDU6MDkuNzAyWiIsImlkZW50aWZpZXIiOiIyNjExLjAwMDc0In0&per_page=100&direction=next&page=25",
+  "hexagon_catalog_next": "https://hexagonmath.org/search?cursor=eyJ2IjoxLCJzb3J0RGF0ZSI6IjIwMjYtMTAtMjJUMTc6MzA6MDEuMjI5WiIsImlkZW50aWZpZXIiOiIyNjEwLjAwNDc0In0&per_page=100&direction=next&page=28",
   "hexagon_pages_checked": [
     "/2609.00001v1",
     "/2609.00102v1",
@@ -531,6 +531,7 @@
     "/2610.00599v1",
     "/2610.00600v1",
     "/2610.00601v1",
+    "/2610.00601v2",
     "/2610.00602v1",
     "/2610.00603v1",
     "/2610.00604v1",
@@ -609,6 +610,7 @@
     "/2610.00678v3",
     "/2610.00678v4",
     "/2610.00678v5",
+    "/2610.00678v6",
     "/2610.00680v2",
     "/2610.00680v3",
     "/2610.00680v4",
@@ -3547,6 +3549,6 @@
     "/2612.00964v1"
   ],
   "hexagon_pdf_pending": [],
-  "last_checked_utc": "2026-12-12T15:41:47+00:00",
+  "last_checked_utc": "2026-12-13T14:34:09+00:00",
   "paper_offset": 0
 }
