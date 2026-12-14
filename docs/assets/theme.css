@@ -44,9 +44,13 @@ html[data-theme] body > main {
   background: var(--page);
   min-height: 100vh;
 }
-html[data-theme] body > #main {
+html[data-theme] body > #main,
+html[data-theme] .home-page > .site-header {
   max-width: 1080px;
   margin-inline: auto;
+}
+html[data-theme] .home-page {
+  --masthead-inline-padding: clamp(24px, calc((100% - 1000px) / 2), 40px);
 }
 html[data-theme] a {
   color: var(--link);
@@ -57,7 +61,7 @@ html[data-theme] .site-header {
   gap: 24px;
   height: auto;
   min-height: 72px;
-  padding: 14px max(24px, calc((100vw - 1000px) / 2));
+  padding: 14px var(--masthead-inline-padding, max(24px, calc((100vw - 1000px) / 2)));
   border-bottom: 2px solid var(--accent);
 }
 html[data-theme] .site-header .site-name {

@@ -351,7 +351,7 @@ def main():
 <script defer src="assets/site.js?v={asset_revision('site.js')}" data-catalogue="papers.json"></script>
 <script defer src="assets/papers.js?v={asset_revision('papers.js')}"></script>
 </head>
-<body>
+<body class="home-page">
 {header()}
 <main id="main" tabindex="-1">
  <div class="intro content-width">
