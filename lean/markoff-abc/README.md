@@ -1,5 +1,7 @@
 # Markoff multiplicity under the abc conjecture
 
+Current manuscript: [Uniqueness of Markoff numbers, Hexagon v5](https://hexagonmath.org/2612.00839v5). This directory contains the earlier bound argument; a complete Lean proof of v5 is not included here.
+
 Lean formalization of the main theorem of *A uniform bound for Markoff multiplicity under the abc conjecture* by Nhat Minh Doan.
 
 The combined theorem is `MarkoffABC.markoff_multiplicity_under_abc` in `MarkoffABC/MainTheorem.lean`. It proves both assertions for the number of sorted positive integral Markoff triples with a prescribed maximum.

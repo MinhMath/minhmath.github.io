@@ -16,7 +16,7 @@ Collection status: **partial**. Last saved discovery: 2026-12-15T20:28:08+00:00.
 | [Some arithmetic aspects of ortho-integral surfaces](https://doi.org/10.1090/tran/9657) | 2 | 0 | 0 |
 | [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298) | 1 | 0 | 0 |
 | [Geometric filling curves on punctured surfaces](https://doi.org/10.1017/S0017089522000404) | 1 | 1 | 0 |
-| [A conditional proof of Markoff uniqueness](https://hexagonmath.org/2612.00839) | 0 | 0 | 0 |
+| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 0 | 0 | 0 |
 | [Density of length ratios on Teichmüller space](https://arxiv.org/abs/2610.24700) | 0 | 0 | 0 |
 | [Graded Bridgeman dilogarithm identities on hyperbolic surfaces](https://arxiv.org/abs/2601.03876) | 0 | 0 | 0 |
 | [Optimal Farey sequence for the congruence subgroup Gamma_0(2^n)](https://arxiv.org/abs/2601.01324) | 0 | 0 | 0 |

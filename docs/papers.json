@@ -1,7 +1,7 @@
 [
   {
     "id": "markoff-abc",
-    "title": "A conditional proof of Markoff uniqueness",
+    "title": "Uniqueness of Markoff numbers",
     "hexagon": "2612.00839",
     "authors": [
       "Nhat Minh Doan"
@@ -9,18 +9,22 @@
     "year": 2026,
     "section": "other",
     "display_number": 3,
-    "venue": "hexagon:2612.00839v4.",
-    "bibliography_source": "https://hexagonmath.org/2612.00839v4",
+    "venue": "hexagon:2612.00839v5.",
+    "bibliography_source": "https://hexagonmath.org/2612.00839v5",
     "first_online": "2026-12-08",
     "first_online_source": "https://hexagonmath.org/2612.00839v2",
     "first_online_note": "First posted 8 December 2026; open Hexagon version 2.",
-    "abstract": "Vojta’s conjecture with truncated counting gives finitely many possible exceptions to Markoff uniqueness. The 41-variable case of Tyszka’s proposed height bound places those exceptions within the range certified by exact lattice calculations. The manuscript also proves unconditionally that each Markoff number $m\\le 10^{8.52\\times 10^{40}}$ determines a unique triple.",
-    "abstract_kind": "summary",
-    "abstract_source": "https://hexagonmath.org/2612.00839v4",
-    "abstract_version": "Hexagon v4",
-    "abstract_checked_utc": "2026-12-11",
-    "current_version_url": "https://hexagonmath.org/2612.00839v4",
-    "homepage_summary": "Full Markoff uniqueness follows from Vojta’s conjecture with truncated counting and the 41-variable case of Tyszka’s proposed height bound."
+    "abstract": "We prove that every sufficiently large Markoff number occurs as the maximum of a unique sorted Markoff triple, using the recent explicit height theorems of Alpöge and collaborators. We give an explicit bound for the possible exceptions. The argument combines the geometry of the Markoff tree, estimates for traces of matrix products, and height inequalities for rational points.",
+    "abstract_kind": "original",
+    "abstract_source": "https://hexagonmath.org/2612.00839v5",
+    "abstract_version": "Hexagon v5",
+    "abstract_checked_utc": "2026-12-16",
+    "current_version_url": "https://hexagonmath.org/2612.00839v5",
+    "homepage_summary": "Every sufficiently large Markoff number determines a unique sorted triple, with an explicit bound for the possible exceptions.",
+    "aliases": [
+      "A conditional proof of Markoff uniqueness",
+      "A uniform bound for Markoff multiplicity under the abc conjecture"
+    ]
   },
   {
     "id": "DLN",

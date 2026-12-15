@@ -160,7 +160,7 @@ def papers_table(papers,grouped=True):
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
  "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
- "length-multiplicity": "On each fixed once-punctured hyperbolic torus X, we bound the number of simple closed geodesics of exact length L ≥ 2 by C_X(log L)². As the length cutoff grows, the proportion of distinct simple lengths represented by a single isometry orbit tends to one. For the modular torus, our latest preprint proves Markoff uniqueness assuming Vojta’s conjecture with truncated counting and Tyszka’s proposed height bound in 41 variables. It also proves uniqueness unconditionally for every Markoff number up to 10^(8.52 × 10^40).",
+ "length-multiplicity": "On each fixed once-punctured hyperbolic torus X, we bound the number of simple closed geodesics of exact length L ≥ 2 by C_X(log L)². As the length cutoff grows, the proportion of distinct simple lengths represented by a single isometry orbit tends to one. For the modular torus, our latest preprint proves uniqueness for every sufficiently large Markoff number and gives an explicit bound for the possible exceptions.",
 }
 
 def related_results():
@@ -192,7 +192,7 @@ def highlight_markoff_preprint(papers):
  title=paper.get('display_title',paper['title'])
  summary=paper['homepage_summary']
  return f'''<section class="preprint-highlight" aria-labelledby="preprint-highlight-title">
-    <p class="preprint-label">New preprint</p>
+    <p class="preprint-label">Updated preprint · {escape(paper['abstract_version'])}</p>
     <h2 id="preprint-highlight-title"><a href="/markoff-uniqueness.html">{escape(title)}</a></h2>
     <p>{escape(summary)}</p>
    </section>'''

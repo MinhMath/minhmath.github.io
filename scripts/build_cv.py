@@ -39,6 +39,7 @@ def e(text):return escape(str(text),quote=True)
 def a(url,label):return '<a href="'+e(url)+'" color="#10417e">'+e(label)+'</a>'
 def para(text,style=BODY):return Paragraph(text,style)
 def paper_url(p):
+ if p.get('current_version_url'):return p['current_version_url']
  for field,base in [('doi','https://doi.org/'),('arxiv','https://arxiv.org/abs/'),('hexagon','https://hexagonmath.org/')]:
   if p.get(field):return base+p[field]
  return ''

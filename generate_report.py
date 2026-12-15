@@ -20,6 +20,7 @@ def citing_url(c):
 
 
 def link(p):
+    if p.get("current_version_url"):return p["current_version_url"]
     for key,base in (("doi","https://doi.org/"),("arxiv","https://arxiv.org/abs/"),("hexagon","https://hexagonmath.org/")):
         if p.get(key):return base+p[key]
     return ""

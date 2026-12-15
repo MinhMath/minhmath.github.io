@@ -33,14 +33,17 @@
 </script>
 <!-- End Google tag -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A conditional proof of Markoff uniqueness — Nhat Minh Doan</title>
-  <meta name="description" content="A preprint by Nhat Minh Doan on the Markov uniqueness conjecture, assuming Vojta’s conjecture with truncated counting and Tyszka’s height bound in dimension 41.">
+  <title>Uniqueness of Markoff numbers — Nhat Minh Doan</title>
+  <meta name="description" content="Hexagon v5 of Nhat Minh Doan’s preprint proves uniqueness for every sufficiently large Markoff number and gives an explicit bound for the possible exceptions.">
   <link rel="canonical" href="https://minhmath.github.io/markoff-uniqueness.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
-  <meta name="citation_title" content="A conditional proof of Markoff uniqueness">
+  <meta name="citation_title" content="Uniqueness of Markoff numbers">
   <meta name="citation_author" content="Nhat Minh Doan">
   <meta name="citation_publication_date" content="2026/12/08">
+  <meta name="citation_pdf_url" content="https://hexagonmath.org/pdf/2612.00839v5">
+  <meta name="citation_abstract_html_url" content="https://hexagonmath.org/2612.00839v5">
+  <meta name="citation_technical_report_number" content="hexagon:2612.00839v5">
   <style>
     .proof-diagram {
       --proof-line: #557185;
@@ -200,7 +203,7 @@
       }
     }
   </style>
-<link data-site-theme rel="stylesheet" href="/assets/theme.css?v=2d663544fe8a">
+<link data-site-theme rel="stylesheet" href="/assets/theme.css?v=a44e33979f79">
 <script data-site-theme src="/assets/theme.js?v=886645e210f5"></script>
 </head>
 <body>
@@ -211,19 +214,19 @@
   <main id="main" class="reading-page">
     <p><a href="/">Nhat Minh Doan’s homepage</a></p>
     <article class="home-intro">
-      <h1>A conditional proof of Markoff uniqueness</h1>
+      <h1>Uniqueness of Markoff numbers</h1>
       <p>Nhat Minh Doan</p>
-      <p>Hexagon preprint 2612.00839v4 · Revised <time datetime="2026-12-11">11 December 2026</time></p>
-      <p><a href="https://hexagonmath.org/pdf/2612.00839v4">Read the preprint (PDF)</a> · <a href="https://hexagonmath.org/2612.00839v4">Hexagon record</a></p>
+      <p>Hexagon preprint 2612.00839v5 · Revised <time datetime="2026-12-15">15 December 2026</time></p>
+      <p><a href="https://hexagonmath.org/pdf/2612.00839v5">Read the preprint (PDF)</a> · <a href="https://hexagonmath.org/2612.00839v5">Hexagon record</a></p>
       <nav class="page-sections" aria-label="On this page">
         <a href="#abstract-heading">Abstract</a>
         <a href="#markoff-tree-heading">Markoff tree</a>
         <a href="#proof-heading">Proof idea</a>
-        <a href="#conjectures-heading">Assumptions</a>
+        <a href="#conjectures-heading">Arithmetic inputs</a>
       </nav>
       <h2 id="abstract-heading">Abstract</h2>
-      <p>Can two distinct sorted Markoff triples have the same largest entry? Vojta’s conjecture with truncated counting over the rationals implies that only finitely many Markoff numbers can occur as repeated maxima. The 41-variable case of Tyszka’s proposed height bound implies that even one repeated maximum would force infinitely many. Together, the two assumptions rule out every repeated maximum and prove Frobenius’s unicity conjecture.</p>
-      <p>An exact lattice calculation proves unconditionally that every Markoff number up to 10<sup>8.52 × 10<sup>40</sup></sup> is the largest entry of exactly one sorted triple.</p>
+      <p>We prove that every sufficiently large Markoff number occurs as the maximum of a unique sorted Markoff triple, using the recent explicit height theorems of Alpöge and collaborators. We give an explicit bound for the possible exceptions. The argument combines the geometry of the Markoff tree, estimates for traces of matrix products, and height inequalities for rational points.</p>
+      <p>The explicit bound is larger than the known finite verification ranges. The finite part below this bound remains unresolved.</p>
       <section aria-labelledby="markoff-tree-heading">
         <h2 id="markoff-tree-heading">The Markoff tree</h2>
         <p>Start with (1, 1, 1). If the other two entries are <var>a</var> and <var>b</var>, replace <var>c</var> by 3<var>a</var><var>b</var> − <var>c</var>, then sort the triple. Follow the moves that increase the largest entry to grow the tree.</p>
@@ -260,31 +263,31 @@
         </figure>
       </section>
       <section aria-labelledby="proof-heading">
-        <h2 id="proof-heading">Why the two assumptions give uniqueness</h2>
+        <h2 id="proof-heading">How the argument bounds possible exceptions</h2>
         <div class="proof-diagram">
           <div class="proof-branches">
             <div class="proof-branch">
-              <h3>Vojta’s conjecture with truncated counting</h3>
-              <p>Only finitely many maxima can repeat.</p>
+              <h3>Markoff tree and trace estimates</h3>
+              <p>A repeated maximum gives two different parent entries and two square identities.</p>
             </div>
             <div class="proof-branch">
-              <h3>Tyszka’s height bound in 41 variables</h3>
-              <p>If one repeated maximum exists, there are infinitely many.</p>
+              <h3>Explicit height inequalities</h3>
+              <p>Truncated Vojta and number-field <em>abc</em> estimates bound a repeated maximum.</p>
             </div>
           </div>
-          <p class="proof-conclusion">Under both assumptions, every maximum determines its sorted triple.</p>
+          <p class="proof-conclusion">Every sufficiently large maximum determines its sorted triple.</p>
         </div>
       </section>
       <section aria-labelledby="conjectures-heading">
-        <h2 id="conjectures-heading">What the conjectures say</h2>
+        <h2 id="conjectures-heading">The question and arithmetic inputs</h2>
         <h3>Frobenius’s unicity conjecture</h3>
         <p>A sorted Markoff triple consists of positive integers <var>a</var> ≤ <var>b</var> ≤ <var>m</var> satisfying <var>a</var><sup>2</sup> + <var>b</var><sup>2</sup> + <var>m</var><sup>2</sup> = 3<var>a</var><var>b</var><var>m</var>. For example, (1, 2, 5) is a Markoff triple. A Markoff number is the largest entry of such a triple. Frobenius asked whether that entry always determines the other two.</p>
-        <h3>Vojta’s conjecture with truncated counting</h3>
-        <p>For a rational point on an algebraic variety, a height measures its arithmetic size. Fix an algebraic boundary, called a divisor. Outside a fixed finite set of primes, the truncated count gives a prime <var>p</var> a contribution of log <var>p</var> if reducing the point modulo <var>p</var> puts it on the boundary. Each prime contributes once, regardless of the power of <var>p</var> involved. Away from an algebraic exceptional set and the boundary, Vojta’s conjecture bounds a height associated with the boundary by this count, a small multiple of a reference height, and a constant. The paper uses this inequality to show that repeated Markoff maxima form a finite set.</p>
-        <h3>Tyszka’s proposed height bound in 41 variables</h3>
-        <p>Consider a system in 41 positive-integer variables using only equations of the forms <var>x</var><sub>i</sub> + 1 = <var>x</var><sub>k</sub> and <var>x</var><sub>i</sub><var>x</var><sub>j</sub> = <var>x</var><sub>k</sub>. If the system has finitely many solutions, Tyszka’s proposed bound puts an explicit ceiling on every coordinate of every solution. The paper encodes pairs of different Markoff triples with a common maximum using such systems. If the repeated maxima formed a finite, nonempty set, the bound would put them inside the range where the lattice calculation already proves uniqueness. Thus even one repeated maximum would force infinitely many.</p>
+        <h3>Truncated height inequality</h3>
+        <p>A height measures the arithmetic size of a rational point. Fix an algebraic boundary, called a divisor. Outside a fixed finite set of primes, the truncated count gives a prime <var>p</var> a contribution of log <var>p</var> when reduction modulo <var>p</var> puts the point on the boundary. Each prime contributes once, regardless of its multiplicity. Version 5 uses a recent explicit truncated Vojta inequality to control the two parent entries and the possible exceptional polynomial relations.</p>
+        <h3>A number-field <em>abc</em> inequality</h3>
+        <p>The square identities force even orders at certain primes. An <em>abc</em> estimate over a number field compares the height with a count of the primes, and turns this saving into a bound for a repeated maximum. Section 15 of the <a href="https://hexagonmath.org/pdf/2612.00839v5">preprint</a> states the exact arithmetic inputs and constants.</p>
       </section>
-      <p><strong>Keywords</strong> · Markoff uniqueness conjecture, Markov numbers, Markoff triples, Frobenius unicity conjecture, Vojta’s conjecture, Tyszka’s height bound</p>
+      <p><strong>Keywords</strong> · Markoff numbers, Markov numbers, Markoff uniqueness conjecture, Frobenius unicity conjecture, Vojta’s conjecture, <em>abc</em> conjecture, effective Diophantine geometry, height bounds, Vieta descent, linear forms in logarithms</p>
     </article>
   </main>
 </body>
