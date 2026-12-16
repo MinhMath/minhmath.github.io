@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:57:21+00:00",
+  "generated_utc": "2026-12-16T12:39:44+00:00",
   "collection_status": "partial",
   "sources": {
     "publisher_bibliographies": {
@@ -14,7 +14,7 @@
     },
     "zenodo_authors": {
       "status": "completed_requests",
-      "records_checked": 1,
+      "records_checked": 0,
       "verified_records": 0
     },
     "openalex": {
@@ -24,7 +24,7 @@
     },
     "openalex_fulltext": {
       "papers_attempted": 14,
-      "new_records": 17,
+      "new_records": 16,
       "status": "completed_requests"
     },
     "semantic": {
