@@ -13,6 +13,7 @@ def load(path, default):
 
 
 def citing_url(c):
+    if c.get("current_version_url"):return c["current_version_url"]
     if c.get("url"):return c["url"]
     if c.get("platform")=="hexagon":return "https://hexagonmath.org/"+str(c.get("id",""))
     if c.get("platform")=="arxiv":return "https://arxiv.org/abs/"+str(c.get("id",""))
@@ -56,7 +57,7 @@ def main():
         lines += ["### "+name(p["title"]),""]
         for c in sorted(matches,key=lambda c:c["title"]):
             url=citing_url(c)
-            label=f"[{name(c['title'])}]({url})" if url else name(c["title"])
+            label=f"[{name(c.get('display_title') or c['title'])}]({url})" if url else name(c["title"])
             kind={"independent":"independent","overlap":"shared author","unknown":"author overlap unresolved"}[c["independence"]]
             lines.append(f"- {label} — {name(c.get('authors') or 'author unavailable')}; {kind}. {name(c.get('source',''))}.")
             if c.get("evidence_excerpt"):
@@ -66,7 +67,7 @@ def main():
         lines += ["## Scholar-listed references awaiting full-text verification", ""]
         for c in listed:
             target_title=next((p["title"] for p in papers if p["id"]==c["target"]),c["target"])
-            lines.append(f"- {name(target_title)}: [{name(c['title'])}]({citing_url(c)}) — {name(c.get('authors',''))}. {name(c.get('bibliography_status',''))}")
+            lines.append(f"- {name(target_title)}: [{name(c.get('display_title') or c['title'])}]({citing_url(c)}) — {name(c.get('authors',''))}. {name(c.get('bibliography_status',''))}")
         lines.append("")
     lines += ["## Collection status", "", "| Source | Status |", "|---|---|"]
     for source,status in ledger["sources"].items():

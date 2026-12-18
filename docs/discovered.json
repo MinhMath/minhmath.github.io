@@ -71,30 +71,6 @@
           "url": "https://doi.org/10.1112/blms.13080"
         }
       ]
-    },
-    {
-      "target": "markoff-abc",
-      "title": "A conditional proof of Markoff uniqueness",
-      "authors": "Nhat Minh Doan",
-      "doi": "",
-      "arxiv": "",
-      "pdf_url": "https://hexagonmath.org/pdf/2612.00839",
-      "platform": "openalex",
-      "id": "W7249096924",
-      "url": "https://openalex.org/W7249096924",
-      "source": "OpenAlex full-text search match; bibliography not yet checked",
-      "candidate_type": "fulltext_search",
-      "verified": false,
-      "work_id": "openalex:W7249096924",
-      "identifiers": [
-        "openalex:W7249096924"
-      ],
-      "evidence": [
-        {
-          "source": "OpenAlex full-text search match; bibliography not yet checked",
-          "url": "https://openalex.org/W7249096924"
-        }
-      ]
     }
   ],
   "errors": [

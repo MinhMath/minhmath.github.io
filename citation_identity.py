@@ -51,6 +51,21 @@ def author_signature(name):
     return tuple(sorted(clean(name).split()))
 
 
+def same_as_target(paper, row):
+    """A version of a target work cannot cite itself."""
+    if identifiers(paper) & identifiers(row):
+        return True
+    title = clean(row.get("title"))
+    if not title:
+        return False
+    if title == clean(paper.get("title")):
+        return True
+    if title not in {clean(t) for t in paper.get("aliases", [])}:
+        return False
+    own, citing = author_names(paper.get("authors")), author_names(row.get("authors"))
+    return bool(own and citing and author_signature(own[0]) == author_signature(citing[0]))
+
+
 def canonicalize(rows):
     """Join identifier bridges transitively, then emit one edge per target/work.
 
@@ -98,7 +113,9 @@ def canonicalize(rows):
             best = dict(variants[0])
             evidence = []
             for row in variants:
-                current={k: row[k] for k in ("source", "url", "evidence_url", "evidence_excerpt", "checked_utc") if row.get(k)}
+                current={k: row[k] for k in ("source", "url", "evidence_url", "evidence_version", "evidence_excerpt", "checked_utc") if row.get(k)}
+                if current and row.get("title"):
+                    current["title"] = row["title"]
                 for ev in (row.get("evidence") or [])+[current]:
                     if ev and ev not in evidence:
                         evidence.append(ev)
@@ -136,14 +153,27 @@ def independence(paper, row):
 
 
 def build_ledger(papers, verified, discovered, metadata=None, listed=None):
-    valid = {p["id"] for p in papers}
-    rows = canonicalize(verified + discovered.get("citations", []) + list(listed or []))
-    rows = [r for r in rows if r["target"] in valid]
     by_id = {p["id"]: p for p in papers}
+    observations = verified + discovered.get("citations", []) + list(listed or [])
+    rows = canonicalize([r for r in observations if r.get("target") in by_id
+                         and not same_as_target(by_id[r["target"]], r)])
     descriptions=list(metadata or [])+papers
     for row in rows:
         for description in descriptions:
             if not identifiers(row).intersection(identifiers(description)):continue
+            if description.get("title"):
+                row.setdefault("evidence_title", row["title"])
+                row["title"] = description["title"]
+                row["display_title"] = description.get("display_title") or row["title"]
+            # The current bibliographic link is not the evidence link; retain
+            # the original observation and its version-specific reference.
+            if description.get("current_version_url"):
+                row["current_version_url"] = description["current_version_url"]
+            elif description in papers:
+                for key, base in (("doi", "https://doi.org/"), ("arxiv", "https://arxiv.org/abs/"), ("hexagon", "https://hexagonmath.org/")):
+                    if description.get(key):
+                        row["current_version_url"] = base + description[key]
+                        break
             for key in ("year","citation_year_source","citation_year_note","display_title","venue","first_online","first_online_source","first_online_note","abstract","abstract_kind","abstract_source","abstract_version","abstract_license","abstract_checked_utc"):
                 value=description.get(key)
                 if value:row[key]=value

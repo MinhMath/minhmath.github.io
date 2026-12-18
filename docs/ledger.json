@@ -10,7 +10,7 @@
     "self_citations": 14,
     "non_self_citations": 16,
     "unclassified_citations": 0,
-    "candidates": 2,
+    "candidates": 1,
     "papers": 14
   },
   "papers": [
@@ -27,8 +27,8 @@
       "venue": "hexagon:2612.00839v5.",
       "bibliography_source": "https://hexagonmath.org/2612.00839v5",
       "first_online": "2026-12-08",
-      "first_online_source": "https://hexagonmath.org/2612.00839v2",
-      "first_online_note": "First posted 8 December 2026; open Hexagon version 2.",
+      "first_online_source": "https://hexagonmath.org/2612.00839v1",
+      "first_online_note": "First public posting 8 December 2026; version 5 posted 15 December 2026.",
       "abstract": "We prove that every sufficiently large Markoff number occurs as the maximum of a unique sorted Markoff triple, using the recent explicit height theorems of Alpöge and collaborators. We give an explicit bound for the possible exceptions. The argument combines the geometry of the Markoff tree, estimates for traces of matrix products, and height inequalities for rational points.",
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2612.00839v5",
@@ -103,7 +103,7 @@
       "section": "other",
       "display_number": 1,
       "venue": "hexagon:2610.00298v1.",
-      "bibliography_source": "https://sites.google.com/view/dnminh/homepage",
+      "bibliography_source": "https://hexagonmath.org/2610.00298v1",
       "first_online": "2026-10-17",
       "first_online_source": "https://hexagonmath.org/2610.00298v1",
       "first_online_note": "Publication of HexagonMath version 1.",
@@ -111,7 +111,8 @@
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2610.00298v1",
       "abstract_version": "HexagonMath v1",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "current_version_url": "https://hexagonmath.org/2610.00298v1"
     },
     {
       "id": "density",
@@ -401,6 +402,15 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.5281/zenodo.23603542"
+        },
+        {
+          "source": "Verified in Zenodo PDF bibliography",
+          "url": "https://zenodo.org/records/23603543",
+          "evidence_url": "https://zenodo.org/api/records/23603543/files/The%20modular%20torus%20maximizes%20the%20Mahler%20product%20--%20Tan-Zhang.pdf/content",
+          "evidence_version": "v1",
+          "evidence_excerpt": "[2] P. T. Dang, T. T. Dao, and N. M. Doan. The torus with asymptotically the fewest simple closed geodesics. Hexagon preprint 2610.00159v1, 2026. 8 October 2026.",
+          "checked_utc": "2026-11-07T03:46:19+00:00",
+          "title": "The modular torus maximizes the Mahler product"
         }
       ],
       "abstract": "The modular punctured torus is shown to be the unique maximizer of the stable-norm Mahler product. Polygon enclosures, local Taylor estimates, and certified global comparisons provide the proof and a numerical enclosure for the maximum. Combined with the primal-area minimum theorem of Dang, Dao, and Doan, the result also identifies the maximizer of polar area.",
@@ -437,8 +447,20 @@
         },
         {
           "source": "Manually inspected bibliography (2026-11-07)"
+        },
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2610.00298v1",
+          "evidence_url": "https://hexagonmath.org/2610.00298v1",
+          "evidence_version": "2610.00298v1",
+          "evidence_excerpt": "P. T. Dang, T. T. Dao and N. M. Doan, The torus with asymptotically the fewest simple closed geodesics , Hexagon preprint 2610.00159v1 (2026). https://hexagonmath.org/pdf/2610.00159v1. link",
+          "checked_utc": "2026-11-07T03:31:39+00:00",
+          "title": "Almost all simple lengths are unique up to isometry"
         }
       ],
+      "evidence_title": "Almost all simple lengths are unique up to isometry",
+      "display_title": "Almost all simple lengths are unique up to isometry",
+      "current_version_url": "https://hexagonmath.org/2610.00298v1",
       "venue": "hexagon:2610.00298v1.",
       "abstract": "For every fixed hyperbolic torus with one cusp or one geodesic\nboundary, we prove that, among simple curves of length at most $L$,\nthe number of isometry orbits and the number of distinct lengths\ndiffer by $o(L^2)$. Thus almost every complete length level is a single isometry orbit\nof at most six curves, and multiplicity converges in mean to the\ngeneric orbit size. The modular specialization is exactly Chen's\ndensity theorem for Markoff uniqueness. We also prove the full Schmutz--Schaller bound for every punctured\ntorus having a simple trace that is not an algebraic integer,\nincluding any transcendental trace, and for dense families with\nintegral traces. More strongly, every rational length class on\nthese surfaces contains at most two curves. Transcendental twists\ngive multiplicity one, while symmetric families with geodesic\nboundary attain the sharp bounds four and six.\nThe density proof extends\nChen's method using the stable-norm estimates of Doan-Li-Nguyen.",
       "abstract_kind": "original",
@@ -503,14 +525,26 @@
         },
         {
           "source": "Manually inspected bibliography (2026-11-07)"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2612.27985",
+          "evidence_url": "https://arxiv.org/pdf/2612.27985",
+          "evidence_version": "2612.27985v1",
+          "evidence_excerpt": "[DLN26] N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574, version 3, 2026,https://arxiv.org/abs/2605.14574v3. 30P. T. Dang, T. T. Dao, N. M. Doan",
+          "checked_utc": "2026-12-18T06:44:59+00:00",
+          "title": "The torus with asymptotically the fewest simple closed geodesics"
         }
       ],
+      "evidence_title": "The torus with asymptotically the fewest simple closed geodesics",
+      "display_title": "The torus with asymptotically the fewest simple closed geodesics",
+      "current_version_url": "https://arxiv.org/abs/2612.27985",
       "independence": "overlap",
       "self_citation": true
     },
     {
       "target": "DLN",
-      "title": "Patterns in the Markov Numbers and Their Generalizations",
+      "title": "Patterns in the Markov numbers and their generalizations",
       "id": "2609.14149",
       "platform": "arxiv",
       "authors": "Cormac O'Sullivan",
@@ -544,6 +578,14 @@
         {
           "source": "Semantic Scholar indexed reference edge",
           "url": "https://www.semanticscholar.org/paper/c814bc938561ff5e1921a5b47dfb888759c0ec3a"
+        },
+        {
+          "source": "Verified in arXiv PDF bibliography",
+          "url": "https://arxiv.org/abs/2609.14149",
+          "evidence_url": "https://arxiv.org/pdf/2609.14149",
+          "evidence_excerpt": "[DLN26] Nhat Minh Doan, Xiaobin Li, and V an Nguyen. McShane- Rivin norm balls and simple-length multiplici- ties. arXiv: 2605.14574, 2026.",
+          "checked_utc": "2026-11-07T02:47:20+00:00",
+          "title": "Patterns in the Markov Numbers and Their Generalizations"
         }
       ],
       "arxiv": "2609.14149",
@@ -552,6 +594,8 @@
       "evidence_excerpt": "[DLN26] Nhat Minh Doan, Xiaobin Li, and V an Nguyen. McShane- Rivin norm balls and simple-length multiplici- ties. arXiv: 2605.14574, 2026.",
       "checked_utc": "2026-11-07T02:47:20+00:00",
       "doi": "10.48550/arxiv.2609.14149",
+      "evidence_title": "Patterns in the Markov Numbers and Their Generalizations",
+      "display_title": "Patterns in the Markov numbers and their generalizations",
       "venue": "arXiv:2609.14149.",
       "first_online": "2026-09-12",
       "first_online_source": "https://arxiv.org/abs/2609.14149v1",
@@ -563,7 +607,7 @@
     },
     {
       "target": "DLN",
-      "title": "Counting Markov Triples and Simple Geodesics",
+      "title": "Counting Markov triples and simple geodesics",
       "id": "2610.36069",
       "platform": "arxiv",
       "authors": "Morten S. Risager",
@@ -593,6 +637,14 @@
         {
           "source": "Semantic Scholar indexed reference edge",
           "url": "https://www.semanticscholar.org/paper/eb4b1f33d8cf7c08f8348372de6f539cea5dce1a"
+        },
+        {
+          "source": "Verified in arXiv PDF bibliography",
+          "url": "https://arxiv.org/abs/2610.36069",
+          "evidence_url": "https://arxiv.org/pdf/2610.36069",
+          "evidence_excerpt": "5. Harvey Cohn,Approach to Markoff’s Minimal Forms Through Modular Functions, Annals of Mathe- matics61(1955), no. 1, 1–12. MR0067935 6. Charles de la Vall´ ee Poussin,Sur la fonctionζ(s)de Riemann et le nombre des nombres premiers inf´ erieurs ` a une limite donn´ ee, M´ emoires de l’Acad´ emie royale de Belgique59(1899), no. 1, 1–74. 7. Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori, October 2026, arXiv:2605.14574v3.",
+          "checked_utc": "2026-11-07T02:47:21+00:00",
+          "title": "Counting Markov Triples and Simple Geodesics"
         }
       ],
       "arxiv": "2610.36069",
@@ -601,6 +653,8 @@
       "evidence_excerpt": "5. Harvey Cohn,Approach to Markoff’s Minimal Forms Through Modular Functions, Annals of Mathe- matics61(1955), no. 1, 1–12. MR0067935 6. Charles de la Vall´ ee Poussin,Sur la fonctionζ(s)de Riemann et le nombre des nombres premiers inf´ erieurs ` a une limite donn´ ee, M´ emoires de l’Acad´ emie royale de Belgique59(1899), no. 1, 1–74. 7. Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori, October 2026, arXiv:2605.14574v3.",
       "checked_utc": "2026-11-07T02:47:21+00:00",
       "doi": "10.48550/arxiv.2610.36069",
+      "evidence_title": "Counting Markov Triples and Simple Geodesics",
+      "display_title": "Counting Markov triples and simple geodesics",
       "venue": "arXiv:2610.36069.",
       "first_online": "2026-10-26",
       "first_online_source": "https://arxiv.org/abs/2610.36069v1",
@@ -986,6 +1040,15 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.48550/arxiv.2611.16078"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2611.16078",
+          "evidence_url": "https://arxiv.org/pdf/2611.16078",
+          "evidence_version": "2611.16078v1",
+          "evidence_excerpt": "[DLN26] Nhat Minh Doan, Xiaobin Li, and Van Nguyen. McShane-Rivin norm balls and simple-length multiplicities, 2026. 2, 3",
+          "checked_utc": "2026-12-18T06:45:17+00:00",
+          "title": "Simple Length Multiplicity on X(n)"
         }
       ],
       "venue": "arXiv:2611.16078.",
@@ -1040,6 +1103,15 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.5281/zenodo.22998821"
+        },
+        {
+          "source": "Verified in Zenodo PDF bibliography",
+          "url": "https://zenodo.org/records/22998822",
+          "evidence_url": "https://zenodo.org/api/records/22998822/files/Density%20of%20Triple%20Coincidences%20in%20the%20Simple%20Length%20Spectrum%20of%20One-holed%20Tori%20--%20Tan-Zhang.pdf/content",
+          "evidence_version": "v1",
+          "evidence_excerpt": "[3] N. M. Doan, X. Li, and V . Nguyen, McShane–Rivin norm balls and simple-length multi- plicities. 2026, arXiv:2605.14574",
+          "checked_utc": "2026-11-07T03:46:45+00:00",
+          "title": "Density of Triple Coincidences in the Simple Length Spectrum of One-holed Tori"
         }
       ],
       "abstract": "For every fixed boundary length, including a cusp, one-holed tori with three distinct simple geodesics of equal length form a dense but meager set. Such coincidences occur with arbitrarily large common length in each open set. The construction uses twisting, three Farey directions, and a locally nondegenerate map of length ratios.",
@@ -1076,14 +1148,26 @@
         },
         {
           "source": "Manually inspected bibliography (2026-11-07)"
+        },
+        {
+          "source": "Verified in HexagonMath PDF bibliography",
+          "url": "https://hexagonmath.org/2610.00281v2",
+          "evidence_url": "https://hexagonmath.org/pdf/2610.00281v2",
+          "evidence_excerpt": "[DLN26] Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori (2026). arXiv:2605.14574v3.",
+          "checked_utc": "2026-11-07T03:35:48+00:00",
+          "title": "Almost all Markoff numbers are unique."
         }
       ],
-      "venue": "HexagonMath, hexagon:2610.00281.",
+      "evidence_title": "Almost all Markoff numbers are unique.",
+      "display_title": "Almost all Markoff numbers are unique.",
+      "current_version_url": "https://hexagonmath.org/2610.00281v2",
+      "venue": "hexagon:2610.00281v2.",
       "first_online": "2026-10-16",
       "first_online_source": "https://hexagonmath.org/2610.00281v1",
       "abstract": "The paper establishes Frobenius uniqueness for a density-one subset of Markoff numbers. Equal-length simple geodesics are studied through the stable norm on the modular torus. Boundary estimates lead to equations involving rational linear maps, and a zero-one result for 3-adic dynamics excludes a positive density of nonsymmetric coincidences.",
       "abstract_kind": "summary",
-      "abstract_source": "https://hexagonmath.org/2610.00281",
+      "abstract_source": "https://hexagonmath.org/2610.00281v2",
+      "abstract_version": "HexagonMath v2",
       "independence": "independent",
       "self_citation": false
     },
@@ -1115,8 +1199,20 @@
         },
         {
           "source": "Manually inspected bibliography (2026-11-07)"
+        },
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2610.00298v1",
+          "evidence_url": "https://hexagonmath.org/2610.00298v1",
+          "evidence_version": "2610.00298v1",
+          "evidence_excerpt": "N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3) (2026). arXiv",
+          "checked_utc": "2026-11-07T03:31:39+00:00",
+          "title": "Almost all simple lengths are unique up to isometry"
         }
       ],
+      "evidence_title": "Almost all simple lengths are unique up to isometry",
+      "display_title": "Almost all simple lengths are unique up to isometry",
+      "current_version_url": "https://hexagonmath.org/2610.00298v1",
       "venue": "hexagon:2610.00298v1.",
       "abstract": "For every fixed hyperbolic torus with one cusp or one geodesic\nboundary, we prove that, among simple curves of length at most $L$,\nthe number of isometry orbits and the number of distinct lengths\ndiffer by $o(L^2)$. Thus almost every complete length level is a single isometry orbit\nof at most six curves, and multiplicity converges in mean to the\ngeneric orbit size. The modular specialization is exactly Chen's\ndensity theorem for Markoff uniqueness. We also prove the full Schmutz--Schaller bound for every punctured\ntorus having a simple trace that is not an algebraic integer,\nincluding any transcendental trace, and for dense families with\nintegral traces. More strongly, every rational length class on\nthese surfaces contains at most two curves. Transcendental twists\ngive multiplicity one, while symmetric families with geodesic\nboundary attain the sharp bounds four and six.\nThe density proof extends\nChen's method using the stable-norm estimates of Doan-Li-Nguyen.",
       "abstract_kind": "original",
@@ -1177,48 +1273,80 @@
         },
         {
           "source": "Manually inspected bibliography (2026-11-07)"
+        },
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2611.00023v2",
+          "evidence_url": "https://hexagonmath.org/2611.00023v2",
+          "evidence_excerpt": "N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3) (2026). arXiv",
+          "checked_utc": "2026-11-19T08:56:31+00:00",
+          "title": "PARAMETER MONOTONICITY FOR GENERALIZED k-MARKOV NUMBERS"
         }
       ],
+      "evidence_title": "PARAMETER MONOTONICITY FOR GENERALIZED k-MARKOV NUMBERS",
       "display_title": "Parameter monotonicity for generalized k-Markov numbers",
-      "venue": "HexagonMath, hexagon:2611.00023.",
+      "current_version_url": "https://hexagonmath.org/2611.00023v2",
+      "venue": "hexagon:2611.00023v2.",
       "first_online": "2026-11-03",
       "first_online_source": "https://hexagonmath.org/2611.00023v1",
       "abstract": "For generalized k-Markov numbers, the paper rules out the proposed reversal of order as the parameter changes. This gives a negative answer to Question 35 of Banaian and Huang.",
       "abstract_kind": "summary",
-      "abstract_source": "https://hexagonmath.org/2611.00023",
+      "abstract_source": "https://hexagonmath.org/2611.00023v2",
+      "abstract_version": "HexagonMath v2",
       "independence": "independent",
       "self_citation": false
     },
     {
       "target": "DLN",
-      "title": "A uniform bound for Markoff multiplicity under the $abc$ conjecture",
+      "title": "Uniqueness of Markoff numbers",
       "authors": "Nhat Minh Doan",
       "platform": "hexagon",
       "id": "2612.00839",
       "verified": true,
-      "source": "Verified in HexagonMath HTML bibliography",
-      "url": "https://hexagonmath.org/2612.00839v1",
-      "evidence_url": "https://hexagonmath.org/2612.00839v1",
-      "evidence_excerpt": "Nhat Minh Doan, Xiaobin Li and Van Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3), 2026. arXiv",
-      "checked_utc": "2026-12-10T12:33:15+00:00",
+      "source": "Verified in current HexagonMath v5 HTML bibliography",
+      "url": "https://hexagonmath.org/2612.00839v5",
+      "evidence_url": "https://hexagonmath.org/2612.00839v5",
+      "evidence_version": "2612.00839v5",
+      "evidence_excerpt": "N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, preprint, arXiv:2605.14574v3, 9 October 2026.",
+      "checked_utc": "2026-12-18T06:59:47+00:00",
       "work_id": "hexagon:2612.00839",
       "identifiers": [
         "hexagon:2612.00839"
       ],
       "evidence": [
         {
+          "source": "Verified in current HexagonMath v5 HTML bibliography",
+          "url": "https://hexagonmath.org/2612.00839v5",
+          "evidence_url": "https://hexagonmath.org/2612.00839v5",
+          "evidence_version": "2612.00839v5",
+          "evidence_excerpt": "N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, preprint, arXiv:2605.14574v3, 9 October 2026.",
+          "checked_utc": "2026-12-18T06:59:47+00:00",
+          "title": "Uniqueness of Markoff numbers"
+        },
+        {
           "source": "Verified in HexagonMath HTML bibliography",
           "url": "https://hexagonmath.org/2612.00839v1",
           "evidence_url": "https://hexagonmath.org/2612.00839v1",
           "evidence_excerpt": "Nhat Minh Doan, Xiaobin Li and Van Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3), 2026. arXiv",
           "checked_utc": "2026-12-10T12:33:15+00:00"
+        },
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2612.00839v1",
+          "evidence_url": "https://hexagonmath.org/2612.00839v1",
+          "evidence_excerpt": "Nhat Minh Doan, Xiaobin Li and Van Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3), 2026. arXiv",
+          "checked_utc": "2026-12-10T12:33:15+00:00",
+          "title": "A uniform bound for Markoff multiplicity under the $abc$ conjecture"
         }
       ],
+      "evidence_title": "Uniqueness of Markoff numbers",
+      "display_title": "Uniqueness of Markoff numbers",
+      "current_version_url": "https://hexagonmath.org/2612.00839v5",
       "year": 2026,
       "venue": "hexagon:2612.00839v5.",
       "first_online": "2026-12-08",
-      "first_online_source": "https://hexagonmath.org/2612.00839v2",
-      "first_online_note": "First posted 8 December 2026; open Hexagon version 2.",
+      "first_online_source": "https://hexagonmath.org/2612.00839v1",
+      "first_online_note": "First public posting 8 December 2026; version 5 posted 15 December 2026.",
       "abstract": "We prove that every sufficiently large Markoff number occurs as the maximum of a unique sorted Markoff triple, using the recent explicit height theorems of Alpöge and collaborators. We give an explicit bound for the possible exceptions. The argument combines the geometry of the Markoff tree, estimates for traces of matrix products, and height inequalities for rational points.",
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2612.00839v5",
@@ -1256,8 +1384,19 @@
           "evidence_url": "https://polyhedra.dimensionreducers.ai/references",
           "evidence_excerpt": "[113] N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, preprint, version 3, 9 October 2026. arXiv:2605.14574v3.",
           "checked_utc": "2026-11-25"
+        },
+        {
+          "source": "Verified in the author's monograph bibliography and Section 30.8",
+          "url": "https://polyhedra.dimensionreducers.ai/",
+          "evidence_url": "https://polyhedra.dimensionreducers.ai/references",
+          "evidence_version": "Web working edition, manuscript dated 30 October 2026, checked 25 November 2026",
+          "evidence_excerpt": "[113] N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, preprint, version 3, 9 October 2026. arXiv:2605.14574v3.",
+          "checked_utc": "2026-11-25",
+          "title": "Polyhedra, Moduli, and Quantum Geometry: Variational principles, spectral methods, and computation"
         }
       ],
+      "evidence_title": "Polyhedra, Moduli, and Quantum Geometry: Variational principles, spectral methods, and computation",
+      "display_title": "Polyhedra, Moduli, and Quantum Geometry: Variational principles, spectral methods, and computation",
       "first_online": "2026-11-06",
       "first_online_source": "https://x.noodl3.net/igriv",
       "first_online_note": "Public availability confirmed by the author's 6 November 2026 announcement linking the free digital text. The manuscript is dated 30 October 2026; its initial online posting date is not established.",
@@ -1306,18 +1445,28 @@
           "evidence_url": "https://hexagonmath.org/2611.00216v1",
           "evidence_excerpt": "N. M. Doan, Almost all simple lengths are unique up to isometry , preprint (2026), Hexagon:2610.00298v1 (https://hexagonmath.org/2610.00298v1). hexagon",
           "checked_utc": "2026-11-10T08:30:44+00:00"
+        },
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2611.00216v3",
+          "evidence_url": "https://hexagonmath.org/2611.00216v3",
+          "evidence_excerpt": "N. M. Doan, Almost all simple lengths are unique up to isometry , preprint (2026), Hexagon:2610.00298v1 (https://hexagonmath.org/2610.00298v1). hexagon",
+          "checked_utc": "2026-12-01T17:33:10+00:00",
+          "title": "Almost all k-Markov numbers are unique"
         }
       ],
-      "year": 2026,
+      "evidence_title": "Almost all k-Markov numbers are unique",
       "display_title": "Almost all k-Markov numbers are unique",
-      "venue": "HexagonMath, hexagon:2611.00216v1.",
+      "current_version_url": "https://hexagonmath.org/2611.00216v3",
+      "year": 2026,
+      "venue": "hexagon:2611.00216v3.",
       "first_online": "2026-11-10",
       "first_online_source": "https://hexagonmath.org/2611.00216v1",
       "first_online_note": "HexagonMath public posting of version 1, distinct from the initial deposit on 8 November 2026.",
       "abstract": "Fix a nonnegative integer $k$. Among positive integer solutions of the generalized Markov equation with largest coordinate at most $X$, the proportion determined by that coordinate up to permutation tends to one as $X$ grows. The equation is $$x^2+y^2+z^2+k(xy+xz+yz)=3(k+1)xyz.$$",
       "abstract_kind": "summary",
-      "abstract_source": "https://hexagonmath.org/2611.00216v1",
-      "abstract_version": "HexagonMath v1",
+      "abstract_source": "https://hexagonmath.org/2611.00216v3",
+      "abstract_version": "HexagonMath v3",
       "abstract_checked_utc": "2026-11-10",
       "independence": "independent",
       "self_citation": false
@@ -1344,6 +1493,11 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.1112/blms.13080"
+        },
+        {
+          "source": "OpenAlex full-text search match; bibliography not yet checked",
+          "url": "https://doi.org/10.1112/blms.13080",
+          "title": "Issue Information"
         }
       ],
       "venue": "Bulletin of the London Mathematical Society 57 (7) (2025), Article blms.13080.",
@@ -1807,8 +1961,19 @@
           "evidence_url": "https://api.crossref.org/works/10.1016/j.aim.2025.110162",
           "evidence_excerpt": "N.M. Doan, K. Le, Some arithmetic aspects of ortho-integral surfaces, in preparation.",
           "checked_utc": "2026-11-07T03:31:07+00:00"
+        },
+        {
+          "source": "Verified in publisher-deposited Crossref bibliography",
+          "url": "https://doi.org/10.1016/j.aim.2025.110162",
+          "evidence_url": "https://api.crossref.org/works/10.1016/j.aim.2025.110162",
+          "evidence_excerpt": "N.M. Doan, K. Le, Some arithmetic aspects of ortho-integral surfaces, in preparation.",
+          "checked_utc": "2026-12-18T06:44:56+00:00",
+          "title": "Ortho-integral surfaces"
         }
       ],
+      "evidence_title": "Ortho-integral surfaces",
+      "display_title": "Ortho-integral surfaces",
+      "current_version_url": "https://doi.org/10.1016/j.aim.2025.110162",
       "independence": "overlap",
       "self_citation": true
     },
@@ -1842,17 +2007,28 @@
           "evidence_url": "https://hexagonmath.org/pdf/2611.00976v1",
           "evidence_excerpt": "[DL] Nhat Minh Doan and Khanh Le, Some arithmetic aspects of ortho-integral surfaces, arXiv:2504.09403.",
           "checked_utc": "2026-11-26T13:43:30+00:00"
+        },
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2611.00976v1",
+          "evidence_url": "https://hexagonmath.org/2611.00976v1",
+          "evidence_excerpt": "Nhat Minh Doan and Khanh Le, Some arithmetic aspects of ortho-integral surfaces , arXiv:2504.09403. arXiv",
+          "checked_utc": "2026-11-28T09:01:08+00:00",
+          "title": "Leopard spots, CM points, and class numbers"
         }
       ],
+      "evidence_title": "Leopard spots, CM points, and class numbers",
+      "display_title": "Leopard spots, CM points, and class numbers",
+      "current_version_url": "https://hexagonmath.org/2611.00976v1",
       "year": 2026,
-      "venue": "Hexagon:2611.00976v1.",
+      "venue": "hexagon:2611.00976v1.",
       "first_online": "2026-11-24",
       "first_online_source": "https://hexagonmath.org/2611.00976v1",
       "first_online_note": "Initial Hexagon posting, version 1, dated 24 November 2026.",
       "abstract": "Basmajian's identity writes the area of the totally geodesic boundary of a hyperbolic manifold as a sum over its orthogeodesics. Behind it is a tiling of the boundary, up to measure zero, by round disks, one for each orthogeodesic. We study this tiling in arithmetic examples. Cut the Bianchi orbifold $\\mathbb{H}^3/\\mathrm{PSL}(2,O_k)$ open along its totally geodesic modular surface. We show that the disks are centred at CM points of the modular surface. More generally, consider all orthogeodesics leaving one side of the surface and returning to it, now allowed to cross it. For $n$ satisfying a congruence condition, the number of them with $\\cosh$-length $n$ is the Hurwitz class number $H(4(n^2-1)/|D_k|)$. Combined with the counting of common perpendiculars, this gives, for $k\\ne\\mathbb{Q}(i)$, $\\sum_{1<n\\le Y}H(4(n^2-1)/|D_k|)\\sim\\frac{2\\pi}{3}Y^2/(|D_k|^{3/2}L(2,\\chi_{D_k}))$, the sum running over the admissible $n$. This is a three-dimensional analogue of $\\sum_{q\\le Q}\\varphi(q)\\sim 3Q^2/\\pi^2$, which expresses Euler's $\\zeta(2)=\\pi^2/6$. We also explain, heuristically, how Basmajian's identity for the modular orbifold, opened up into an orbifold with geodesic boundary, already contains Euler's identity.",
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2611.00976v1",
-      "abstract_version": "v1",
+      "abstract_version": "HexagonMath v1",
       "abstract_license": "https://creativecommons.org/licenses/by/4.0/",
       "abstract_checked_utc": "2026-11-26T13:43:30+00:00",
       "independence": "independent",
@@ -2329,8 +2505,18 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.1112/blms.70088"
+        },
+        {
+          "source": "Verified in publisher-deposited Crossref bibliography",
+          "url": "https://doi.org/10.1112/blms.70088",
+          "evidence_url": "https://api.crossref.org/works/10.1112/blms.70088",
+          "evidence_excerpt": "10.1017/S0017089522000404",
+          "checked_utc": "2026-12-18T06:44:56+00:00",
+          "title": "Self-intersections of arcs on a pair of pants"
         }
       ],
+      "evidence_title": "Self-intersections of arcs on a pair of pants",
+      "current_version_url": "https://doi.org/10.1112/blms.70088",
       "independence": "overlap",
       "self_citation": true
     },
@@ -2358,38 +2544,13 @@
         {
           "source": "Google Scholar citing-results screenshot supplied by the author on 7 November 2026",
           "url": "https://orbilu.uni.lu/handle/10993/50710",
-          "checked_utc": "2026-11-07"
+          "checked_utc": "2026-11-07",
+          "title": "Quantifying some properties of curves and arcs on hyperbolic surfaces"
         }
       ],
       "abstract": "The thesis studies quantitative density of geodesics and orthogeodesics, the length-dependent terms in the Luo–Tan identity and their counting applications, and a tree structure on orthogeodesics. Applications include counting pairs of pants, recursive dilogarithm formulas, and a combinatorial proof of Basmajian’s identity.",
       "abstract_kind": "summary",
       "abstract_source": "https://orbilu.uni.lu/handle/10993/50710",
-      "independence": "overlap",
-      "self_citation": true
-    },
-    {
-      "target": "markoff-abc",
-      "title": "A conditional proof of Markoff uniqueness",
-      "authors": "Nhat Minh Doan",
-      "doi": "",
-      "arxiv": "",
-      "pdf_url": "https://hexagonmath.org/pdf/2612.00839",
-      "platform": "openalex",
-      "id": "W7249096924",
-      "url": "https://openalex.org/W7249096924",
-      "source": "OpenAlex full-text search match; bibliography not yet checked",
-      "candidate_type": "fulltext_search",
-      "verified": false,
-      "work_id": "openalex:W7249096924",
-      "identifiers": [
-        "openalex:W7249096924"
-      ],
-      "evidence": [
-        {
-          "source": "OpenAlex full-text search match; bibliography not yet checked",
-          "url": "https://openalex.org/W7249096924"
-        }
-      ],
       "independence": "overlap",
       "self_citation": true
     },
@@ -3276,8 +3437,20 @@
         {
           "source": "OpenAlex indexed reference edge",
           "url": "https://doi.org/10.1090/tran/9657"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2504.09403",
+          "evidence_url": "https://arxiv.org/pdf/2504.09403",
+          "evidence_version": "2504.09403v2",
+          "evidence_excerpt": "[Doa25] Nhat Minh Doan. Ortho-integral surfaces.Advances in Mathematics, 466:110162, 2025.",
+          "checked_utc": "2026-12-18T06:45:02+00:00",
+          "title": "Some arithmetic aspects of ortho-integral surfaces"
         }
       ],
+      "evidence_title": "Some arithmetic aspects of ortho-integral surfaces",
+      "display_title": "Some arithmetic aspects of ortho-integral surfaces",
+      "current_version_url": "https://doi.org/10.1090/tran/9657",
       "independence": "overlap",
       "self_citation": true
     },
@@ -4172,8 +4345,19 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.1112/blms.70088"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2407.17750",
+          "evidence_url": "https://arxiv.org/pdf/2407.17750",
+          "evidence_version": "2407.17750v1",
+          "evidence_excerpt": "[20] Nhat Minh Doan. Ortho-integral surfaces.arXiv preprint arXiv:2112.10694, 2021. 16 NHAT MINH DOAN, HANH VO",
+          "checked_utc": "2026-12-18T06:45:02+00:00",
+          "title": "Self-intersections of arcs on a pair of pants"
         }
       ],
+      "evidence_title": "Self-intersections of arcs on a pair of pants",
+      "current_version_url": "https://doi.org/10.1112/blms.70088",
       "independence": "overlap",
       "self_citation": true
     },
@@ -4647,8 +4831,20 @@
         {
           "source": "OpenAlex indexed reference edge",
           "url": "https://doi.org/10.48550/arxiv.2601.03876"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2601.03876",
+          "evidence_url": "https://arxiv.org/pdf/2601.03876",
+          "evidence_version": "2601.03876v1",
+          "evidence_excerpt": "[Doa25] Nhat Minh Doan. Ortho-integral surfaces.Advances in Mathematics, 466:110162, 2025.",
+          "checked_utc": "2026-12-18T06:45:00+00:00",
+          "title": "Graded Bridgeman dilogarithm identities on hyperbolic surfaces"
         }
       ],
+      "evidence_title": "Graded Bridgeman dilogarithm identities on hyperbolic surfaces",
+      "display_title": "Graded Bridgeman dilogarithm identities on hyperbolic surfaces",
+      "current_version_url": "https://arxiv.org/abs/2601.03876",
       "independence": "overlap",
       "self_citation": true
     },
@@ -5535,8 +5731,20 @@
         {
           "source": "OpenAlex indexed reference edge",
           "url": "https://doi.org/10.1090/tran/9657"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2504.09403",
+          "evidence_url": "https://arxiv.org/pdf/2504.09403",
+          "evidence_version": "2504.09403v2",
+          "evidence_excerpt": "[DPT23] Nhat Minh Doan, Hugo Parlier, and Ser Peow Tan. Measuring pants.Transactions of the American Math- ematical Society, 376(08):5281–5306, 2023.",
+          "checked_utc": "2026-12-18T06:45:02+00:00",
+          "title": "Some arithmetic aspects of ortho-integral surfaces"
         }
       ],
+      "evidence_title": "Some arithmetic aspects of ortho-integral surfaces",
+      "display_title": "Some arithmetic aspects of ortho-integral surfaces",
+      "current_version_url": "https://doi.org/10.1090/tran/9657",
       "independence": "overlap",
       "self_citation": true
     },
@@ -6010,8 +6218,20 @@
         {
           "source": "OpenAlex indexed reference edge",
           "url": "https://doi.org/10.48550/arxiv.2601.03876"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2601.03876",
+          "evidence_url": "https://arxiv.org/pdf/2601.03876",
+          "evidence_version": "2601.03876v1",
+          "evidence_excerpt": "[DPT23] Nhat Minh Doan, Hugo Parlier, and Ser Peow Tan. Measuring pants.Transactions of the American Mathematical Society, 376(08):5281–5306, 2023.",
+          "checked_utc": "2026-12-18T06:45:00+00:00",
+          "title": "Graded Bridgeman dilogarithm identities on hyperbolic surfaces"
         }
       ],
+      "evidence_title": "Graded Bridgeman dilogarithm identities on hyperbolic surfaces",
+      "display_title": "Graded Bridgeman dilogarithm identities on hyperbolic surfaces",
+      "current_version_url": "https://arxiv.org/abs/2601.03876",
       "independence": "overlap",
       "self_citation": true
     },
@@ -6465,8 +6685,19 @@
         {
           "source": "OpenAlex indexed reference edge",
           "url": "https://doi.org/10.48550/arxiv.2608.20143"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2608.20143",
+          "evidence_url": "https://arxiv.org/pdf/2608.20143",
+          "evidence_version": "2608.20143v1",
+          "evidence_excerpt": "[14] N. M. Doan, H. Parlier and S. P . Tan,Measuring pants, Trans. Amer. Math. Soc. 376(2023), no. 8, 5281–5306.",
+          "checked_utc": "2026-12-18T06:45:12+00:00",
+          "title": "The entropy spectrum of hyperbolic surfaces"
         }
       ],
+      "evidence_title": "The entropy spectrum of hyperbolic surfaces",
+      "display_title": "The entropy spectrum of hyperbolic surfaces",
       "venue": "arXiv:2608.20143.",
       "first_online": "2026-08-20",
       "first_online_source": "https://arxiv.org/abs/2608.20143v1",
@@ -6500,7 +6731,8 @@
         {
           "source": "Google Scholar citing-results screenshot supplied by the author on 7 November 2026",
           "url": "https://orbilu.uni.lu/handle/10993/50710",
-          "checked_utc": "2026-11-07"
+          "checked_utc": "2026-11-07",
+          "title": "Quantifying some properties of curves and arcs on hyperbolic surfaces"
         }
       ],
       "abstract": "The thesis studies quantitative density of geodesics and orthogeodesics, the length-dependent terms in the Luo–Tan identity and their counting applications, and a tree structure on orthogeodesics. Applications include counting pairs of pants, recursive dilogarithm formulas, and a combinatorial proof of Basmajian’s identity.",
@@ -6944,8 +7176,18 @@
           "evidence_url": "https://utoronto.scholaris.ca/server/api/core/bitstreams/3d8d6773-46d4-4673-b0f1-779175233016/content",
           "evidence_excerpt": "[12] N. Doan, H. Parlier, and S. Tan.Measuring pants. arXiv:2002.02738, (2020).",
           "checked_utc": "2026-11-07T03:54:26+00:00"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://utoronto.scholaris.ca/items/a709f272-8f01-42ef-8d59-a84c9426cb07",
+          "evidence_url": "https://utoronto.scholaris.ca/server/api/core/bitstreams/3d8d6773-46d4-4673-b0f1-779175233016/content",
+          "evidence_excerpt": "[12] N. Doan, H. Parlier, and S. Tan.Measuring pants. arXiv:2002.02738, (2020).",
+          "checked_utc": "2026-12-18T06:45:16+00:00",
+          "title": "On the Geometry of the Thurston Metric on Teichmüller Spaces: Geodesics that Disobey an Analogue of Masur’s Criterion"
         }
       ],
+      "evidence_title": "On the Geometry of the Thurston Metric on Teichmüller Spaces: Geodesics that Disobey an Analogue of Masur’s Criterion",
+      "display_title": "On the Geometry of the Thurston Metric on Teichmüller Spaces: Geodesics that Disobey an Analogue of Masur’s Criterion",
       "abstract": "This thesis constructs a Thurston geodesic that stays in the thick part while approaching a filling, minimal lamination that is not uniquely ergodic. The construction on the sphere with seven punctures uses bounded annular projections and supplies a counterexample to a Thurston-metric analogue of Masur’s criterion.",
       "abstract_kind": "summary",
       "abstract_source": "https://utoronto.scholaris.ca/items/a709f272-8f01-42ef-8d59-a84c9426cb07",
@@ -7405,8 +7647,19 @@
           "evidence_url": "https://arxiv.org/pdf/2601.01324v1",
           "evidence_excerpt": "[DKLT] N.M. Doan, S. Kim, M.L. Lang and S.P. Tan, Optimal special polygons for the congruence subgroups Γ0(p) and Γ0(pq), The Journal of Geometric Analysis 35, Article 216 (2025).",
           "checked_utc": "2026-11-07T03:04:49+00:00"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2601.01324",
+          "evidence_url": "https://arxiv.org/pdf/2601.01324",
+          "evidence_version": "2601.01324v1",
+          "evidence_excerpt": "[DKLT] N.M. Doan, S. Kim, M.L. Lang and S.P. Tan,Optimal special polygons for the congruence subgroupsΓ 0(p) andΓ 0(pq), The Journal of Geometric Analysis 35, Article 216 (2025).",
+          "checked_utc": "2026-12-18T06:45:01+00:00",
+          "title": "Optimal Farey sequence for the congruence subgroup Gamma_0(2^n)"
         }
       ],
+      "evidence_title": "Optimal Farey sequence for the congruence subgroup Gamma_0(2^n)",
+      "current_version_url": "https://arxiv.org/abs/2601.01324",
       "independence": "overlap",
       "self_citation": true
     },
@@ -7449,11 +7702,21 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.1017/fms.2023.85"
+        },
+        {
+          "source": "Verified in arXiv PDF bibliography",
+          "url": "https://arxiv.org/abs/2203.06446",
+          "evidence_url": "https://arxiv.org/pdf/2203.06446",
+          "evidence_excerpt": "[DKLP22] Nhat Minh Doan, Sang-hyun Kim, Mong Lung Lang, and S er Peow Tan. Optimal independent gener- ating system for the congruence subgroups Γ 0(p). arXiv e-prints , page arXiv:2209.13937, September 2022.",
+          "checked_utc": "2026-11-07T02:47:22+00:00",
+          "title": "Concentration of closed geodesics in the homology of modular curves"
         }
       ],
       "evidence_url": "https://arxiv.org/pdf/2203.06446",
       "evidence_excerpt": "[DKLP22] Nhat Minh Doan, Sang-hyun Kim, Mong Lung Lang, and S er Peow Tan. Optimal independent gener- ating system for the congruence subgroups Γ 0(p). arXiv e-prints , page arXiv:2209.13937, September 2022.",
       "checked_utc": "2026-11-07T02:47:22+00:00",
+      "evidence_title": "Concentration of closed geodesics in the homology of modular curves",
+      "display_title": "Concentration of closed geodesics in the homology of modular curves",
       "venue": "Forum of Mathematics, Sigma 11 (2023), Article e91.",
       "first_online": "2022-03-12",
       "first_online_source": "https://arxiv.org/abs/2203.06446v1",
@@ -7913,8 +8176,18 @@
         {
           "source": "OpenAlex indexed reference edge",
           "url": "https://doi.org/10.4171/cmh/621"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2305.18625",
+          "evidence_url": "https://arxiv.org/pdf/2305.18625",
+          "evidence_version": "2305.18625v3",
+          "evidence_excerpt": "[DKLP22] Nhat Minh Doan, Sang-hyun Kim, Mong Lung Lang, and Ser Peow Tan. Optimal independent gener- ating system for the congruence subgroupsΓ0(p).arXiv e-prints, page arXiv:2209.13937, September 2022.",
+          "checked_utc": "2026-12-18T06:45:11+00:00",
+          "title": "Equidistribution of $q$-orbits of closed geodesics"
         }
       ],
+      "evidence_title": "Equidistribution of $q$-orbits of closed geodesics",
       "display_title": "Equidistribution of q-orbits of closed geodesics",
       "venue": "Commentarii Mathematici Helvetici 101 (4) (2026), 685-753.",
       "first_online": "2023-05-29",
@@ -8372,8 +8645,18 @@
         {
           "source": "OpenAlex full-text search match; bibliography not yet checked",
           "url": "https://doi.org/10.4171/jems/1691"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://doi.org/10.4171/jems/1691",
+          "evidence_url": "https://ems.press/content/serial-article-files/54050",
+          "evidence_excerpt": "[15] Doan, N. M., Kim, S.-h., Lang, M. L., Tan, S. P.: Optimal special polygons for the congruence subgroups0.p/and 0.pq/. J. Geom. Anal.35, article no. 216 (2025) MR 4917150 P. Humphries, A. C. Nordentoft 5190",
+          "checked_utc": "2026-12-18T06:45:15+00:00",
+          "title": "Sparse equidistribution of geometric invariants of real quadratic fields"
         }
       ],
+      "evidence_title": "Sparse equidistribution of geometric invariants of real quadratic fields",
+      "display_title": "Sparse equidistribution of geometric invariants of real quadratic fields",
       "venue": "Journal of the European Mathematical Society 28 (12) (2026), 5113-5192.",
       "first_online": "2022-11-10",
       "first_online_source": "https://arxiv.org/abs/2211.05890v1",
@@ -8836,8 +9119,18 @@
         {
           "source": "OpenAlex indexed reference edge",
           "url": "https://doi.org/10.48550/arxiv.2406.14538"
+        },
+        {
+          "source": "Verified by direct bibliography inspection",
+          "url": "https://arxiv.org/abs/2406.14538",
+          "evidence_url": "https://arxiv.org/pdf/2406.14538",
+          "evidence_version": "2406.14538v1",
+          "evidence_excerpt": "[6] Nhat Minh Doan, Sang hyun Kim, Mong Lung Lang, and Ser Peow Tan, Optimal in- dependent generating system for the congruence subgroups γ0(p) and γ0(p2), 2023. arXiv:2209.13937.",
+          "checked_utc": "2026-12-18T06:45:13+00:00",
+          "title": "On the Burau representation of $B_3$ modulo $p$"
         }
       ],
+      "evidence_title": "On the Burau representation of $B_3$ modulo $p$",
       "display_title": "On the Burau representation of B₃ modulo p",
       "venue": "arXiv:2406.14538.",
       "first_online": "2024-06-20",

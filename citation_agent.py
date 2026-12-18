@@ -12,7 +12,7 @@ from pathlib import Path
 from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from urllib.parse import quote, urlsplit
-from citation_identity import clean, work_key, canonicalize as merged
+from citation_identity import clean, work_key, same_as_target, canonicalize as merged
 
 import requests
 from bs4 import BeautifulSoup

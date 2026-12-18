@@ -12,8 +12,8 @@
     "venue": "hexagon:2612.00839v5.",
     "bibliography_source": "https://hexagonmath.org/2612.00839v5",
     "first_online": "2026-12-08",
-    "first_online_source": "https://hexagonmath.org/2612.00839v2",
-    "first_online_note": "First posted 8 December 2026; open Hexagon version 2.",
+    "first_online_source": "https://hexagonmath.org/2612.00839v1",
+    "first_online_note": "First public posting 8 December 2026; version 5 posted 15 December 2026.",
     "abstract": "We prove that every sufficiently large Markoff number occurs as the maximum of a unique sorted Markoff triple, using the recent explicit height theorems of Alpöge and collaborators. We give an explicit bound for the possible exceptions. The argument combines the geometry of the Markoff tree, estimates for traces of matrix products, and height inequalities for rational points.",
     "abstract_kind": "original",
     "abstract_source": "https://hexagonmath.org/2612.00839v5",
@@ -88,7 +88,7 @@
     "section": "other",
     "display_number": 1,
     "venue": "hexagon:2610.00298v1.",
-    "bibliography_source": "https://sites.google.com/view/dnminh/homepage",
+    "bibliography_source": "https://hexagonmath.org/2610.00298v1",
     "first_online": "2026-10-17",
     "first_online_source": "https://hexagonmath.org/2610.00298v1",
     "first_online_note": "Publication of HexagonMath version 1.",
@@ -96,7 +96,8 @@
     "abstract_kind": "original",
     "abstract_source": "https://hexagonmath.org/2610.00298v1",
     "abstract_version": "HexagonMath v1",
-    "abstract_checked_utc": "2026-11-07"
+    "abstract_checked_utc": "2026-11-07",
+    "current_version_url": "https://hexagonmath.org/2610.00298v1"
   },
   {
     "id": "density",

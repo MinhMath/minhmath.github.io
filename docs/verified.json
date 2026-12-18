@@ -8169,5 +8169,19 @@
         "url": "https://doi.org/10.48550/arxiv.2406.14538"
       }
     ]
+  },
+  {
+    "target": "DLN",
+    "title": "Uniqueness of Markoff numbers",
+    "authors": "Nhat Minh Doan",
+    "platform": "hexagon",
+    "id": "2612.00839",
+    "verified": true,
+    "source": "Verified in current HexagonMath v5 HTML bibliography",
+    "url": "https://hexagonmath.org/2612.00839v5",
+    "evidence_url": "https://hexagonmath.org/2612.00839v5",
+    "evidence_version": "2612.00839v5",
+    "evidence_excerpt": "N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, preprint, arXiv:2605.14574v3, 9 October 2026.",
+    "checked_utc": "2026-12-18T06:59:47+00:00"
   }
 ]

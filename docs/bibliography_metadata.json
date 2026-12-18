@@ -1,6 +1,6 @@
 [
   {
-    "title": "Counting Markov Triples and Simple Geodesics",
+    "title": "Counting Markov triples and simple geodesics",
     "arxiv": "2610.36069",
     "platform": "arxiv",
     "id": "2610.36069",
@@ -13,7 +13,7 @@
     "metadata_source": "https://arxiv.org/abs/2610.36069"
   },
   {
-    "title": "Patterns in the Markov Numbers and Their Generalizations",
+    "title": "Patterns in the Markov numbers and their generalizations",
     "arxiv": "2609.14149",
     "doi": "10.48550/arxiv.2609.14149",
     "platform": "arxiv",
@@ -158,13 +158,14 @@
     "platform": "hexagon",
     "id": "2610.00298",
     "authors": "Nhat Minh Doan",
-    "venue": "HexagonMath, hexagon:2610.00298.",
+    "venue": "hexagon:2610.00298v1.",
     "metadata_source": "https://hexagonmath.org/2610.00298v1",
     "abstract": "For every fixed hyperbolic torus with one cusp or one geodesic\nboundary, we prove that, among simple curves of length at most $L$,\nthe number of isometry orbits and the number of distinct lengths\ndiffer by $o(L^2)$. Thus almost every complete length level is a single isometry orbit\nof at most six curves, and multiplicity converges in mean to the\ngeneric orbit size. The modular specialization is exactly Chen's\ndensity theorem for Markoff uniqueness. We also prove the full Schmutz--Schaller bound for every punctured\ntorus having a simple trace that is not an algebraic integer,\nincluding any transcendental trace, and for dense families with\nintegral traces. More strongly, every rational length class on\nthese surfaces contains at most two curves. Transcendental twists\ngive multiplicity one, while symmetric families with geodesic\nboundary attain the sharp bounds four and six.\nThe density proof extends\nChen's method using the stable-norm estimates of Doan-Li-Nguyen.",
     "abstract_kind": "original",
     "abstract_source": "https://hexagonmath.org/2610.00298v1",
     "abstract_version": "HexagonMath v1",
-    "abstract_checked_utc": "2026-11-07"
+    "abstract_checked_utc": "2026-11-07",
+    "current_version_url": "https://hexagonmath.org/2610.00298v1"
   },
   {
     "title": "The torus with asymptotically the fewest simple closed geodesics",
@@ -185,30 +186,33 @@
     "platform": "hexagon",
     "id": "2610.00281",
     "authors": "William Y. Chen",
-    "venue": "HexagonMath, hexagon:2610.00281.",
-    "metadata_source": "https://hexagonmath.org/2610.00281v2"
+    "venue": "hexagon:2610.00281v2.",
+    "metadata_source": "https://hexagonmath.org/2610.00281v2",
+    "current_version_url": "https://hexagonmath.org/2610.00281v2"
   },
   {
     "title": "Almost all simple lengths are unique up to isometry",
     "platform": "hexagon",
     "id": "2610.00298",
     "authors": "Nhat Minh Doan",
-    "venue": "HexagonMath, hexagon:2610.00298.",
+    "venue": "hexagon:2610.00298v1.",
     "metadata_source": "https://hexagonmath.org/2610.00298v1",
     "abstract": "For every fixed hyperbolic torus with one cusp or one geodesic\nboundary, we prove that, among simple curves of length at most $L$,\nthe number of isometry orbits and the number of distinct lengths\ndiffer by $o(L^2)$. Thus almost every complete length level is a single isometry orbit\nof at most six curves, and multiplicity converges in mean to the\ngeneric orbit size. The modular specialization is exactly Chen's\ndensity theorem for Markoff uniqueness. We also prove the full Schmutz--Schaller bound for every punctured\ntorus having a simple trace that is not an algebraic integer,\nincluding any transcendental trace, and for dense families with\nintegral traces. More strongly, every rational length class on\nthese surfaces contains at most two curves. Transcendental twists\ngive multiplicity one, while symmetric families with geodesic\nboundary attain the sharp bounds four and six.\nThe density proof extends\nChen's method using the stable-norm estimates of Doan-Li-Nguyen.",
     "abstract_kind": "original",
     "abstract_source": "https://hexagonmath.org/2610.00298v1",
     "abstract_version": "HexagonMath v1",
-    "abstract_checked_utc": "2026-11-07"
+    "abstract_checked_utc": "2026-11-07",
+    "current_version_url": "https://hexagonmath.org/2610.00298v1"
   },
   {
     "title": "PARAMETER MONOTONICITY FOR GENERALIZED k-MARKOV NUMBERS",
     "platform": "hexagon",
     "id": "2611.00023",
     "authors": "Qiyue Tang",
-    "venue": "HexagonMath, hexagon:2611.00023.",
-    "metadata_source": "https://hexagonmath.org/2611.00023v1",
-    "display_title": "Parameter monotonicity for generalized k-Markov numbers"
+    "venue": "hexagon:2611.00023v2.",
+    "metadata_source": "https://hexagonmath.org/2611.00023v2",
+    "display_title": "Parameter monotonicity for generalized k-Markov numbers",
+    "current_version_url": "https://hexagonmath.org/2611.00023v2"
   },
   {
     "title": "On the Geometry of the Thurston Metric on Teichmüller Spaces: Geodesics that Disobey an Analogue of Masur’s Criterion",
@@ -240,18 +244,26 @@
     "id": "2610.00281",
     "abstract": "The paper establishes Frobenius uniqueness for a density-one subset of Markoff numbers. Equal-length simple geodesics are studied through the stable norm on the modular torus. Boundary estimates lead to equations involving rational linear maps, and a zero-one result for 3-adic dynamics excludes a positive density of nonsymmetric coincidences.",
     "abstract_kind": "summary",
-    "abstract_source": "https://hexagonmath.org/2610.00281",
+    "abstract_source": "https://hexagonmath.org/2610.00281v2",
     "first_online": "2026-10-16",
-    "first_online_source": "https://hexagonmath.org/2610.00281v1"
+    "first_online_source": "https://hexagonmath.org/2610.00281v1",
+    "current_version_url": "https://hexagonmath.org/2610.00281v2",
+    "venue": "hexagon:2610.00281v2.",
+    "metadata_source": "https://hexagonmath.org/2610.00281v2",
+    "abstract_version": "HexagonMath v2"
   },
   {
     "platform": "hexagon",
     "id": "2611.00023",
     "abstract": "For generalized k-Markov numbers, the paper rules out the proposed reversal of order as the parameter changes. This gives a negative answer to Question 35 of Banaian and Huang.",
     "abstract_kind": "summary",
-    "abstract_source": "https://hexagonmath.org/2611.00023",
+    "abstract_source": "https://hexagonmath.org/2611.00023v2",
     "first_online": "2026-11-03",
-    "first_online_source": "https://hexagonmath.org/2611.00023v1"
+    "first_online_source": "https://hexagonmath.org/2611.00023v1",
+    "current_version_url": "https://hexagonmath.org/2611.00023v2",
+    "venue": "hexagon:2611.00023v2.",
+    "metadata_source": "https://hexagonmath.org/2611.00023v2",
+    "abstract_version": "HexagonMath v2"
   },
   {
     "platform": "hexagon",
@@ -259,16 +271,18 @@
     "title": "Almost all k-Markov numbers are unique",
     "display_title": "Almost all k-Markov numbers are unique",
     "authors": "Qiyue Tang",
-    "venue": "HexagonMath, hexagon:2611.00216v1.",
+    "venue": "hexagon:2611.00216v3.",
     "year": 2026,
     "first_online": "2026-11-10",
     "first_online_source": "https://hexagonmath.org/2611.00216v1",
     "first_online_note": "HexagonMath public posting of version 1, distinct from the initial deposit on 8 November 2026.",
     "abstract": "Fix a nonnegative integer $k$. Among positive integer solutions of the generalized Markov equation with largest coordinate at most $X$, the proportion determined by that coordinate up to permutation tends to one as $X$ grows. The equation is $$x^2+y^2+z^2+k(xy+xz+yz)=3(k+1)xyz.$$",
     "abstract_kind": "summary",
-    "abstract_source": "https://hexagonmath.org/2611.00216v1",
-    "abstract_version": "HexagonMath v1",
-    "abstract_checked_utc": "2026-11-10"
+    "abstract_source": "https://hexagonmath.org/2611.00216v3",
+    "abstract_version": "HexagonMath v3",
+    "abstract_checked_utc": "2026-11-10",
+    "current_version_url": "https://hexagonmath.org/2611.00216v3",
+    "metadata_source": "https://hexagonmath.org/2611.00216v3"
   },
   {
     "arxiv": "2203.06446",
@@ -389,15 +403,17 @@
       "Danny Calegari"
     ],
     "year": 2026,
-    "venue": "Hexagon:2611.00976v1.",
+    "venue": "hexagon:2611.00976v1.",
     "first_online": "2026-11-24",
     "first_online_source": "https://hexagonmath.org/2611.00976v1",
     "first_online_note": "Initial Hexagon posting, version 1, dated 24 November 2026.",
     "abstract": "Basmajian's identity writes the area of the totally geodesic boundary of a hyperbolic manifold as a sum over its orthogeodesics. Behind it is a tiling of the boundary, up to measure zero, by round disks, one for each orthogeodesic. We study this tiling in arithmetic examples. Cut the Bianchi orbifold $\\mathbb{H}^3/\\mathrm{PSL}(2,O_k)$ open along its totally geodesic modular surface. We show that the disks are centred at CM points of the modular surface. More generally, consider all orthogeodesics leaving one side of the surface and returning to it, now allowed to cross it. For $n$ satisfying a congruence condition, the number of them with $\\cosh$-length $n$ is the Hurwitz class number $H(4(n^2-1)/|D_k|)$. Combined with the counting of common perpendiculars, this gives, for $k\\ne\\mathbb{Q}(i)$, $\\sum_{1<n\\le Y}H(4(n^2-1)/|D_k|)\\sim\\frac{2\\pi}{3}Y^2/(|D_k|^{3/2}L(2,\\chi_{D_k}))$, the sum running over the admissible $n$. This is a three-dimensional analogue of $\\sum_{q\\le Q}\\varphi(q)\\sim 3Q^2/\\pi^2$, which expresses Euler's $\\zeta(2)=\\pi^2/6$. We also explain, heuristically, how Basmajian's identity for the modular orbifold, opened up into an orbifold with geodesic boundary, already contains Euler's identity.",
     "abstract_kind": "original",
     "abstract_source": "https://hexagonmath.org/2611.00976v1",
-    "abstract_version": "v1",
+    "abstract_version": "HexagonMath v1",
     "abstract_license": "https://creativecommons.org/licenses/by/4.0/",
-    "abstract_checked_utc": "2026-11-26T13:43:30+00:00"
+    "abstract_checked_utc": "2026-11-26T13:43:30+00:00",
+    "current_version_url": "https://hexagonmath.org/2611.00976v1",
+    "metadata_source": "https://hexagonmath.org/2611.00976v1"
   }
 ]
