@@ -12,7 +12,7 @@ Collection status: **partial**. Last saved discovery: 2026-12-17T07:31:52+00:00.
 | [Optimal special polygons for the congruence subgroups Gamma_0(p) and Gamma_0(pq)](https://doi.org/10.1007/s12220-025-02051-y) | 5 | 0 | 0 |
 | [Measuring pants](https://doi.org/10.1090/tran/8893) | 4 | 1 | 0 |
 | [Ortho-integral surfaces](https://doi.org/10.1016/j.aim.2025.110162) | 3 | 0 | 0 |
-| [The torus with asymptotically the fewest simple closed geodesics](https://hexagonmath.org/2610.00159) | 2 | 0 | 0 |
+| [The torus with asymptotically the fewest simple closed geodesics](https://arxiv.org/abs/2612.27985) | 2 | 0 | 0 |
 | [Some arithmetic aspects of ortho-integral surfaces](https://doi.org/10.1090/tran/9657) | 2 | 0 | 0 |
 | [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298) | 1 | 0 | 0 |
 | [Geometric filling curves on punctured surfaces](https://doi.org/10.1017/S0017089522000404) | 1 | 1 | 0 |
