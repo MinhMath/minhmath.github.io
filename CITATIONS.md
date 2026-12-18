@@ -4,7 +4,7 @@
 
 **Total citation records:** 30 | **Bibliography verified:** 28 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 16
 
-Collection status: **partial**. Last saved discovery: 2026-12-17T07:31:52+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-18T06:49:53+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -45,8 +45,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-17T07:31:52+00:00.
   Reference excerpt: [113] N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, preprint, version 3, 9 October 2026. arXiv:2605.14574v3.
 - [Simple Length Multiplicity on X(n)](https://arxiv.org/abs/2611.16078) — Jonah Gaster; Dídac Martínez-Granado; Christopher-Lloyd Simon; independent. Verified by direct bibliography inspection.
   Reference excerpt: [DLN26] Nhat Minh Doan, Xiaobin Li, and Van Nguyen. McShane-Rivin norm balls and simple-length multiplicities, 2026. 2, 3
-- [The torus with asymptotically the fewest simple closed geodesics](https://hexagonmath.org/2610.00159v1) — Phuc Thinh Dang; Trong Toan Dao; Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
-  Reference excerpt: N. M. Doan, X. Li, and V. Nguyen, McShane--Rivin norm balls and simple-length multiplicities, arXiv:2605.14574, version 2, 2026, https://arxiv.org/abs/2605.14574v2. arXiv
+- [The torus with asymptotically the fewest simple closed geodesics](https://arxiv.org/abs/2612.27985) — Phuc Thinh Dang; Trong Toan Dao; Nhat Minh Doan; shared author. Verified by direct bibliography inspection.
+  Reference excerpt: [DLN26] N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574, version 3, 2026,https://arxiv.org/abs/2605.14574v3. 30P. T. Dang, T. T. Dao, N. M. Doan
 
 ### The torus with asymptotically the fewest simple closed geodesics
 
@@ -122,13 +122,13 @@ Collection status: **partial**. Last saved discovery: 2026-12-17T07:31:52+00:00.
 | semantic | deferred_after_error |
 | opencitations | completed_requests |
 | hexagon | completed_requests |
-| zenodo | completed_requests |
+| zenodo | partial |
 
 Collection limitations:
 
-- zenodo.org: ReadTimeout; remaining requests to this host deferred until the next run
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
+- zenodo.org: HTTP 429; remaining requests to this host deferred until the next run
 
 The dashboard and this report use [the same normalized ledger](docs/ledger.json).
 Independent citations exclude identified shared authors; incomplete or ambiguous author names are recorded separately.
