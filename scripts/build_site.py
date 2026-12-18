@@ -185,18 +185,6 @@ def papers_panel(papers):
 </section>
 </div>'''
 
-def highlight_markoff_preprint(papers):
- paper=next((paper for paper in papers if paper['id']=='markoff-abc'),None)
- if not paper:
-  return ''
- title=paper.get('display_title',paper['title'])
- summary=paper['homepage_summary']
- return f'''<section class="preprint-highlight" aria-labelledby="preprint-highlight-title">
-    <p class="preprint-label">Updated preprint · {escape(paper['abstract_version'])}</p>
-    <h2 id="preprint-highlight-title"><a href="/markoff-uniqueness.html">{escape(title)}</a></h2>
-    <p>{escape(summary)}</p>
-   </section>'''
-
 def featured_papers(papers):
  selected=[
   ('geodesic-counts', 'Which punctured torus has the fewest simple closed geodesics as the length cutoff grows?', ('DDD',)),
@@ -358,7 +346,6 @@ def main():
   <section class="home-intro" aria-labelledby="home-title">
    <h1 id="home-title" class="visually-hidden">Nhat Minh Doan</h1>
    <p class="intro-copy">I’m Minh, a researcher at the Institute of Mathematics, VAST. I study hyperbolic surfaces and their length spectra.</p>
-   {highlight_markoff_preprint(papers)}
    <figure class="intro-illustration"><img src="assets/surfaces-banner.png?v={asset_revision("surfaces-banner.png")}" width="2046" height="652" alt="Illustrations of surfaces, curves, and decompositions"></figure>
    <p class="intro-question">In the universe of surfaces, curves are the citizens. How does a surface’s geometry determine the lengths of its curves, and what can those lengths reveal about the surface?</p>
   </section>
