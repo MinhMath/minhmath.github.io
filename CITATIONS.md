@@ -4,7 +4,7 @@
 
 **Total citation records:** 30 | **Bibliography verified:** 28 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 16
 
-Collection status: **partial**. Last saved discovery: 2026-12-18T07:06:09+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-19T06:32:29+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -45,8 +45,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-18T07:06:09+00:00.
   Reference excerpt: [DLN26] Nhat Minh Doan, Xiaobin Li, and Van Nguyen. McShane-Rivin norm balls and simple-length multiplicities, 2026. 2, 3
 - [The torus with asymptotically the fewest simple closed geodesics](https://arxiv.org/abs/2612.27985) — Phuc Thinh Dang; Trong Toan Dao; Nhat Minh Doan; shared author. Verified by direct bibliography inspection.
   Reference excerpt: [DLN26] N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574, version 3, 2026,https://arxiv.org/abs/2605.14574v3. 30P. T. Dang, T. T. Dao, N. M. Doan
-- [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) — Nhat Minh Doan; shared author. Verified in current HexagonMath v5 HTML bibliography.
-  Reference excerpt: N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, preprint, arXiv:2605.14574v3, 9 October 2026.
+- [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori , preprint, arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3), 9 October 2026. Earlier versions appeared under the title McShane--Rivin norm balls and simple-length multiplicities . arXiv
 
 ### The torus with asymptotically the fewest simple closed geodesics
 
