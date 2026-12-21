@@ -2,7 +2,7 @@
 
 > **Verified lower bound, not an exact worldwide total.** Verified references and unverified discoveries are recorded separately. A missing or failed source is not evidence of zero citations.
 
-**Total citation records:** 32 | **Bibliography verified:** 30 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 18
+**Total citation records:** 33 | **Bibliography verified:** 31 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 19
 
 Collection status: **partial**. Last saved discovery: 2026-12-21T07:55:08+00:00.
 
@@ -12,9 +12,9 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T07:55:08+00:00.
 | [Optimal special polygons for the congruence subgroups Gamma_0(p) and Gamma_0(pq)](https://doi.org/10.1007/s12220-025-02051-y) | 5 | 0 | 0 |
 | [Measuring pants](https://doi.org/10.1090/tran/8893) | 4 | 1 | 0 |
 | [Ortho-integral surfaces](https://doi.org/10.1016/j.aim.2025.110162) | 3 | 0 | 0 |
+| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 2 | 0 | 0 |
 | [The torus with asymptotically the fewest simple closed geodesics](https://arxiv.org/abs/2612.27985) | 2 | 0 | 0 |
 | [Some arithmetic aspects of ortho-integral surfaces](https://doi.org/10.1090/tran/9657) | 2 | 0 | 0 |
-| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 1 | 0 | 0 |
 | [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298v1) | 1 | 0 | 0 |
 | [Geometric filling curves on punctured surfaces](https://doi.org/10.1017/S0017089522000404) | 1 | 1 | 0 |
 | [Density of length ratios on Teichmüller space](https://arxiv.org/abs/2610.24700) | 0 | 0 | 0 |
@@ -27,6 +27,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T07:55:08+00:00.
 
 ### Uniqueness of Markoff numbers
 
+- [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v1) — Qiyue Tang; independent. Verified in HexagonMath PDF bibliography.
+  Reference excerpt: [Doa26] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 - [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v1) — Qiyue Tang; independent. Verified by direct bibliography inspection.
   Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 

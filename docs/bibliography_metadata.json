@@ -433,5 +433,23 @@
     "abstract_checked_utc": "2026-12-21",
     "current_version_url": "https://hexagonmath.org/2612.05259v1",
     "metadata_source": "https://hexagonmath.org/2612.05259v1"
+  },
+  {
+    "platform": "hexagon",
+    "id": "2612.05371",
+    "title": "On the Generalized Markov Uniqueness Conjecture",
+    "display_title": "On the Generalized Markov Uniqueness Conjecture",
+    "authors": "Qiyue Tang",
+    "venue": "hexagon:2612.05371v1.",
+    "year": 2026,
+    "first_online": "2026-12-21",
+    "first_online_source": "https://hexagonmath.org/users/user_bf3e39d8-d680-421d-8d68-7772f7717a25",
+    "abstract": "For the generalized Markov equation, the preprint claims an explicit upper bound, uniform in all nonnegative integers $k$, on the maxima admitting two distinct sorted representations. It consequently claims finiteness of the exceptional pairs $(k,m)$. The proof has not been independently verified here.",
+    "abstract_kind": "summary",
+    "abstract_source": "https://hexagonmath.org/pdf/2612.05371v1#page=1",
+    "abstract_version": "HexagonMath v1",
+    "abstract_checked_utc": "2026-12-22",
+    "current_version_url": "https://hexagonmath.org/2612.05371v1",
+    "metadata_source": "https://hexagonmath.org/users/user_bf3e39d8-d680-421d-8d68-7772f7717a25"
   }
 ]

@@ -1,14 +1,14 @@
 {
   "counts": {
-    "verified": 30,
-    "independent": 17,
+    "verified": 31,
+    "independent": 18,
     "overlap": 13,
     "unknown_authorship": 0,
-    "unique_citing_works": 25,
-    "total_citations": 32,
+    "unique_citing_works": 26,
+    "total_citations": 33,
     "scholar_listed": 2,
     "self_citations": 14,
-    "non_self_citations": 18,
+    "non_self_citations": 19,
     "unclassified_citations": 0,
     "candidates": 1,
     "papers": 14
@@ -2917,6 +2917,50 @@
       "abstract_source": "https://hexagonmath.org/2612.05259v1",
       "abstract_version": "HexagonMath v1",
       "abstract_checked_utc": "2026-12-21",
+      "independence": "independent",
+      "self_citation": false
+    },
+    {
+      "target": "markoff-abc",
+      "title": "On the Generalized Markov Uniqueness Conjecture",
+      "authors": "Qiyue Tang",
+      "platform": "hexagon",
+      "id": "2612.05371",
+      "url": "https://hexagonmath.org/2612.05371v1",
+      "verified": true,
+      "source": "Verified in HexagonMath PDF bibliography",
+      "evidence_url": "https://hexagonmath.org/pdf/2612.05371v1#page=23",
+      "evidence_version": "v1",
+      "evidence_locator": "Page 23, reference Doa26",
+      "evidence_excerpt": "[Doa26] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.",
+      "checked_utc": "2026-12-21T17:11:15+00:00",
+      "work_id": "hexagon:2612.05371",
+      "identifiers": [
+        "hexagon:2612.05371"
+      ],
+      "evidence": [
+        {
+          "source": "Verified in HexagonMath PDF bibliography",
+          "url": "https://hexagonmath.org/2612.05371v1",
+          "evidence_url": "https://hexagonmath.org/pdf/2612.05371v1#page=23",
+          "evidence_version": "v1",
+          "evidence_excerpt": "[Doa26] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.",
+          "checked_utc": "2026-12-21T17:11:15+00:00",
+          "title": "On the Generalized Markov Uniqueness Conjecture"
+        }
+      ],
+      "evidence_title": "On the Generalized Markov Uniqueness Conjecture",
+      "display_title": "On the Generalized Markov Uniqueness Conjecture",
+      "current_version_url": "https://hexagonmath.org/2612.05371v1",
+      "year": 2026,
+      "venue": "hexagon:2612.05371v1.",
+      "first_online": "2026-12-21",
+      "first_online_source": "https://hexagonmath.org/users/user_bf3e39d8-d680-421d-8d68-7772f7717a25",
+      "abstract": "For the generalized Markov equation, the preprint claims an explicit upper bound, uniform in all nonnegative integers $k$, on the maxima admitting two distinct sorted representations. It consequently claims finiteness of the exceptional pairs $(k,m)$. The proof has not been independently verified here.",
+      "abstract_kind": "summary",
+      "abstract_source": "https://hexagonmath.org/pdf/2612.05371v1#page=1",
+      "abstract_version": "HexagonMath v1",
+      "abstract_checked_utc": "2026-12-22",
       "independence": "independent",
       "self_citation": false
     },

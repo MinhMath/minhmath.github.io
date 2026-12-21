@@ -9462,5 +9462,20 @@
         "title": "On the Burau representation of $B_3$ modulo $p$"
       }
     ]
+  },
+  {
+    "target": "markoff-abc",
+    "title": "On the Generalized Markov Uniqueness Conjecture",
+    "authors": "Qiyue Tang",
+    "platform": "hexagon",
+    "id": "2612.05371",
+    "url": "https://hexagonmath.org/2612.05371v1",
+    "verified": true,
+    "source": "Verified in HexagonMath PDF bibliography",
+    "evidence_url": "https://hexagonmath.org/pdf/2612.05371v1#page=23",
+    "evidence_version": "v1",
+    "evidence_locator": "Page 23, reference Doa26",
+    "evidence_excerpt": "[Doa26] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.",
+    "checked_utc": "2026-12-21T17:11:15+00:00"
   }
 ]
