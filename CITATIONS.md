@@ -4,7 +4,7 @@
 
 **Total citation records:** 33 | **Bibliography verified:** 31 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 19
 
-Collection status: **partial**. Last saved discovery: 2026-12-21T07:55:08+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-21T17:14:11+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -27,8 +27,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T07:55:08+00:00.
 
 ### Uniqueness of Markoff numbers
 
-- [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v1) — Qiyue Tang; independent. Verified in HexagonMath PDF bibliography.
-  Reference excerpt: [Doa26] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
+- [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v1) — Qiyue Tang; independent. Verified by direct bibliography inspection.
+  Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 - [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v1) — Qiyue Tang; independent. Verified by direct bibliography inspection.
   Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 
@@ -131,12 +131,13 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T07:55:08+00:00.
 | semantic | deferred_after_error |
 | opencitations | completed_requests |
 | hexagon | completed_requests |
-| zenodo | completed_requests |
+| zenodo | partial |
 
 Collection limitations:
 
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
+- zenodo.org: HTTP 429; remaining requests to this host deferred until the next run
 
 The dashboard and this report use [the same normalized ledger](docs/ledger.json).
 Independent citations exclude identified shared authors; incomplete or ambiguous author names are recorded separately.
