@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-20T06:40:14+00:00",
+  "generated_utc": "2026-12-21T07:25:59+00:00",
   "collection_status": "partial",
   "sources": {
     "publisher_bibliographies": {
@@ -19,17 +19,17 @@
     },
     "openalex": {
       "papers_attempted": 14,
-      "new_records": 14,
+      "new_records": 15,
       "status": "completed_requests"
     },
     "openalex_fulltext": {
       "papers_attempted": 14,
-      "new_records": 16,
+      "new_records": 17,
       "status": "completed_requests"
     },
     "semantic": {
-      "papers_attempted": 3,
-      "new_records": 3,
+      "papers_attempted": 2,
+      "new_records": 0,
       "status": "deferred_after_error"
     },
     "opencitations": {
