@@ -1,14 +1,14 @@
 {
   "counts": {
-    "verified": 28,
-    "independent": 15,
+    "verified": 30,
+    "independent": 17,
     "overlap": 13,
     "unknown_authorship": 0,
-    "unique_citing_works": 24,
-    "total_citations": 30,
+    "unique_citing_works": 25,
+    "total_citations": 32,
     "scholar_listed": 2,
     "self_citations": 14,
-    "non_self_citations": 16,
+    "non_self_citations": 18,
     "unclassified_citations": 0,
     "candidates": 1,
     "papers": 14
@@ -1503,6 +1503,50 @@
       "self_citation": true
     },
     {
+      "title": "On the Markov Uniqueness Conjecture",
+      "authors": "Qiyue Tang",
+      "platform": "hexagon",
+      "id": "2612.05259",
+      "url": "https://hexagonmath.org/2612.05259v1",
+      "verified": true,
+      "source": "Verified in HexagonMath HTML bibliography",
+      "evidence_url": "https://hexagonmath.org/2612.05259v1",
+      "evidence_version": "v1",
+      "checked_utc": "2026-12-21T07:50:05+00:00",
+      "target": "DLN",
+      "evidence_locator": "Reference 6",
+      "evidence_excerpt": "[6] N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3, 2026.",
+      "work_id": "hexagon:2612.05259",
+      "identifiers": [
+        "hexagon:2612.05259"
+      ],
+      "evidence": [
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2612.05259v1",
+          "evidence_url": "https://hexagonmath.org/2612.05259v1",
+          "evidence_version": "v1",
+          "evidence_excerpt": "[6] N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3, 2026.",
+          "checked_utc": "2026-12-21T07:50:05+00:00",
+          "title": "On the Markov Uniqueness Conjecture"
+        }
+      ],
+      "evidence_title": "On the Markov Uniqueness Conjecture",
+      "display_title": "On the Markov Uniqueness Conjecture",
+      "current_version_url": "https://hexagonmath.org/2612.05259v1",
+      "year": 2026,
+      "venue": "hexagon:2612.05259v1.",
+      "first_online": "2026-12-21",
+      "first_online_source": "https://hexagonmath.org/2612.05259v1",
+      "abstract": "The preprint claims a smaller explicit upper bound for possible exceptions to Markov uniqueness than Doan's earlier bound. It states uniqueness for Markov numbers $m\\geq T_{10}(2400^4+2)$, where $T_0(x)=x$ and $T_{j+1}(x)=2^{T_j(x)}$. The claim has not been independently verified here.",
+      "abstract_kind": "summary",
+      "abstract_source": "https://hexagonmath.org/2612.05259v1",
+      "abstract_version": "HexagonMath v1",
+      "abstract_checked_utc": "2026-12-21",
+      "independence": "independent",
+      "self_citation": false
+    },
+    {
       "target": "DLN",
       "title": "Polyhedra, Moduli, and Quantum Geometry: Variational principles, spectral methods, and computation",
       "authors": "Igor Rivin",
@@ -2779,6 +2823,50 @@
       "abstract_source": "https://orbilu.uni.lu/handle/10993/50710",
       "independence": "overlap",
       "self_citation": true
+    },
+    {
+      "title": "On the Markov Uniqueness Conjecture",
+      "authors": "Qiyue Tang",
+      "platform": "hexagon",
+      "id": "2612.05259",
+      "url": "https://hexagonmath.org/2612.05259v1",
+      "verified": true,
+      "source": "Verified in HexagonMath HTML bibliography",
+      "evidence_url": "https://hexagonmath.org/2612.05259v1",
+      "evidence_version": "v1",
+      "checked_utc": "2026-12-21T07:50:05+00:00",
+      "target": "markoff-abc",
+      "evidence_locator": "Reference 5",
+      "evidence_excerpt": "[5] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.",
+      "work_id": "hexagon:2612.05259",
+      "identifiers": [
+        "hexagon:2612.05259"
+      ],
+      "evidence": [
+        {
+          "source": "Verified in HexagonMath HTML bibliography",
+          "url": "https://hexagonmath.org/2612.05259v1",
+          "evidence_url": "https://hexagonmath.org/2612.05259v1",
+          "evidence_version": "v1",
+          "evidence_excerpt": "[5] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.",
+          "checked_utc": "2026-12-21T07:50:05+00:00",
+          "title": "On the Markov Uniqueness Conjecture"
+        }
+      ],
+      "evidence_title": "On the Markov Uniqueness Conjecture",
+      "display_title": "On the Markov Uniqueness Conjecture",
+      "current_version_url": "https://hexagonmath.org/2612.05259v1",
+      "year": 2026,
+      "venue": "hexagon:2612.05259v1.",
+      "first_online": "2026-12-21",
+      "first_online_source": "https://hexagonmath.org/2612.05259v1",
+      "abstract": "The preprint claims a smaller explicit upper bound for possible exceptions to Markov uniqueness than Doan's earlier bound. It states uniqueness for Markov numbers $m\\geq T_{10}(2400^4+2)$, where $T_0(x)=x$ and $T_{j+1}(x)=2^{T_j(x)}$. The claim has not been independently verified here.",
+      "abstract_kind": "summary",
+      "abstract_source": "https://hexagonmath.org/2612.05259v1",
+      "abstract_version": "HexagonMath v1",
+      "abstract_checked_utc": "2026-12-21",
+      "independence": "independent",
+      "self_citation": false
     },
     {
       "id": "2504.09403",

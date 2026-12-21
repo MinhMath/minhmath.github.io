@@ -2,21 +2,21 @@
 
 > **Verified lower bound, not an exact worldwide total.** Verified references and unverified discoveries are recorded separately. A missing or failed source is not evidence of zero citations.
 
-**Total citation records:** 30 | **Bibliography verified:** 28 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 16
+**Total citation records:** 32 | **Bibliography verified:** 30 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 18
 
 Collection status: **partial**. Last saved discovery: 2026-12-21T07:25:59+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
-| [Stable-norm boundary geometry on once-punctured tori](https://arxiv.org/abs/2605.14574) | 10 | 0 | 0 |
+| [Stable-norm boundary geometry on once-punctured tori](https://arxiv.org/abs/2605.14574) | 11 | 0 | 0 |
 | [Optimal special polygons for the congruence subgroups Gamma_0(p) and Gamma_0(pq)](https://doi.org/10.1007/s12220-025-02051-y) | 5 | 0 | 0 |
 | [Measuring pants](https://doi.org/10.1090/tran/8893) | 4 | 1 | 0 |
 | [Ortho-integral surfaces](https://doi.org/10.1016/j.aim.2025.110162) | 3 | 0 | 0 |
 | [The torus with asymptotically the fewest simple closed geodesics](https://arxiv.org/abs/2612.27985) | 2 | 0 | 0 |
 | [Some arithmetic aspects of ortho-integral surfaces](https://doi.org/10.1090/tran/9657) | 2 | 0 | 0 |
+| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 1 | 0 | 0 |
 | [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298v1) | 1 | 0 | 0 |
 | [Geometric filling curves on punctured surfaces](https://doi.org/10.1017/S0017089522000404) | 1 | 1 | 0 |
-| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 0 | 0 | 0 |
 | [Density of length ratios on Teichmüller space](https://arxiv.org/abs/2610.24700) | 0 | 0 | 0 |
 | [Graded Bridgeman dilogarithm identities on hyperbolic surfaces](https://arxiv.org/abs/2601.03876) | 0 | 0 | 0 |
 | [Optimal Farey sequence for the congruence subgroup Gamma_0(2^n)](https://arxiv.org/abs/2601.01324) | 0 | 0 | 0 |
@@ -24,6 +24,11 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T07:25:59+00:00.
 | [Self-intersections of arcs on a pair of pants](https://doi.org/10.1112/blms.70088) | 0 | 0 | 1 |
 
 ## Verified bibliography references
+
+### Uniqueness of Markoff numbers
+
+- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v1) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: [5] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 
 ### Stable-norm boundary geometry on once-punctured tori
 
@@ -35,6 +40,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T07:25:59+00:00.
   Reference excerpt: 5. Harvey Cohn,Approach to Markoff’s Minimal Forms Through Modular Functions, Annals of Mathe- matics61(1955), no. 1, 1–12. MR0067935 6. Charles de la Vall´ ee Poussin,Sur la fonctionζ(s)de Riemann et le nombre des nombres premiers inf´ erieurs ` a une limite donn´ ee, M´ emoires de l’Acad´ emie royale de Belgique59(1899), no. 1, 1–74. 7. Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori, October 2026, arXiv:2605.14574v3.
 - [Density of Triple Coincidences in the Simple Length Spectrum of One-holed Tori](https://zenodo.org/records/22998822) — Hu Tan; Ying Zhang; independent. Verified in Zenodo PDF bibliography.
   Reference excerpt: [3] N. M. Doan, X. Li, and V . Nguyen, McShane–Rivin norm balls and simple-length multi- plicities. 2026, arXiv:2605.14574
+- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v1) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: [6] N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3, 2026.
 - [Parameter monotonicity for generalized k-Markov numbers](https://hexagonmath.org/2611.00023v2) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
   Reference excerpt: N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3) (2026). arXiv
 - [Patterns in the Markov numbers and their generalizations](https://arxiv.org/abs/2609.14149) — Cormac O'Sullivan; independent. Verified in arXiv PDF bibliography.

@@ -9229,5 +9229,35 @@
         "title": "On the Burau representation of $B_3$ modulo $p$"
       }
     ]
+  },
+  {
+    "title": "On the Markov Uniqueness Conjecture",
+    "authors": "Qiyue Tang",
+    "platform": "hexagon",
+    "id": "2612.05259",
+    "url": "https://hexagonmath.org/2612.05259v1",
+    "verified": true,
+    "source": "Verified in HexagonMath HTML bibliography",
+    "evidence_url": "https://hexagonmath.org/2612.05259v1",
+    "evidence_version": "v1",
+    "checked_utc": "2026-12-21T07:50:05+00:00",
+    "target": "markoff-abc",
+    "evidence_locator": "Reference 5",
+    "evidence_excerpt": "[5] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026."
+  },
+  {
+    "title": "On the Markov Uniqueness Conjecture",
+    "authors": "Qiyue Tang",
+    "platform": "hexagon",
+    "id": "2612.05259",
+    "url": "https://hexagonmath.org/2612.05259v1",
+    "verified": true,
+    "source": "Verified in HexagonMath HTML bibliography",
+    "evidence_url": "https://hexagonmath.org/2612.05259v1",
+    "evidence_version": "v1",
+    "checked_utc": "2026-12-21T07:50:05+00:00",
+    "target": "DLN",
+    "evidence_locator": "Reference 6",
+    "evidence_excerpt": "[6] N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3, 2026."
   }
 ]
