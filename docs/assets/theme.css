@@ -439,3 +439,100 @@ html[data-theme] .home-intro {
   background: transparent;
   isolation: auto;
 }
+
+
+/* Expanded content has its own solid surface, distinct from the patterned page.
+   Related papers and the full publication list intentionally use different tones. */
+html[data-theme] {
+  --disclosure-fill: #dbe9df;
+  --disclosure-edge: #91aa99;
+  --publication-fill: #dce9ee;
+  --publication-edge: #90aebc;
+  --related-fill: #f2e8d4;
+  --related-edge: #bea678;
+  --abstract-fill: #f7faf3;
+  --abstract-edge: #9caf9c;
+}
+html[data-theme="night"] {
+  --disclosure-fill: #3c5043;
+  --disclosure-edge: #75917c;
+  --publication-fill: #344b52;
+  --publication-edge: #718f9e;
+  --related-fill: #4b4031;
+  --related-edge: #b39b70;
+  --abstract-fill: #465448;
+  --abstract-edge: #829781;
+}
+html[data-theme] main details[open]:not(.abstract-details):not(.email-disclosure),
+html[data-theme] .email-row:has(.email-disclosure[open]) {
+  background: var(--disclosure-fill);
+  border: 1px solid var(--disclosure-edge);
+  border-inline-start: 3px solid var(--disclosure-edge);
+  border-radius: 3px;
+  padding: 0 clamp(12px, 2.2vw, 22px) 14px;
+  margin-block: 10px;
+}
+html[data-theme] .email-row:has(.email-disclosure[open]) {
+  padding-block: 0;
+}
+html[data-theme] main #papers[open] {
+  --disclosure-fill: var(--publication-fill);
+  --disclosure-edge: var(--publication-edge);
+  padding-bottom: 0;
+}
+html[data-theme] main #papers[open].showing-related-papers {
+  --disclosure-fill: var(--related-fill);
+  --disclosure-edge: var(--related-edge);
+}
+html[data-theme] #papers[open] > .papers-content {
+  padding-block: 18px;
+}
+html[data-theme] #papers[open] .paper-section > :is(th, td) {
+  background: var(--disclosure-fill);
+  background: color-mix(in srgb, var(--disclosure-fill) 82%, var(--disclosure-edge));
+}
+html[data-theme] #papers[open] :is(th, td) {
+  border-color: var(--disclosure-edge);
+}
+html[data-theme] button.home-primary[aria-expanded="true"] {
+  background: var(--publication-fill);
+  border-color: var(--publication-edge);
+  color: var(--ink);
+}
+html[data-theme] .featured-action[aria-expanded="true"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-theme] details.abstract-details[open] > summary {
+  background: var(--abstract-fill);
+  border-color: var(--abstract-edge);
+  color: var(--link);
+}
+html[data-theme] details.abstract-details[open] > .detail-content {
+  background: var(--abstract-fill);
+  border: 1px solid var(--abstract-edge);
+  border-inline-start-width: 3px;
+}
+html[data-theme] .citing-row:not([hidden]) .citation-list,
+html[data-theme] .citation-year-audit:not([hidden]) {
+  background: var(--related-fill);
+  border: 1px solid var(--related-edge);
+  border-inline-start-width: 3px;
+}
+html[data-theme] .citation-year-audit:not([hidden]) {
+  padding: 12px;
+}
+@media (max-width: 650px) {
+  html[data-theme] main details[open]:not(.abstract-details):not(.email-disclosure),
+  html[data-theme] .email-row:has(.email-disclosure[open]) {
+    padding-inline: 10px;
+  }
+  html[data-theme] #papers[open] > .papers-content {
+    padding-block: 12px;
+  }
+  html[data-theme] .email-row:has(.email-disclosure[open]) .email-address {
+    margin-inline-start: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
