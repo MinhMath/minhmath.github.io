@@ -232,7 +232,13 @@ tableBody.addEventListener('toggle',event=>{
 },true);
 const papersPanel=document.getElementById('papers');
 const browsePapers=document.getElementById('browse-papers');
-const paperActions=browsePapers?.parentElement;
+const questionsToggle=document.getElementById('questions-toggle');
+const questionsPanel=document.getElementById('selected-questions');
+function setQuestionsOpen(open){
+ if(!questionsPanel||!questionsToggle)return;
+ questionsPanel.hidden=!open;
+ questionsToggle.setAttribute('aria-expanded',String(open));
+}
 const relatedControls=document.querySelectorAll('[data-related-papers]');
 const relatedLinks=new Map(Array.from(relatedControls,link=>[
  link.hash.slice(1), link.dataset.relatedPapers.split(' ')
@@ -299,8 +305,8 @@ function selectPaperView(id){
  paperView=id;
  const related=relatedLinks.get(id);
  if(papersPanel){
-  if(related&&papersPanel.nextElementSibling!==paperActions)paperActions.before(papersPanel);
-  if(!related&&paperActions.nextElementSibling!==papersPanel)paperActions.after(papersPanel);
+  if(related)setQuestionsOpen(true);
+  else if(id==='papers'||id.startsWith('paper-'))setQuestionsOpen(false);
   papersPanel.setAttribute('aria-label',related?'Related papers':'Browse all papers');
   papersPanel.classList.toggle('showing-related-papers',Boolean(related));
   for(const row of tableBody.children){
@@ -352,6 +358,19 @@ for(const link of relatedControls){
   const view=link.hash.slice(1);
   if(papersPanel.open&&paperView===view)closePapers();
   else selectPaperView(view);
+ });
+}
+questionsToggle?.addEventListener('click',()=>{
+ const opening=questionsPanel.hidden;
+ if(papersPanel?.open)closePapers();
+ if(opening){
+  document.querySelectorAll('details[name="bio-section"][open]').forEach(section=>{if(section!==papersPanel)section.open=false;});
+ }
+ setQuestionsOpen(opening);
+});
+if(questionsPanel){
+ document.querySelectorAll('details[name="bio-section"]').forEach(section=>{
+  if(section!==papersPanel)section.addEventListener('toggle',()=>{if(section.open)setQuestionsOpen(false);});
  });
 }
 browsePapers?.addEventListener('click',()=>{

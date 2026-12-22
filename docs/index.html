@@ -41,8 +41,8 @@
 <noscript><style>.home-actions,.featured-action[data-related-papers]{display:none}#papers:not([open]){display:block}#papers>summary{display:list-item}</style></noscript>
 <script>if(window.self!==window.top)location.replace('embed.html'+location.search+location.hash);</script>
 <script defer src="assets/site.js?v=731eae763f65" data-catalogue="papers.json"></script>
-<script defer src="assets/papers.js?v=d56db1848ed6"></script>
-<link data-site-theme rel="stylesheet" href="/assets/theme.css?v=1ea0c1366635">
+<script defer src="assets/papers.js?v=ed25624ac32a"></script>
+<link data-site-theme rel="stylesheet" href="/assets/theme.css?v=a764596695bb">
 <script data-site-theme src="/assets/theme.js?v=886645e210f5"></script>
 </head>
 <body class="home-page">
@@ -58,8 +58,24 @@
    <figure class="intro-illustration"><img src="assets/surfaces-banner.png?v=8888a01d218e" width="2046" height="652" alt="Illustrations of surfaces, curves, and decompositions"></figure>
    <p class="intro-question">In the universe of surfaces, curves are the citizens. How does a surface’s geometry determine the lengths of its curves, and what can those lengths reveal about the surface?</p>
   </section>
-  <section class="featured-papers" aria-labelledby="featured-heading">
-  <h2 id="featured-heading">Selected questions</h2>
+  <details class="bio-section" name="bio-section" id="academic-background">
+   <summary>Academic background and links</summary>
+   <figure style="margin:12px 0 16px">
+    <img src="assets/minh-academic-path.webp?v=de99f80f1b09" width="1620" height="1148" alt="Illustrated academic timeline from Ho Chi Minh City through Nice and Luxembourg to VAST, with a Singapore fellowship branching off the ongoing VAST appointment. A hyperbolic triangle says it is missing some degrees." style="display:block;width:100%;height:auto" loading="lazy" decoding="async">
+   </figure>
+   <ul class="background-list">
+    <li>Researcher (2022–present) at the <a href="https://math.ac.vn/en" target="_blank" rel="noopener noreferrer">Institute of Mathematics, VAST</a>.</li>
+    <li><a href="https://snas.org.sg/saseaffellows" target="_blank" rel="noopener noreferrer">SASEA Research Fellow</a> (2024–2026) at the <a href="https://www.math.nus.edu.sg/" target="_blank" rel="noopener noreferrer">National University of Singapore</a>, where I worked with <a href="https://sites.google.com/view/serpeowtan/home" target="_blank" rel="noopener noreferrer">Ser Peow Tan</a>.</li>
+    <li>PhD (2018–2022) at the <a href="https://www.uni.lu/fstm-en/research-departments/department-of-mathematics/" target="_blank" rel="noopener noreferrer">University of Luxembourg</a>, where <a href="https://homeweb.unifr.ch/parlierh/pub/index.html" target="_blank" rel="noopener noreferrer">Hugo Parlier</a> supervised my <a href="https://orbilu.uni.lu/handle/10993/50710" target="_blank" rel="noopener noreferrer">thesis</a>.</li>
+    <li>Master’s (2016–2017) at the <a href="https://en.wikipedia.org/wiki/Universit%C3%A9_Nice-Sophia-Antipolis" target="_blank" rel="noopener noreferrer">University of Nice Sophia Antipolis</a>, supervised by <a href="https://flab.perso.math.cnrs.fr/" target="_blank" rel="noopener noreferrer">François Labourie</a>.</li>
+    <li>BA in Mathematics (2013–2015) at the University of Education, Ho Chi Minh City, Vietnam.</li>
+   </ul>
+  </details>
+  <div class="home-actions">
+   <button class="home-primary" id="questions-toggle" type="button" aria-expanded="false" aria-controls="selected-questions">Selected questions <span aria-hidden="true">↓</span></button>
+   <button class="home-primary" id="browse-papers" type="button" aria-expanded="false" aria-controls="papers">Browse all papers <span aria-hidden="true">↓</span></button>
+  </div>
+  <section id="selected-questions" class="featured-papers" aria-labelledby="questions-toggle" hidden>
   <div class="featured-grid">
    <article class="featured-paper" aria-labelledby="featured-question-geodesic-counts">
     <h3 id="featured-question-geodesic-counts">Which punctured torus has the fewest simple closed geodesics as the length cutoff grows?</h3>
@@ -76,22 +92,6 @@
    </article>
   </div>
  </section>
-  <details class="bio-section" name="bio-section" id="academic-background">
-   <summary>Academic background and links</summary>
-   <figure style="margin:12px 0 16px">
-    <img src="assets/minh-academic-path.webp?v=de99f80f1b09" width="1620" height="1148" alt="Illustrated academic timeline from Ho Chi Minh City through Nice and Luxembourg to VAST, with a Singapore fellowship branching off the ongoing VAST appointment. A hyperbolic triangle says it is missing some degrees." style="display:block;width:100%;height:auto" loading="lazy" decoding="async">
-   </figure>
-   <ul class="background-list">
-    <li>Researcher (2022–present) at the <a href="https://math.ac.vn/en" target="_blank" rel="noopener noreferrer">Institute of Mathematics, VAST</a>.</li>
-    <li><a href="https://snas.org.sg/saseaffellows" target="_blank" rel="noopener noreferrer">SASEA Research Fellow</a> (2024–2026) at the <a href="https://www.math.nus.edu.sg/" target="_blank" rel="noopener noreferrer">National University of Singapore</a>, where I worked with <a href="https://sites.google.com/view/serpeowtan/home" target="_blank" rel="noopener noreferrer">Ser Peow Tan</a>.</li>
-    <li>PhD (2018–2022) at the <a href="https://www.uni.lu/fstm-en/research-departments/department-of-mathematics/" target="_blank" rel="noopener noreferrer">University of Luxembourg</a>, where <a href="https://homeweb.unifr.ch/parlierh/pub/index.html" target="_blank" rel="noopener noreferrer">Hugo Parlier</a> supervised my <a href="https://orbilu.uni.lu/handle/10993/50710" target="_blank" rel="noopener noreferrer">thesis</a>.</li>
-    <li>Master’s (2016–2017) at the <a href="https://en.wikipedia.org/wiki/Universit%C3%A9_Nice-Sophia-Antipolis" target="_blank" rel="noopener noreferrer">University of Nice Sophia Antipolis</a>, supervised by <a href="https://flab.perso.math.cnrs.fr/" target="_blank" rel="noopener noreferrer">François Labourie</a>.</li>
-    <li>BA in Mathematics (2013–2015) at the University of Education, Ho Chi Minh City, Vietnam.</li>
-   </ul>
-  </details>
-  <div class="home-actions">
-   <button class="home-primary" id="browse-papers" type="button" aria-expanded="false" aria-controls="papers">Browse all papers <span aria-hidden="true">↓</span></button>
-  </div>
   <details class="bio-section" name="bio-section" id="papers" tabindex="-1" aria-label="Browse all papers">
    <summary>Browse all papers</summary>
    <div class="papers-content">

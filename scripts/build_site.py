@@ -186,8 +186,7 @@ def featured_papers(papers):
    </article>''')
  if not cards:
   return ''
- return f'''<section class="featured-papers" aria-labelledby="featured-heading">
-  <h2 id="featured-heading">Selected questions</h2>
+ return f'''<section id="selected-questions" class="featured-papers" aria-labelledby="questions-toggle" hidden>
   <div class="featured-grid">
    {''.join(cards)}
   </div>
@@ -359,7 +358,6 @@ def main():
    <figure class="intro-illustration"><img src="assets/surfaces-banner.png?v={asset_revision("surfaces-banner.png")}" width="2046" height="652" alt="Illustrations of surfaces, curves, and decompositions"></figure>
    <p class="intro-question">In the universe of surfaces, curves are the citizens. How does a surface’s geometry determine the lengths of its curves, and what can those lengths reveal about the surface?</p>
   </section>
-  {featured_papers(papers)}
   <details class="bio-section" name="bio-section" id="academic-background">
    <summary>Academic background and links</summary>
    <figure style="margin:12px 0 16px">
@@ -374,8 +372,10 @@ def main():
    </ul>
   </details>
   <div class="home-actions">
+   <button class="home-primary" id="questions-toggle" type="button" aria-expanded="false" aria-controls="selected-questions">Selected questions <span aria-hidden="true">↓</span></button>
    <button class="home-primary" id="browse-papers" type="button" aria-expanded="false" aria-controls="papers">Browse all papers <span aria-hidden="true">↓</span></button>
   </div>
+  {featured_papers(papers)}
   <details class="bio-section" name="bio-section" id="papers" tabindex="-1" aria-label="Browse all papers">
    <summary>Browse all papers</summary>
    {papers_panel(papers)}

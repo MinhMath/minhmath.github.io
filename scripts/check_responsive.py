@@ -56,6 +56,22 @@ def test_phone(browser, base, width, theme):
     page.locator(f'html[data-theme="{theme}"]').wait_for(state="attached")
     check_bounds(page, width, prefix + " homepage")
     capture(page, ".intro-copy", prefix + "-homepage")
+    questions = page.locator("#selected-questions")
+    question_toggle = page.locator("#questions-toggle")
+    assert questions.is_hidden()
+    assert question_toggle.get_attribute("aria-expanded") == "false"
+    assert page.locator("[data-related-papers]:visible").count() == 0
+    if theme == "day":
+        assert page.locator(".intro-question").evaluate("(el) => getComputedStyle(el).color") == "rgb(23, 23, 23)"
+    question_toggle.click()
+    questions.wait_for(state="visible")
+    assert question_toggle.get_attribute("aria-expanded") == "true"
+    check_bounds(page, width, prefix + " selected questions")
+    capture(page, "#selected-questions", prefix + "-questions")
+    question_toggle.click()
+    questions.wait_for(state="hidden")
+    question_toggle.click()
+    questions.wait_for(state="visible")
 
     colors = []
     for i in range(3):
@@ -72,8 +88,17 @@ def test_phone(browser, base, width, theme):
         check_bounds(page, width, prefix + f" related {i+1}")
     assert len(set(colors)) == 1
     capture(page, "#papers", prefix + "-related")
+    question_toggle.click()
+    questions.wait_for(state="hidden")
+    page.locator("#papers").wait_for(state="hidden")
+    question_toggle.click()
+    questions.wait_for(state="visible")
+    page.locator("[data-related-papers]").first.click()
+    page.locator("#papers.showing-related-papers[open]").wait_for()
     page.locator("#browse-papers").click()
     page.locator("#papers[open]:not(.showing-related-papers)").wait_for()
+    questions.wait_for(state="hidden")
+    assert question_toggle.get_attribute("aria-expanded") == "false"
     assert panel_color(page, "#papers") == colors[0]
     assert page.locator("#papers thead").count() == 0
     assert page.locator("#paper-rows tr[id^='paper-']").count() > 0

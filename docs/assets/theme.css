@@ -5,11 +5,11 @@ html[data-theme] {
   --page: #f7fafc;
   --surface: #ffffff;
   --panel: #e7eef5;
-  --ink: #22303a;
-  --muted: #40566b;
+  --ink: #171717;
+  --muted: #333333;
   --edge: #c6d7e5;
-  --link: #225f99;
-  --heading: #285f8f;
+  --link: #171717;
+  --heading: #171717;
   --masthead: #ffffff;
   --accent: #397fb7;
   --blue: #2f79b4;
@@ -673,4 +673,35 @@ html[data-theme] .paper-list-heading { color: var(--heading); }
   html[data-theme] body > #main.reading-page { padding: 18px 16px 28px; }
   html[data-theme] .reading-page h1 { font-size: 24px; }
   html[data-theme] .reading-page nav[aria-label="Sections"] a { min-height: 44px; }
+}
+
+/* Keep the home page brief: the questions are an optional, compact disclosure. */
+html[data-theme] .home-actions { margin-block: 16px 14px; }
+html[data-theme] #selected-questions[hidden] { display: none; }
+html[data-theme] #selected-questions:not([hidden]) {
+  margin-block: 0 12px;
+  padding: 12px clamp(10px, 2vw, 20px) 8px;
+  border: 1px solid var(--publication-edge);
+  border-inline-start-width: 3px;
+  border-radius: 3px;
+  background: var(--publication-fill);
+}
+html[data-theme] #selected-questions .featured-grid { gap: 14px; }
+html[data-theme] #selected-questions .featured-paper { padding: 0; border-top: 0; }
+html[data-theme] #selected-questions .featured-paper + .featured-paper { border-inline-start: 1px solid var(--publication-edge); padding-inline-start: 14px; }
+html[data-theme] #selected-questions .featured-paper h3 { color: var(--ink); }
+html[data-theme] #selected-questions .featured-action { min-height: 44px; margin-top: auto; }
+html[data-theme="day"] .home-primary { border-color: var(--accent); }
+html[data-theme="day"] :is(.intro-copy, .intro-question) { color: var(--ink); }
+html[data-theme="day"] .citation-chart .citation-year-button:is(:hover, :focus-visible, [aria-expanded="true"]) .chart-bar { fill: var(--blue); }
+@media (max-width: 650px) {
+  html[data-theme] .home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html[data-theme] .home-actions > button { padding: 8px 7px; min-width: 0; text-align: center; line-height: 1.3; }
+  html[data-theme] #selected-questions .featured-grid { gap: 0; }
+  html[data-theme] #selected-questions .featured-paper + .featured-paper {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-top: 1px solid var(--publication-edge);
+    padding-top: 10px;
+  }
 }
