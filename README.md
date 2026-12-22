@@ -4,7 +4,7 @@ The current Markoff preprint is [Uniqueness of Markoff numbers, Hexagon v5](http
 
 The [personal homepage](https://minhmath.github.io/) introduces the research, offers paper search, and links directly to the abstracts of three selected papers. Browse all papers opens the publication list. Email, CV, Where we may have met, and Online seminars appear below the selected papers. The illustration of surfaces and curves appears below the publication table. The [Online seminars section](https://minhmath.github.io/#seminars) links to the Hyperbolic Geometry & Related Topics Online Seminar. The public CV is hosted in [docs/assets/cv.pdf](docs/assets/cv.pdf). `scripts/build_site.py` rebuilds the pages during every deployment.
 
-The [Papers section](https://minhmath.github.io/#papers) lists papers, authors, publication details, and First online dates, newest first within each group. The standalone [embed](https://minhmath.github.io/embed.html) uses the same publication list. Citation counts, citing works, yearly history, and co-author statistics are available on the separate [citation archive](https://minhmath.github.io/citations.html), linked discreetly below the papers.
+The [Papers section](https://minhmath.github.io/#papers) lists papers, authors, publication details, newest first within each group. The standalone [embed](https://minhmath.github.io/embed.html) uses the same publication list. First online dates, citation counts, citing works, yearly history, and co-author statistics are available on the separate [citation archive](https://minhmath.github.io/citations.html), linked discreetly below the papers.
 
 The [citation report](CITATIONS.md) and [normalized ledger](docs/ledger.json) contain counts, evidence, and collection limitations. The bibliography-verified count is a lower bound; separately marked Google Scholar listings await full-text verification. Missing coverage does not establish zero citations.
 
@@ -49,7 +49,7 @@ The original 712 × 716 uploaded portrait is retained in `docs/assets/portrait.p
 
 Self citations count citing works that include Nhat Minh Doan. Citations by collaborators without him count as non-self. Each distinct citing work counts once per target paper, including across Zenodo versions.
 
-The publication list uses unnumbered entries with linked titles, authors, publication details, and an Abstract control. Papers and Other writings default to newest first; the date header toggles sort order. Citation sorting and the expandable citing lists are available only on the citation archive. Abstracts open in a padded panel; formulas are typeset when opened.
+The publication list uses unnumbered entries with linked titles, authors, publication details, and an Abstract control. Papers and Other writings are newest first. Date and citation sorting, and the expandable citing lists, are available only on the citation archive. Abstracts open in a padded panel; formulas are typeset when opened.
 
 The CV retains the original links to the Maths, Magic and Maryam comic, the doctoral thesis award announcement, and SASEA fellowship page. Its homepage link points to the GitHub site. The embedded vector pages preserve every link in the downloadable PDF.
 

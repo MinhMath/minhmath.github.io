@@ -104,12 +104,13 @@
 @media(max-width:650px){.insight-heading{margin-bottom:14px}}
 
 /* Keep citation metrics off the public publication list. */
-.papers-content .publication-table th:last-child,.papers-content .citation-table th:nth-child(2){width:140px}
+.papers-content .citation-table th:nth-child(2){width:140px}
 .papers-content .citation-table th:last-child{width:104px}
+.papers-content .publication-table th:last-child{width:auto;text-align:left;white-space:normal}
 .citation-archive-link{margin:12px 0 0;padding:0 12px;font-size:13px;text-align:right}
 .citation-archive-link a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .showing-related-papers .citation-archive-link{display:none}
-.archive-content{max-width:1000px;padding-block:24px 36px}
+ .archive-content{max-width:1080px;padding:24px clamp(24px,6vw,80px) 36px}
 html[data-theme] .citation-archive>.site-header{max-width:1080px;margin-inline:auto;--masthead-inline-padding:clamp(24px,calc((100% - 1000px)/2),40px)}
 .archive-content h1{font-size:26px;margin:14px 0 12px}
-@media(max-width:650px){.papers-content .publication-table th:last-child,.papers-content .citation-table th:nth-child(2){width:108px}.papers-content .citation-table th:last-child{width:82px}.papers-content .paper-sort{font-size:11px}.citation-archive-link{padding:0 5px}.archive-content{width:calc(100% - 24px)}.citation-archive .abstract-details>summary{max-width:100%;white-space:normal;font-size:11px}}
+@media(max-width:650px){.papers-content .citation-table th:nth-child(2){width:108px}.papers-content .citation-table th:last-child{width:82px}.papers-content .paper-sort{font-size:11px}.citation-archive-link{padding:0 5px}.archive-content{width:100%;padding-inline:16px}.citation-archive .abstract-details>summary{max-width:100%;white-space:normal;font-size:11px}}

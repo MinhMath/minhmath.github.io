@@ -141,24 +141,24 @@ def paper_rows(papers,grouped=True,show_citations=False):
     pass
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
   count_text=str(count) if count else '<span class="empty">—</span>'
-  citation_cell=f'<td class="citation-count">{count_text}</td>' if show_citations else ''
+  citation_cell=f'<td class="date">{date_link}</td><td class="citation-count">{count_text}</td>' if show_citations else ''
   return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy">'
           f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{static_abstract(p)}'
-          f'</div></td><td class="date">{date_link}</td>{citation_cell}</tr>')
+          f'</div></td>{citation_cell}</tr>')
  if not grouped:return '\n'.join(row(p) for p in ordered)
  main=[row(p) for p in ordered if p.get('section')!='other']
  other=[row(p) for p in ordered if p.get('section')=='other']
- if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 2}"><h2>Other writings</h2></td></tr>',*other]
+ if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>Other writings</h2></td></tr>',*other]
  return '\n'.join(main)
 
 def papers_table(papers,grouped=True,show_citations=False):
- citation_header='<th scope="col">Cited by</th>' if show_citations else ''
+ citation_header='<th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th>' if show_citations else ''
  table_class='citation-table' if show_citations else 'publication-table'
  return f'''<div id="paper-load" class="paper-load" hidden>
  <span id="paper-load-status" role="status"></span>
  <button id="paper-load-retry" type="button" hidden>Try again</button>
 </div>
-<table class="{table_class}" aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th>{citation_header}</tr></thead><tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
+<table class="{table_class}" aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th>{citation_header}</tr></thead><tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
 
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
