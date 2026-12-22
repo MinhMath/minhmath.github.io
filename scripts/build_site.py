@@ -119,6 +119,12 @@ def paper_rows(papers,grouped=True,show_citations=False):
     counts[key]=counts.get(key,0)+1
  ordered=sorted(papers,key=lambda p:p.get('display_title',p['title']).casefold())
  ordered.sort(key=lambda p:p.get('first_online') or '',reverse=True)
+ # The public bibliography foregrounds the more recent arXiv torus preprint;
+ # the citation archive retains true earliest-online ordering.
+ if not show_citations:
+  positions={p['id']:i for i,p in enumerate(ordered)}
+  if 'DDD' in positions and 'density' in positions and positions['DDD']>positions['density']:
+   ordered.insert(positions['density'],ordered.pop(positions['DDD']))
  def punctuate(value):
   value=str(value or '').strip()
   return value if not value or value[-1] in '.!?' else value+'.'
@@ -161,8 +167,20 @@ def papers_table(papers,grouped=True,show_citations=False):
 <table class="{table_class}" aria-label="List of papers">{citation_header}<tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
 
 def papers_panel(papers):
+ main=[p for p in papers if p.get('section')!='other']
+ other=[p for p in papers if p.get('section')=='other']
  return f'''<div class="papers-content">
-{papers_table(papers)}
+<div id="paper-load" class="paper-load" hidden>
+ <span id="paper-load-status" role="status"></span>
+ <button id="paper-load-retry" type="button" hidden>Try again</button>
+</div>
+<div class="publication-box" id="main-paper-box">
+ <table class="publication-table" aria-label="List of papers"><tbody id="paper-rows">{paper_rows(main,grouped=False)}</tbody></table>
+</div>
+<section class="publication-box ai-writing-box" id="ai-writing-box" aria-labelledby="ai-writing-heading"{' hidden' if not other else ''}>
+ <h2 id="ai-writing-heading">AI-assisted writings (not yet fully digested)</h2>
+ <table class="publication-table" aria-labelledby="ai-writing-heading"><tbody id="other-paper-rows">{paper_rows(other,grouped=False)}</tbody></table>
+</section>
 <p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>
 </div>'''
 

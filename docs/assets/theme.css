@@ -705,3 +705,48 @@ html[data-theme="day"] .citation-chart .citation-year-button:is(:hover, :focus-v
     padding-top: 10px;
   }
 }
+
+/* The complete bibliography is presented as two genuinely separate boxes.
+   Related-paper views retain one compact blue panel, with no group labels. */
+html[data-theme] { --writing-fill: #edf1f5; --writing-edge: #bfccd8; }
+html[data-theme="night"] { --writing-fill: #303b49; --writing-edge: #788c9e; }
+html[data-theme] main #papers[open]:not(.showing-related-papers) {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+html[data-theme] #papers[open]:not(.showing-related-papers) > .papers-content { padding-block: 0 8px; }
+html[data-theme] #papers .publication-box[hidden] { display: none; }
+html[data-theme] #papers:not(.showing-related-papers) .publication-box {
+  background: var(--publication-fill);
+  border: 1px solid var(--publication-edge);
+  border-inline-start-width: 3px;
+  border-radius: 3px;
+  padding: 4px clamp(10px, 2vw, 22px);
+}
+html[data-theme] #papers:not(.showing-related-papers) .ai-writing-box {
+  background: var(--writing-fill);
+  border-color: var(--writing-edge);
+  margin-top: 14px;
+}
+html[data-theme] #papers:not(.showing-related-papers) .ai-writing-box td { border-color: var(--writing-edge); }
+html[data-theme] #papers .ai-writing-box h2 {
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+  padding: 10px 0 8px;
+  border-bottom: 1px solid var(--writing-edge);
+  overflow-wrap: anywhere;
+}
+html[data-theme] #papers .publication-box tbody > tr:last-child > td { border-bottom: 0; }
+html[data-theme] #papers.showing-related-papers .ai-writing-box h2 { display: none; }
+html[data-theme] #papers.showing-related-papers .publication-box { background: transparent; border: 0; margin: 0; padding: 0; }
+html[data-theme] #papers.showing-related-papers .publication-box:not([hidden]) + .publication-box:not([hidden]) {
+  border-top: 1px solid var(--related-edge);
+}
+@media (max-width: 650px) {
+  html[data-theme] #papers .ai-writing-box h2 { font-size: 13px; }
+  html[data-theme] #papers:not(.showing-related-papers) .ai-writing-box { margin-top: 12px; }
+}

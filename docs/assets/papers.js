@@ -133,6 +133,9 @@ function loadMath(){
  return mathReady;
 }
 const tableBody=document.getElementById('paper-rows');
+const otherTableBody=document.getElementById('other-paper-rows');
+const paperBodies=[tableBody,otherTableBody].filter(Boolean);
+const paperRowsRoot=otherTableBody?tableBody.closest('.papers-content'):tableBody;
 const showCitations=document.body.classList.contains('citation-archive');
 
 function installPaperSorting(data){
@@ -211,18 +214,18 @@ function installPaperSorting(data){
  updateHeaders();
 }
 
-tableBody.addEventListener('click',event=>{
+paperRowsRoot.addEventListener('click',event=>{
  const button=event.target.closest('.citation-toggle');if(!button)return;
  const row=document.getElementById(button.getAttribute('aria-controls'));
  const opening=button.getAttribute('aria-expanded')!=='true';row.hidden=!opening;button.setAttribute('aria-expanded',String(opening));
 });
 function closeOtherAbstracts(active){
  // Older browsers ignore the name attribute on details elements.
- for(const details of tableBody.querySelectorAll('.abstract-details[open]')){
+ for(const details of paperRowsRoot.querySelectorAll('.abstract-details[open]')){
   if(details!==active)details.open=false;
  }
 }
-tableBody.addEventListener('toggle',event=>{
+paperRowsRoot.addEventListener('toggle',event=>{
  const panel=event.target;
  if(!panel.matches('.abstract-details')||!panel.open)return;
  closeOtherAbstracts(panel);
@@ -257,6 +260,10 @@ function loadPapers(){
  fetch(showCitations?'ledger.json':'papers.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(payload=>{
   const data=showCitations?payload:{papers:payload,citations:[]};
   const allPapers=[...data.papers].sort(newestFirst);
+  if(!showCitations){
+   const torus=allPapers.findIndex(p=>p.id==='DDD'),density=allPapers.findIndex(p=>p.id==='density');
+   if(density>=0&&torus>density)allPapers.splice(density,0,allPapers.splice(torus,1)[0]);
+  }
   const renderPaper=p=>{
    const base='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy">'+bibliography(p,paperUrl(p),'',p.id)+'</div></td>';
    if(!showCitations)return base+'</tr>';
@@ -273,10 +280,15 @@ function loadPapers(){
    {papers:allPapers.filter(p=>p.section!=='other')},
    {title:'AI-assisted writings (not yet fully digested)',papers:allPapers.filter(p=>p.section==='other')}
   ]:[{papers:allPapers}];
-  const previouslyOpen=tableBody.querySelector('tr[id^="paper-"] .abstract-details[open]')?.closest('tr')?.id;
-  tableBody.innerHTML=sections.filter(section=>section.papers.length).map(section=>
-   (section.title?'<tr class="paper-section"><td colspan="'+(showCitations?3:1)+'"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
-  ).join('');
+  const previouslyOpen=paperRowsRoot.querySelector('tr[id^="paper-"] .abstract-details[open]')?.closest('tr')?.id;
+  if(otherTableBody){
+   tableBody.innerHTML=sections[0].papers.map(renderPaper).join('');
+   otherTableBody.innerHTML=sections[1].papers.map(renderPaper).join('');
+  }else{
+   tableBody.innerHTML=sections.filter(section=>section.papers.length).map(section=>
+    (section.title?'<tr class="paper-section"><td colspan="'+(showCitations?3:1)+'"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
+   ).join('');
+  }
   if(showCitations)installPaperSorting(data);
   if(showCitations)document.getElementById('totals').innerHTML='<span>Total recorded: <strong>'+data.counts.total_citations+'</strong></span>';
   if(citationChart)renderPaperInsights(data);
@@ -309,9 +321,12 @@ function selectPaperView(id){
   else if(id==='papers'||id.startsWith('paper-'))setQuestionsOpen(false);
   papersPanel.setAttribute('aria-label',related?'Related papers':'Browse all papers');
   papersPanel.classList.toggle('showing-related-papers',Boolean(related));
-  for(const row of tableBody.children){
-   const paperId=row.id.replace(/^(paper|cited)-/,'');
-   row.classList.toggle('unrelated-paper',Boolean(related&&!related.includes(paperId)));
+  for(const body of paperBodies){
+   for(const row of body.children){
+    const paperId=row.id.replace(/^(paper|cited)-/,'');
+    row.classList.toggle('unrelated-paper',Boolean(related&&!related.includes(paperId)));
+   }
+   if(otherTableBody)body.closest('.publication-box').hidden=!body.querySelector('tr[id^="paper-"]:not(.unrelated-paper)');
   }
  }
  document.querySelectorAll('.paper-selected').forEach(row=>row.classList.remove('paper-selected'));

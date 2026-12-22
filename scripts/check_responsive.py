@@ -82,7 +82,7 @@ def test_phone(browser, base, width, theme):
         page.locator("#paper-load").wait_for(state="hidden")
         assert not page.locator("#papers thead").count()
         assert not page.locator("#papers .related-papers-heading, #papers .related-result").count()
-        visible_ids = page.locator("#paper-rows tr[id^='paper-']:visible").evaluate_all("(rows) => rows.map(row => row.id.slice(6))")
+        visible_ids = page.locator("#papers tr[id^='paper-']:visible").evaluate_all("(rows) => rows.map(row => row.id.slice(6))")
         assert set(visible_ids) == set(expected), (prefix, i, visible_ids, expected)
         colors.append(panel_color(page, "#papers"))
         check_bounds(page, width, prefix + f" related {i+1}")
@@ -99,19 +99,27 @@ def test_phone(browser, base, width, theme):
     page.locator("#papers[open]:not(.showing-related-papers)").wait_for()
     questions.wait_for(state="hidden")
     assert question_toggle.get_attribute("aria-expanded") == "false"
-    assert panel_color(page, "#papers") == colors[0]
+    assert panel_color(page, "#main-paper-box") == colors[0]
+    assert panel_color(page, "#ai-writing-box") != panel_color(page, "#main-paper-box")
     assert page.locator("#papers thead").count() == 0
-    assert page.locator("#paper-rows tr[id^='paper-']").count() > 0
+    main_ids = page.locator("#paper-rows tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)")
+    assert main_ids.index("paper-DDD") < main_ids.index("paper-density")
+    assert page.locator("#other-paper-rows tr[id^='paper-']").count() > 0
+    assert page.locator("#main-paper-box").bounding_box()["y"] + page.locator("#main-paper-box").bounding_box()["height"] < page.locator("#ai-writing-box").bounding_box()["y"]
     writing_heading = page.get_by_role("heading", name="AI-assisted writings (not yet fully digested)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " writings heading clips"
     check_bounds(page, width, prefix + " all papers")
-    capture(page, "#paper-rows tr.paper-section h2", prefix + "-writings-heading")
+    capture(page, "#ai-writing-heading", prefix + "-writings-heading")
     page.locator("#paper-rows .abstract-details > summary").first.click()
     page.locator("#paper-rows .abstract-details[open] .detail-content").wait_for()
     assert panel_color(page, "#paper-rows .abstract-details[open] .detail-content") != colors[0]
     check_bounds(page, width, prefix + " abstract")
     capture(page, "#paper-rows .abstract-details[open]", prefix + "-abstract")
+    page.locator("#other-paper-rows .abstract-details > summary").first.click()
+    page.locator("#other-paper-rows .abstract-details[open] .detail-content").wait_for()
+    assert page.locator("#paper-rows .abstract-details[open]").count() == 0
+    check_bounds(page, width, prefix + " AI-assisted abstract")
 
     for section in ("cv", "where-we-may-have-met", "seminars"):
         page.locator(f"#{section} > summary").click()
