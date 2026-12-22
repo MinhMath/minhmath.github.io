@@ -1,36 +1,37 @@
 html[data-theme] {
-  --surround: #d6e1d6;
-  --hex-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23608373%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
-  --margin-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23a5baa8%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
-  --page: #edf2ec;
-  --surface: #fafbf6;
-  --panel: #e3ece3;
-  --ink: #15251c;
-  --muted: #34493b;
-  --edge: #bac8bc;
-  --link: #174f33;
-  --heading: #183d29;
-  --masthead: #fafbf6;
-  --accent: #9b713c;
-  --blue: #226247;
+  --surround: #e9f0f6;
+  --hex-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%237fa4c2%22%20stroke-opacity%3D%22.10%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
+  --margin-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23a1b8cc%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
+  --page: #f7fafc;
+  --surface: #ffffff;
+  --panel: #e7eef5;
+  --ink: #22303a;
+  --muted: #40566b;
+  --edge: #c6d7e5;
+  --link: #225f99;
+  --heading: #285f8f;
+  --masthead: #ffffff;
+  --accent: #397fb7;
+  --blue: #2f79b4;
   --mono: 'Courier New', ui-monospace, monospace;
   color-scheme: light;
   background: var(--surround);
 }
 html[data-theme="night"] {
-  --surround: #242c28;
-  --hex-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23a5baa8%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
-  --page: #2d3530;
-  --surface: #353f38;
-  --panel: #414c43;
-  --ink: #f3f5ed;
-  --muted: #dce4d5;
-  --edge: #738371;
-  --link: #c2e6cc;
-  --heading: #edf3e5;
-  --masthead: #303b33;
-  --accent: #cfb481;
-  --blue: #b4dec2;
+  --margin-pattern: var(--hex-pattern);
+  --surround: #161f2b;
+  --hex-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2255.426%22%20viewBox%3D%220%200%2096%2055.426%22%3E%3Cpath%20d%3D%22M16%200H48L64%2027.713%2048%2055.426H16L0%2027.713Z%20M64%2027.713H96%22%20fill%3D%22none%22%20stroke%3D%22%23a1b8cc%22%20stroke-opacity%3D%22.10%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fsvg%3E");
+  --page: #202b39;
+  --surface: #273647;
+  --panel: #304256;
+  --ink: #edf3fa;
+  --muted: #c5d5e5;
+  --edge: #657e97;
+  --link: #a8d5fc;
+  --heading: #c5e0fa;
+  --masthead: #202d3c;
+  --accent: #79b8ed;
+  --blue: #9acdf6;
   color-scheme: dark;
 }
 html[data-theme] body {
@@ -66,7 +67,7 @@ html[data-theme] .site-header {
   border-bottom: 2px solid var(--accent);
 }
 html[data-theme] .site-header .site-name {
-  color: var(--ink);
+  color: var(--heading);
   min-width: 0;
   max-width: none;
   font: 600 clamp(14px, 2vw, 18px)/1.35 var(--mono);
@@ -444,24 +445,24 @@ html[data-theme] .home-intro {
 /* Expanded content has its own solid surface, distinct from the patterned page.
    Related papers and the full publication list share a blue surface. */
 html[data-theme] {
-  --disclosure-fill: #dbe9df;
-  --disclosure-edge: #91aa99;
-  --publication-fill: #dce9ee;
-  --publication-edge: #90aebc;
-  --related-fill: #dce9ee;
-  --related-edge: #90aebc;
-  --abstract-fill: #f7faf3;
-  --abstract-edge: #9caf9c;
+  --disclosure-fill: #e8eff5;
+  --disclosure-edge: #b2c6d7;
+  --publication-fill: #e1eef9;
+  --publication-edge: #a6c4de;
+  --related-fill: #e1eef9;
+  --related-edge: #a6c4de;
+  --abstract-fill: #f7fafc;
+  --abstract-edge: #b2c6d7;
 }
 html[data-theme="night"] {
-  --disclosure-fill: #3c5043;
-  --disclosure-edge: #75917c;
-  --publication-fill: #344b52;
-  --publication-edge: #718f9e;
-  --related-fill: #344b52;
-  --related-edge: #718f9e;
-  --abstract-fill: #465448;
-  --abstract-edge: #829781;
+  --disclosure-fill: #2e3c4c;
+  --disclosure-edge: #758ba1;
+  --publication-fill: #293f56;
+  --publication-edge: #6d98bf;
+  --related-fill: #293f56;
+  --related-edge: #6d98bf;
+  --abstract-fill: #354354;
+  --abstract-edge: #798fa5;
 }
 html[data-theme] main details[open]:not(.abstract-details):not(.email-disclosure),
 html[data-theme] .email-row:has(.email-disclosure[open]) {
