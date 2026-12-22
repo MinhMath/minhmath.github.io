@@ -432,10 +432,6 @@ def main():
    <summary>Where we may have met</summary>
 {meetings_panel()}
   </details>
-  <details class="bio-section" name="bio-section" id="seminars">
-   <summary>Online seminars</summary>
-   <div class="seminar-link">{external('https://sites.google.com/view/nhatminhdoan','Hyperbolic Geometry & Related Topics Online Seminar')}</div>
-  </details>
   <script>
    const bioSections = document.querySelectorAll('details[name="bio-section"]');
    function closeOtherBioSections(activeSection) {{
@@ -471,10 +467,13 @@ def main():
  (DOCS/'index.html').write_text(content,encoding='utf-8')
  (DOCS/'embed.html').write_text(papers_embed(papers),encoding='utf-8')
  (DOCS/'citations.html').write_text(citation_archive(papers),encoding='utf-8')
- for section,label in [('papers','List of papers'),('cv','CV'),('seminars','Online seminars')]:
+ for section,label in [('papers','List of papers'),('cv','CV')]:
   directory=DOCS/section
   directory.mkdir(exist_ok=True)
   (directory/'index.html').write_text(redirect_section(section,label),encoding='utf-8')
+ # Existing seminar bookmarks continue to reach the seminar's own website.
+ (DOCS/'seminars').mkdir(exist_ok=True)
+ (DOCS/'seminars/index.html').write_text("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Online seminars — Nhat Minh Doan</title>\n<link rel=\"canonical\" href=\"https://sites.google.com/view/nhatminhdoan\">\n<meta http-equiv=\"refresh\" content=\"0;url=https://sites.google.com/view/nhatminhdoan\">\n</head><body><a href=\"https://sites.google.com/view/nhatminhdoan\">Hyperbolic Geometry &amp; Related Topics Online Seminar</a></body></html>\n",encoding='utf-8')
  (DOCS/'homepage/index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Nhat Minh Doan</title>
 <link rel="canonical" href="{BASE}">

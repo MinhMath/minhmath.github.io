@@ -163,11 +163,19 @@ html[data-theme="night"] .citation-chart .chart-grid {
 html[data-theme="night"] .citation-chart .chart-bar {
   fill: var(--accent);
 }
+/* PDF-exported SVG glyphs are dark and their page may be transparent.
+   Composite them over opaque white before inversion for readable night-mode pages. */
+html[data-theme] .cv-sheet > img { background-color: #fff; }
 html[data-theme="night"] .cv-sheet > img {
-  filter: brightness(.85);
+  filter: invert(1) hue-rotate(180deg) contrast(.88);
 }
 html[data-theme="night"] .cv-sheet {
-  background: var(--surface);
+  background: #0f0f0f;
+  outline: 1px solid var(--edge);
+}
+html[data-theme="night"] .cv-link:is(:hover, :focus-visible) {
+  background-color: rgb(121 184 237 / .16);
+  outline-color: var(--link);
 }
 html[data-theme="day"] .intro-illustration img {
   mix-blend-mode: multiply;

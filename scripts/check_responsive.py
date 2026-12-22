@@ -55,6 +55,8 @@ def test_phone(browser, base, width, theme):
     page.goto(base + "/", wait_until="domcontentloaded")
     page.locator(f'html[data-theme="{theme}"]').wait_for(state="attached")
     check_bounds(page, width, prefix + " homepage")
+    assert page.locator("#seminars").count() == 0
+    assert page.get_by_text("Online seminars", exact=True).count() == 0
     capture(page, ".intro-copy", prefix + "-homepage")
     questions = page.locator("#selected-questions")
     question_toggle = page.locator("#questions-toggle")
@@ -121,13 +123,20 @@ def test_phone(browser, base, width, theme):
     assert page.locator("#paper-rows .abstract-details[open]").count() == 0
     check_bounds(page, width, prefix + " AI-assisted abstract")
 
-    for section in ("cv", "where-we-may-have-met", "seminars"):
+    for section in ("cv", "where-we-may-have-met"):
         page.locator(f"#{section} > summary").click()
         page.locator(f"#{section}[open]").wait_for()
         page.locator("#papers").wait_for(state="hidden")
         assert panel_color(page, "#" + section) not in ("rgba(0, 0, 0, 0)", "transparent")
         check_bounds(page, width, prefix + " " + section)
         capture(page, f"#{section} > summary", prefix + "-" + section)
+        if section == "cv":
+            image = page.locator(".cv-sheet > img").first
+            image.scroll_into_view_if_needed()
+            page.wait_for_function("() => { const img = document.querySelector('.cv-sheet > img'); return img.complete && img.naturalWidth > 0; }")
+            assert image.evaluate("(el) => getComputedStyle(el).backgroundColor") == "rgb(255, 255, 255)"
+            assert ("invert(1)" in image.evaluate("(el) => getComputedStyle(el).filter")) == (theme == "night")
+            page.screenshot(path=SCREENSHOTS / (prefix + "-cv-page.png"), animations="disabled")
     page.locator(".email-toggle").click()
     page.locator(".email-disclosure[open]").wait_for()
     page.locator(".email-address").wait_for()
@@ -176,7 +185,7 @@ def test_phone(browser, base, width, theme):
         if path == "/o/":
             capture(page, "main h1", prefix + "-notes")
     assert not errors, (prefix, errors)
-    print(f"PASS {prefix}: homepage, 3 related views, full papers, abstract, CV, meetings, seminars, email, archive, citing records, yearly details, embed, research pages", flush=True)
+    print(f"PASS {prefix}: homepage, 3 related views, full papers, abstract, CV, meetings, email, archive, citing records, yearly details, embed, research pages", flush=True)
     context.close()
 
 
