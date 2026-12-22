@@ -49,7 +49,7 @@ The original 712 × 716 uploaded portrait is retained in `docs/assets/portrait.p
 
 Self citations count citing works that include Nhat Minh Doan. Citations by collaborators without him count as non-self. Each distinct citing work counts once per target paper, including across Zenodo versions.
 
-The publication list uses unnumbered entries with linked titles, authors, publication details, and an Abstract control. Papers and Other writings are newest first. Date and citation sorting, and the expandable citing lists, are available only on the citation archive. Abstracts open in a padded panel; formulas are typeset when opened.
+The publication list uses unnumbered entries with linked titles, authors, publication details, and an Abstract control. Papers and AI-assisted writings in progress are newest first. Date and citation sorting, and the expandable citing lists, are available only on the citation archive. Abstracts open in a padded panel; formulas are typeset when opened.
 
 The CV retains the original links to the Maths, Magic and Maryam comic, the doctoral thesis award announcement, and SASEA fellowship page. Its homepage link points to the GitHub site. The embedded vector pages preserve every link in the downloadable PDF.
 

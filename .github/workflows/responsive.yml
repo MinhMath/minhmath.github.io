@@ -1,0 +1,47 @@
+name: Mobile layout check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docs/assets/*.css"
+      - "docs/assets/*.js"
+      - "docs/index.html"
+      - "docs/embed.html"
+      - "docs/citations.html"
+      - "scripts/build_site.py"
+      - "scripts/check_responsive.py"
+      - ".github/workflows/responsive.yml"
+permissions:
+  contents: read
+concurrency:
+  group: responsive-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build website
+        run: |
+          python generate_report.py
+          python scripts/build_site.py
+      - name: Install browser test tools
+        run: |
+          python -m pip install playwright
+          if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Check mobile layouts in both themes
+        run: python scripts/check_responsive.py
+      - name: Preserve responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-screenshots
+          path: responsive-screenshots/
+          if-no-files-found: ignore

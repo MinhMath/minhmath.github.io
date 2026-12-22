@@ -266,7 +266,7 @@ function loadPapers(){
   };
   const sections=papersPanel||showCitations?[
    {papers:allPapers.filter(p=>p.section!=='other')},
-   {title:'Other writings',papers:allPapers.filter(p=>p.section==='other')}
+   {title:'AI-assisted writings in progress',papers:allPapers.filter(p=>p.section==='other')}
   ]:[{papers:allPapers}];
   const previouslyOpen=tableBody.querySelector('tr[id^="paper-"] .abstract-details[open]')?.closest('tr')?.id;
   tableBody.innerHTML=sections.filter(section=>section.papers.length).map(section=>
@@ -320,7 +320,7 @@ function selectPaperView(id){
  if(id==='papers')return;
  if(related){
   closeOtherAbstracts();
-  relatedHeading.querySelector('h2').focus({preventScroll:true});
+  relatedHeading.focus({preventScroll:true});
   relatedHeading.scrollIntoView({block:'start'});
   return;
  }

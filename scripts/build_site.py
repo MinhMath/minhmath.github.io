@@ -148,17 +148,17 @@ def paper_rows(papers,grouped=True,show_citations=False):
  if not grouped:return '\n'.join(row(p) for p in ordered)
  main=[row(p) for p in ordered if p.get('section')!='other']
  other=[row(p) for p in ordered if p.get('section')=='other']
- if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>Other writings</h2></td></tr>',*other]
+ if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>AI-assisted writings in progress</h2></td></tr>',*other]
  return '\n'.join(main)
 
 def papers_table(papers,grouped=True,show_citations=False):
- citation_header='<th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th>' if show_citations else ''
+ citation_header='<thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th></tr></thead>' if show_citations else ''
  table_class='citation-table' if show_citations else 'publication-table'
  return f'''<div id="paper-load" class="paper-load" hidden>
  <span id="paper-load-status" role="status"></span>
  <button id="paper-load-retry" type="button" hidden>Try again</button>
 </div>
-<table class="{table_class}" aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th>{citation_header}</tr></thead><tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
+<table class="{table_class}" aria-label="List of papers">{citation_header}<tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
 
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
@@ -171,7 +171,7 @@ def related_results():
 
 def papers_panel(papers):
  return f'''<div class="papers-content">
-<div class="related-papers-heading" hidden><h2 tabindex="-1">Related papers</h2>
+<div class="related-papers-heading" role="region" aria-label="Related papers" tabindex="-1" hidden>
 {related_results()}
 </div>
 {papers_table(papers)}

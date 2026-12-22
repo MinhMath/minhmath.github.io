@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Exercise real mobile layouts of the built personal site in Chromium."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import shutil
+
+from playwright.sync_api import sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCREENSHOTS = ROOT / "responsive-screenshots"
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def check_bounds(page, width, label):
+    sizes = page.evaluate("""() => {
+        const html = document.documentElement;
+        const main = document.querySelector('main');
+        const rect = main.getBoundingClientRect();
+        return { viewport: innerWidth, document: html.scrollWidth, left: rect.left, right: rect.right };
+    }""")
+    assert sizes["viewport"] <= width + 1, (label, sizes)
+    assert sizes["document"] <= width + 1, (label, sizes)
+    assert sizes["left"] >= -1 and sizes["right"] <= width + 1, (label, sizes)
+
+
+def panel_color(page, selector):
+    return page.locator(selector).evaluate("(el) => getComputedStyle(el).backgroundColor")
+
+
+def capture(page, selector, name):
+    target = page.locator(selector)
+    target.scroll_into_view_if_needed()
+    page.screenshot(path=SCREENSHOTS / (name + ".png"), animations="disabled")
+
+
+def test_phone(browser, base, width, theme):
+    context = browser.new_context(
+        viewport={"width": width, "height": 844}, device_scale_factor=1,
+        is_mobile=True, has_touch=True, color_scheme="dark" if theme == "night" else "light",
+        reduced_motion="reduce",
+    )
+    # The test is about the local pages; avoid reporting analytics or loading external assets.
+    context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    prefix = f"{width}-{theme}"
+    page.goto(base + "/", wait_until="domcontentloaded")
+    page.locator(f'html[data-theme="{theme}"]').wait_for(state="attached")
+    check_bounds(page, width, prefix + " homepage")
+
+    colors = []
+    for i in range(3):
+        page.locator("[data-related-papers]").nth(i).click()
+        page.locator("#papers.showing-related-papers[open]").wait_for()
+        page.locator("#paper-load").wait_for(state="hidden")
+        assert not page.locator("#papers thead").count()
+        assert not page.locator(".related-papers-heading h2").count()
+        assert page.locator("#papers .related-result:visible").count() == 1
+        colors.append(panel_color(page, "#papers"))
+        check_bounds(page, width, prefix + f" related {i+1}")
+    assert len(set(colors)) == 1
+    capture(page, "#papers", prefix + "-related")
+    page.locator("#browse-papers").click()
+    page.locator("#papers[open]:not(.showing-related-papers)").wait_for()
+    assert panel_color(page, "#papers") == colors[0]
+    assert page.locator("#papers thead").count() == 0
+    assert page.locator("#paper-rows tr[id^='paper-']").count() > 0
+    assert page.get_by_role("heading", name="AI-assisted writings in progress").count() == 1
+    check_bounds(page, width, prefix + " all papers")
+    page.locator("#paper-rows .abstract-details > summary").first.click()
+    page.locator("#paper-rows .abstract-details[open] .detail-content").wait_for()
+    assert panel_color(page, "#paper-rows .abstract-details[open] .detail-content") != colors[0]
+    check_bounds(page, width, prefix + " abstract")
+    capture(page, "#paper-rows .abstract-details[open]", prefix + "-abstract")
+
+    for section in ("cv", "where-we-may-have-met", "seminars"):
+        page.locator(f"#{section} > summary").click()
+        page.locator(f"#{section}[open]").wait_for()
+        page.locator("#papers").wait_for(state="hidden")
+        assert panel_color(page, "#" + section) not in ("rgba(0, 0, 0, 0)", "transparent")
+        check_bounds(page, width, prefix + " " + section)
+    page.locator(".email-toggle").click()
+    page.locator(".email-disclosure[open]").wait_for()
+    page.locator(".email-address").wait_for()
+    check_bounds(page, width, prefix + " email")
+    capture(page, ".email-row", prefix + "-email")
+
+    page.goto(base + "/citations.html", wait_until="domcontentloaded")
+    page.locator(".citation-toggle").first.wait_for()
+    assert page.locator("thead th").count() == 3
+    assert page.locator(".archive-description, .archive-back, .archive-resources").count() == 0
+    assert page.locator("td.date").count() > 0
+    check_bounds(page, width, prefix + " archive")
+    capture(page, ".paper-insights", prefix + "-archive")
+    first = page.locator(".citation-toggle").first
+    row = first.get_attribute("aria-controls")
+    first.click()
+    page.locator("#" + row).wait_for()
+    assert page.locator("#" + row + " .citation-list li").count() > 0
+    check_bounds(page, width, prefix + " archive cited by")
+    page.locator("[data-citation-year]").last.click()
+    page.locator("#citation-year-records").wait_for()
+    check_bounds(page, width, prefix + " archive year")
+    capture(page, "#" + row, prefix + "-archive-citing")
+
+    page.goto(base + "/embed.html", wait_until="domcontentloaded")
+    page.locator("#paper-rows tr[id^='paper-']").first.wait_for()
+    assert page.locator("thead").count() == 0
+    assert page.locator("td.date").count() == 0
+    check_bounds(page, width, prefix + " embed")
+    assert not errors, (prefix, errors)
+    print(f"PASS {prefix}: homepage, 3 related views, full papers, abstract, CV, meetings, seminars, email, archive, citing records, yearly details, embed", flush=True)
+    context.close()
+
+
+def main():
+    SCREENSHOTS.mkdir(exist_ok=True)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT / "docs"))
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        with sync_playwright() as playwright:
+            chrome = shutil.which("google-chrome") or shutil.which("chromium")
+            options = {"headless": True, "args": ["--no-sandbox"]}
+            if chrome:
+                options["executable_path"] = chrome
+            browser = playwright.chromium.launch(**options)
+            for width in (320, 390, 430):
+                for theme in ("day", "night"):
+                    test_phone(browser, base, width, theme)
+            browser.close()
+    finally:
+        server.shutdown()
+
+
+if __name__ == "__main__":
+    main()

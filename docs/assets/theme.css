@@ -442,14 +442,14 @@ html[data-theme] .home-intro {
 
 
 /* Expanded content has its own solid surface, distinct from the patterned page.
-   Related papers and the full publication list intentionally use different tones. */
+   Related papers and the full publication list share a blue surface. */
 html[data-theme] {
   --disclosure-fill: #dbe9df;
   --disclosure-edge: #91aa99;
   --publication-fill: #dce9ee;
   --publication-edge: #90aebc;
-  --related-fill: #f2e8d4;
-  --related-edge: #bea678;
+  --related-fill: #dce9ee;
+  --related-edge: #90aebc;
   --abstract-fill: #f7faf3;
   --abstract-edge: #9caf9c;
 }
@@ -458,8 +458,8 @@ html[data-theme="night"] {
   --disclosure-edge: #75917c;
   --publication-fill: #344b52;
   --publication-edge: #718f9e;
-  --related-fill: #4b4031;
-  --related-edge: #b39b70;
+  --related-fill: #344b52;
+  --related-edge: #718f9e;
   --abstract-fill: #465448;
   --abstract-edge: #829781;
 }
@@ -535,4 +535,99 @@ html[data-theme] .citation-year-audit:not([hidden]) {
     white-space: normal;
     overflow-wrap: anywhere;
   }
+}
+
+
+/* Related results are already labelled by the selected question. */
+html[data-theme] #papers[open].showing-related-papers > .papers-content {
+  padding-block: 12px;
+}
+.showing-related-papers .related-papers-heading { margin: 0 0 4px; }
+.showing-related-papers .related-result {
+  margin: 0 0 4px;
+  line-height: 1.5;
+}
+.showing-related-papers table.publication-table thead,
+.showing-related-papers table.publication-table tbody > tr.paper-section { display: none; }
+.showing-related-papers table.publication-table td { padding: 10px 0; }
+.showing-related-papers table.publication-table tbody > tr:last-child > td { border-bottom: 0; }
+
+@media (max-width: 650px) {
+  html[data-theme] .intro { width: calc(100% - 32px); padding-block: 20px 28px; }
+  html[data-theme] .featured-papers { margin-top: 24px; }
+  html[data-theme] .featured-grid { gap: 10px; }
+  html[data-theme] .featured-paper { padding-top: 10px; }
+  html[data-theme] .featured-action { min-height: 44px; }
+  html[data-theme] .site-header { padding-inline: 16px; }
+  html[data-theme] .site-header .theme-toggle { min-height: 44px; }
+  html[data-theme] #papers[open].showing-related-papers > .papers-content { padding-block: 10px; }
+  html[data-theme] .showing-related-papers .related-result { font-size: 14px; }
+  html[data-theme] .detail-content { padding: 12px; }
+  html[data-theme] .abstract-text { text-align: left; }
+  html[data-theme] .email-row:has(.email-disclosure[open]) { row-gap: 4px; padding-bottom: 10px; }
+  html[data-theme] .email-row:has(.email-disclosure[open]) .email-address { flex-basis: 100%; }
+}
+
+/* Give archive titles the complete phone width. Dates and counts remain below
+   each entry, with the existing sorting controls at the top. */
+@media (max-width: 500px) {
+  html[data-theme] .citation-archive .citation-table,
+  html[data-theme] .citation-archive .citation-table :is(thead, tbody) { display: block; width: 100%; }
+  html[data-theme] .citation-archive .citation-table thead > tr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+  }
+  html[data-theme] .citation-archive .citation-table thead th {
+    width: auto;
+    padding: 10px 7px;
+    white-space: normal;
+  }
+  html[data-theme] .citation-archive .citation-table tbody > tr[id^="paper-"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--edge);
+  }
+  html[data-theme] .citation-archive .citation-table tbody > tr[id^="paper-"] > td {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  html[data-theme] .citation-archive .citation-table tbody > tr[id^="paper-"] > td:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 4px;
+  }
+  html[data-theme] .citation-archive .citation-table td.date,
+  html[data-theme] .citation-archive .citation-table td.citation-count {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 12px;
+    text-align: left;
+  }
+  html[data-theme] .citation-archive .citation-table td.citation-count { justify-content: flex-end; }
+  html[data-theme] .citation-archive .citation-table td.date::before {
+    content: "First online";
+    color: var(--muted);
+  }
+  html[data-theme] .citation-archive .citation-table td.citation-count::before {
+    content: "Cited by";
+    color: var(--muted);
+  }
+  html[data-theme] .citation-archive .citation-table tbody > tr.paper-section,
+  html[data-theme] .citation-archive .citation-table tbody > tr.paper-section > td { display: block; }
+  html[data-theme] .citation-archive .citation-table .citing-row:not([hidden]),
+  html[data-theme] .citation-archive .citation-table .citing-row:not([hidden]) > td {
+    display: block;
+    padding-inline: 0;
+  }
+  html[data-theme] .citation-archive .citation-list { margin-inline: 0; padding: 12px; }
+  html[data-theme] .citation-archive .citing-heading { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  html[data-theme] .citation-archive .citing-date { text-align: left; }
+  html[data-theme] .citation-archive .insight-heading { flex-wrap: wrap; gap: 6px; }
+  html[data-theme] .citation-archive .citation-toggle { min-height: 36px; padding-inline: 4px; }
 }
