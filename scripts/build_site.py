@@ -235,10 +235,7 @@ def citation_archive(papers):
 </head><body class="citation-archive">
 {header()}
 <main id="main" class="content-width archive-content papers-content" tabindex="-1">
- <p class="archive-back"><a href="/#papers">Back to publications</a></p>
  <h1>Citation archive</h1>
- <p class="archive-description">A working bibliography of publications citing my work, updated automatically. Counts are incomplete and include both bibliography-verified records and separately identified index listings. Select a count to browse the corresponding works.</p>
- <p class="archive-resources"><a href="https://github.com/MinhMath/minhmath.github.io/blob/main/CITATIONS.md">Detailed report and verification notes</a> · <a href="ledger.json">Full structured database (JSON)</a></p>
  <section class="paper-insights" id="paper-insights" aria-label="Citation history and co-authors" hidden>
  <section class="insight-box" aria-labelledby="coauthors-heading">
   <h2 id="coauthors-heading">Co-authors</h2>
@@ -251,7 +248,6 @@ def citation_archive(papers):
  </section>
 </section>
  {papers_table(papers,show_citations=True)}
- <noscript><p>For complete citing references and evidence without JavaScript, use the report or the structured database above.</p></noscript>
 </main></body></html>
 '''
 
