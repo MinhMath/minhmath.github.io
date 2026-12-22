@@ -133,11 +133,13 @@ function loadMath(){
  return mathReady;
 }
 const tableBody=document.getElementById('paper-rows');
+const showCitations=document.body.classList.contains('citation-archive');
 
 function installPaperSorting(data){
  const table=tableBody.closest('table');
  const headers=[...table.querySelectorAll('thead th')];
- const columns=[{key:'date',header:headers[1],label:'First online'},{key:'citations',header:headers[2],label:'Cited by'}];
+ const columns=[{key:'date',header:headers[1],label:'First online'}];
+ if(showCitations)columns.push({key:'citations',header:headers[2],label:'Cited by'});
  const papersById=new Map(data.papers.map(paper=>[paper.id,paper]));
  const citationCounts=new Map();
  for(const citation of data.citations){
@@ -153,7 +155,7 @@ function installPaperSorting(data){
    group.entries.push({row,paper:papersById.get(id),citingRow:document.getElementById('cited-'+id)});
   }
  }
- let sortKey='citations',sortDirection='descending';
+ let sortKey='date',sortDirection='descending';
  const status=document.createElement('p');
  status.className='sort-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  table.after(status);
@@ -247,28 +249,31 @@ function loadPapers(){
  paperLoad.hidden=false;
  paperLoadRetry.hidden=true;
  paperLoadStatus.textContent='Loading papers…';
- fetch('ledger.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(data=>{
+ fetch(showCitations?'ledger.json':'papers.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(payload=>{
+  const data=showCitations?payload:{papers:payload,citations:[]};
   const allPapers=[...data.papers].sort(newestFirst);
   const renderPaper=p=>{
+   const base='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy">'+bibliography(p,paperUrl(p),'',p.id)+'</div></td><td class="date">'+dateLink(p)+'</td>';
+   if(!showCitations)return base+'</tr>';
    const citations=data.citations.filter(c=>c.target===p.id&&(c.verified||c.listing_confirmed)).sort(newestFirst);
    const id='cited-'+p.id;
    const count=citations.length;
    const label=count+' citing '+(count===1?'work':'works');
    const control=count?'<button type="button" class="citation-toggle" aria-expanded="false" aria-controls="'+esc(id)+'" aria-label="'+label+'">'+count+'</button>':'<span class="empty">—</span>';
-   const main='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy">'+bibliography(p,paperUrl(p),'',p.id)+'</div></td><td class="date">'+dateLink(p)+'</td><td class="citation-count">'+control+'</td></tr>';
+   const main=base+'<td class="citation-count">'+control+'</td></tr>';
    const list=citations.length?'<tr class="citing-row" id="'+esc(id)+'" hidden><td colspan="3"><ul class="citation-list">'+citations.map(c=>'<li><div class="citing-heading"><div class="paper-copy">'+bibliography(c,sourceUrl(c),'title="'+esc(c.bibliography_status||'Bibliography reference verified')+'"')+'</div><div class="citing-date">'+dateLink(c)+'</div></div></li>').join('')+'</ul></td></tr>':'';
    return main+list;
   };
-  const sections=papersPanel?[
+  const sections=papersPanel||showCitations?[
    {papers:allPapers.filter(p=>p.section!=='other')},
    {title:'Other writings',papers:allPapers.filter(p=>p.section==='other')}
   ]:[{papers:allPapers}];
   const previouslyOpen=tableBody.querySelector('tr[id^="paper-"] .abstract-details[open]')?.closest('tr')?.id;
   tableBody.innerHTML=sections.filter(section=>section.papers.length).map(section=>
-   (section.title?'<tr class="paper-section"><td colspan="3"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
+   (section.title?'<tr class="paper-section"><td colspan="'+(showCitations?3:2)+'"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
   ).join('');
   installPaperSorting(data);
-  document.getElementById('totals').innerHTML='<span>Total citations: <strong>'+data.counts.total_citations+'</strong></span>';
+  if(showCitations)document.getElementById('totals').innerHTML='<span>Total recorded: <strong>'+data.counts.total_citations+'</strong></span>';
   if(citationChart)renderPaperInsights(data);
   paperLoad.hidden=true;
   if(!papersPanel||papersPanel.open){

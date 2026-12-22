@@ -108,11 +108,11 @@ def static_abstract(p):
          f'<div class="detail-content"><div class="abstract-text" id="abstract-{paper_id}">{escape(abstract)}</div>'
          f'<div class="abstract-source">{source}</div></div></details>')
 
-def paper_rows(papers,grouped=True):
- # The static table is a working fallback. papers.js enhances it when the ledger loads.
+def paper_rows(papers,grouped=True,show_citations=False):
+ # The static publication list remains usable without JavaScript.
  ledger_path=DOCS/'ledger.json'
  counts={}
- if ledger_path.is_file():
+ if show_citations and ledger_path.is_file():
   for citation in json.loads(ledger_path.read_text(encoding='utf-8')).get('citations',[]):
    if citation.get('verified') or citation.get('listing_confirmed'):
     key=citation.get('target')
@@ -141,21 +141,24 @@ def paper_rows(papers,grouped=True):
     pass
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
   count_text=str(count) if count else '<span class="empty">—</span>'
+  citation_cell=f'<td class="citation-count">{count_text}</td>' if show_citations else ''
   return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy">'
           f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{static_abstract(p)}'
-          f'</div></td><td class="date">{date_link}</td><td class="citation-count">{count_text}</td></tr>')
+          f'</div></td><td class="date">{date_link}</td>{citation_cell}</tr>')
  if not grouped:return '\n'.join(row(p) for p in ordered)
  main=[row(p) for p in ordered if p.get('section')!='other']
  other=[row(p) for p in ordered if p.get('section')=='other']
- if other:main+=['<tr class="paper-section"><td colspan="3"><h2>Other writings</h2></td></tr>',*other]
+ if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 2}"><h2>Other writings</h2></td></tr>',*other]
  return '\n'.join(main)
 
-def papers_table(papers,grouped=True):
+def papers_table(papers,grouped=True,show_citations=False):
+ citation_header='<th scope="col">Cited by</th>' if show_citations else ''
+ table_class='citation-table' if show_citations else 'publication-table'
  return f'''<div id="paper-load" class="paper-load" hidden>
  <span id="paper-load-status" role="status"></span>
  <button id="paper-load-retry" type="button" hidden>Try again</button>
 </div>
-<table aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th></tr></thead><tbody id="paper-rows">{paper_rows(papers,grouped)}</tbody></table>'''
+<table class="{table_class}" aria-label="List of papers"><thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th>{citation_header}</tr></thead><tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
 
 FEATURED_FINDINGS = {
  "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
@@ -172,17 +175,7 @@ def papers_panel(papers):
 {related_results()}
 </div>
 {papers_table(papers)}
-<section class="paper-insights" id="paper-insights" aria-label="Citation history and co-authors" hidden>
- <section class="insight-box" aria-labelledby="coauthors-heading">
-  <h2 id="coauthors-heading">Co-authors</h2>
-  <ul class="coauthor-list" id="coauthor-list"></ul>
- </section>
- <section class="insight-box" aria-labelledby="citation-chart-heading">
-  <div class="insight-heading"><h2 id="citation-chart-heading">Citations by year</h2><div class="totals" id="totals" aria-label="Citation totals"></div></div>
-  <div id="citation-chart"></div>
-  <div class="citation-audit" id="citation-year-records" hidden></div>
- </section>
-</section>
+<p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>
 </div>'''
 
 def featured_papers(papers):
@@ -225,7 +218,40 @@ def papers_embed(papers):
 </head><body class="papers-embed"><main class="papers-content">
 <h1 class="paper-list-heading">List of papers</h1>
 {papers_table(papers,grouped=False)}
-<div class="totals" id="totals" aria-label="Citation totals"></div>
+<p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>
+</main></body></html>
+'''
+
+def citation_archive(papers):
+ return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citation archive — Nhat Minh Doan</title>
+<link rel="canonical" href="{BASE}citations.html">
+<link rel="stylesheet" href="assets/site.css?v={asset_revision('site.css')}">
+<link rel="stylesheet" href="assets/papers.css?v={asset_revision('papers.css')}">
+<script defer src="assets/site.js?v={asset_revision('site.js')}" data-catalogue="papers.json"></script>
+<script defer src="assets/papers.js?v={asset_revision('papers.js')}"></script>
+</head><body class="citation-archive">
+{header()}
+<main id="main" class="content-width archive-content papers-content" tabindex="-1">
+ <p class="archive-back"><a href="/#papers">Back to publications</a></p>
+ <h1>Citation archive</h1>
+ <p class="archive-description">A working bibliography of publications citing my work, updated automatically. Counts are incomplete and include both bibliography-verified records and separately identified index listings. Select a count to browse the corresponding works.</p>
+ <p class="archive-resources"><a href="https://github.com/MinhMath/minhmath.github.io/blob/main/CITATIONS.md">Detailed report and verification notes</a> · <a href="ledger.json">Full structured database (JSON)</a></p>
+ <section class="paper-insights" id="paper-insights" aria-label="Citation history and co-authors" hidden>
+ <section class="insight-box" aria-labelledby="coauthors-heading">
+  <h2 id="coauthors-heading">Co-authors</h2>
+  <ul class="coauthor-list" id="coauthor-list"></ul>
+ </section>
+ <section class="insight-box" aria-labelledby="citation-chart-heading">
+  <div class="insight-heading"><h2 id="citation-chart-heading">Citations by year</h2><div class="totals" id="totals" aria-label="Citation totals"></div></div>
+  <div id="citation-chart"></div>
+  <div class="citation-audit" id="citation-year-records" hidden></div>
+ </section>
+</section>
+ {papers_table(papers,show_citations=True)}
+ <noscript><p>For complete citing references and evidence without JavaScript, use the report or the structured database above.</p></noscript>
 </main></body></html>
 '''
 
@@ -442,6 +468,7 @@ def main():
 '''
  (DOCS/'index.html').write_text(content,encoding='utf-8')
  (DOCS/'embed.html').write_text(papers_embed(papers),encoding='utf-8')
+ (DOCS/'citations.html').write_text(citation_archive(papers),encoding='utf-8')
  for section,label in [('papers','List of papers'),('cv','CV'),('seminars','Online seminars')]:
   directory=DOCS/section
   directory.mkdir(exist_ok=True)
