@@ -114,7 +114,6 @@ button.home-primary[aria-expanded="true"] span { transform: rotate(180deg); }
   color: #17364e;
 }
 .featured-paper h3 { margin: 0; font-size: 16px; line-height: 1.25; }
-.related-result { margin: 10px 0 14px; max-width: 80ch; font-size: 15px; line-height: 1.55; color: #344c5e; }
 .featured-action {
   display: inline-flex;
   align-items: center;
@@ -178,8 +177,6 @@ button.home-primary[aria-expanded="true"] span { transform: rotate(180deg); }
   border: 0;
 }
 .papers-content { max-width: 1600px; margin: auto; padding-block: 25px; }
-.related-papers-heading { margin-bottom: 12px; }
-.related-papers-heading h2 { margin: 0; color: #17364e; font-size: 19px; }
 #papers > summary { display: none; }
 .showing-related-papers :is(.unrelated-paper, .paper-insights) { display: none; }
 .intro-illustration { width: 100%; max-width: 700px; margin: 16px auto 0; }

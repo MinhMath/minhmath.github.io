@@ -160,20 +160,8 @@ def papers_table(papers,grouped=True,show_citations=False):
 </div>
 <table class="{table_class}" aria-label="List of papers">{citation_header}<tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
 
-FEATURED_FINDINGS = {
- "geodesic-counts": "In a preprint, we show that the modular torus uniquely minimizes the stable-norm unit ball area. It has fewer simple closed geodesics than each fixed nonmodular once-punctured torus for all sufficiently large length cutoffs.",
- "length-ratios": "On positive-genus surfaces with fixed boundary lengths, prescribed length proportions for d + 1 distinct simple closed geodesics occur densely in Teichmüller space, where d is its dimension.",
- "length-multiplicity": "On each fixed once-punctured hyperbolic torus X, we bound the number of simple closed geodesics of exact length L ≥ 2 by C_X(log L)². As the length cutoff grows, the proportion of distinct simple lengths represented by a single isometry orbit tends to one. For the modular torus, our latest preprint proves uniqueness for every sufficiently large Markoff number and gives an explicit bound for the possible exceptions.",
-}
-
-def related_results():
- return '\n'.join(f'<p class="related-result" data-related-result="related-{escape(key)}" hidden>{escape(summary)}</p>' for key,summary in FEATURED_FINDINGS.items())
-
 def papers_panel(papers):
  return f'''<div class="papers-content">
-<div class="related-papers-heading" role="region" aria-label="Related papers" tabindex="-1" hidden>
-{related_results()}
-</div>
 {papers_table(papers)}
 <p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>
 </div>'''
@@ -388,7 +376,7 @@ def main():
   <div class="home-actions">
    <button class="home-primary" id="browse-papers" type="button" aria-expanded="false" aria-controls="papers">Browse all papers <span aria-hidden="true">↓</span></button>
   </div>
-  <details class="bio-section" name="bio-section" id="papers">
+  <details class="bio-section" name="bio-section" id="papers" tabindex="-1" aria-label="Browse all papers">
    <summary>Browse all papers</summary>
    {papers_panel(papers)}
   </details>

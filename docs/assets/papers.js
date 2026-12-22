@@ -62,7 +62,7 @@ function renderPaperInsights(data){
   const maximum=Math.max(...counts.values());
   const ceiling=Math.max(2,Math.ceil(maximum/5)*5);
   const left=28,right=370,top=16,bottom=130,height=bottom-top,step=(right-left)/years.length;
-  const ticks=[0,ceiling/2,ceiling];
+  const ticks=[0,Math.floor(ceiling/2),ceiling];
   const grid=ticks.map(value=>{
    const y=bottom-height*value/ceiling;
    return '<line class="chart-grid" x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'"/><text x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end">'+value+'</text>';
@@ -233,7 +233,6 @@ tableBody.addEventListener('toggle',event=>{
 const papersPanel=document.getElementById('papers');
 const browsePapers=document.getElementById('browse-papers');
 const paperActions=browsePapers?.parentElement;
-const relatedHeading=papersPanel?.querySelector('.related-papers-heading');
 const relatedControls=document.querySelectorAll('[data-related-papers]');
 const relatedLinks=new Map(Array.from(relatedControls,link=>[
  link.hash.slice(1), link.dataset.relatedPapers.split(' ')
@@ -299,13 +298,10 @@ function selectPaperFromHash(){
 function selectPaperView(id){
  paperView=id;
  const related=relatedLinks.get(id);
- if(relatedHeading){
+ if(papersPanel){
   if(related&&papersPanel.nextElementSibling!==paperActions)paperActions.before(papersPanel);
   if(!related&&paperActions.nextElementSibling!==papersPanel)paperActions.after(papersPanel);
-  relatedHeading.hidden=!related;
-  for(const result of relatedHeading.querySelectorAll("[data-related-result]")){
-   result.hidden=!related||result.dataset.relatedResult!==id;
-  }
+  papersPanel.setAttribute('aria-label',related?'Related papers':'Browse all papers');
   papersPanel.classList.toggle('showing-related-papers',Boolean(related));
   for(const row of tableBody.children){
    const paperId=row.id.replace(/^(paper|cited)-/,'');
@@ -320,8 +316,8 @@ function selectPaperView(id){
  if(id==='papers')return;
  if(related){
   closeOtherAbstracts();
-  relatedHeading.focus({preventScroll:true});
-  relatedHeading.scrollIntoView({block:'start'});
+  papersPanel.focus({preventScroll:true});
+  papersPanel.scrollIntoView({block:'start'});
   return;
  }
  const row=document.getElementById(id);if(!row)return;

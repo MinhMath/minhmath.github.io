@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise real mobile layouts of the built personal site in Chromium."""
+"""Exercise mobile and desktop layouts of the built personal site in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,7 +43,7 @@ def capture(page, selector, name):
 def test_phone(browser, base, width, theme):
     context = browser.new_context(
         viewport={"width": width, "height": 844}, device_scale_factor=1,
-        is_mobile=True, has_touch=True, color_scheme="dark" if theme == "night" else "light",
+        is_mobile=width < 768, has_touch=width < 768, color_scheme="dark" if theme == "night" else "light",
         reduced_motion="reduce",
     )
     # The test is about the local pages; avoid reporting analytics or loading external assets.
@@ -55,15 +55,19 @@ def test_phone(browser, base, width, theme):
     page.goto(base + "/", wait_until="domcontentloaded")
     page.locator(f'html[data-theme="{theme}"]').wait_for(state="attached")
     check_bounds(page, width, prefix + " homepage")
+    capture(page, ".intro-copy", prefix + "-homepage")
 
     colors = []
     for i in range(3):
-        page.locator("[data-related-papers]").nth(i).click()
+        control = page.locator("[data-related-papers]").nth(i)
+        expected = control.get_attribute("data-related-papers").split()
+        control.click()
         page.locator("#papers.showing-related-papers[open]").wait_for()
         page.locator("#paper-load").wait_for(state="hidden")
         assert not page.locator("#papers thead").count()
-        assert not page.locator(".related-papers-heading h2").count()
-        assert page.locator("#papers .related-result:visible").count() == 1
+        assert not page.locator("#papers .related-papers-heading, #papers .related-result").count()
+        visible_ids = page.locator("#paper-rows tr[id^='paper-']:visible").evaluate_all("(rows) => rows.map(row => row.id.slice(6))")
+        assert set(visible_ids) == set(expected), (prefix, i, visible_ids, expected)
         colors.append(panel_color(page, "#papers"))
         check_bounds(page, width, prefix + f" related {i+1}")
     assert len(set(colors)) == 1
@@ -90,6 +94,7 @@ def test_phone(browser, base, width, theme):
         page.locator("#papers").wait_for(state="hidden")
         assert panel_color(page, "#" + section) not in ("rgba(0, 0, 0, 0)", "transparent")
         check_bounds(page, width, prefix + " " + section)
+        capture(page, f"#{section} > summary", prefix + "-" + section)
     page.locator(".email-toggle").click()
     page.locator(".email-disclosure[open]").wait_for()
     page.locator(".email-address").wait_for()
@@ -122,8 +127,23 @@ def test_phone(browser, base, width, theme):
     assert page.locator("thead").count() == 0
     assert page.locator("td.date").count() == 0
     check_bounds(page, width, prefix + " embed")
+    for path in ("/markoff-uniqueness.html", "/markoff-abc-259.html", "/markoff-abc-267.html", "/markoff-abc-279.html", "/markoff-abc-487.html", "/o/", "/o/#bs", "/o/#bridgeman", "/o/bridgeman-fisher.html"):
+        response = page.goto(base + path, wait_until="domcontentloaded")
+        assert response is None or response.ok, (prefix, path)
+        page.locator(f'html[data-theme="{theme}"]').wait_for(state="attached")
+        check_bounds(page, width, prefix + " " + path)
+        aligned = page.evaluate("""() => {
+            const header = document.querySelector('.site-header').getBoundingClientRect();
+            const main = document.querySelector('main').getBoundingClientRect();
+            return Math.abs(header.left - main.left) <= 1 && Math.abs(header.right - main.right) <= 1;
+        }""")
+        assert aligned, (prefix, path, "header alignment")
+        if path == "/markoff-uniqueness.html":
+            capture(page, "main h1", prefix + "-markoff")
+        if path == "/o/":
+            capture(page, "main h1", prefix + "-notes")
     assert not errors, (prefix, errors)
-    print(f"PASS {prefix}: homepage, 3 related views, full papers, abstract, CV, meetings, seminars, email, archive, citing records, yearly details, embed", flush=True)
+    print(f"PASS {prefix}: homepage, 3 related views, full papers, abstract, CV, meetings, seminars, email, archive, citing records, yearly details, embed, research pages", flush=True)
     context.close()
 
 
@@ -139,7 +159,7 @@ def main():
             if chrome:
                 options["executable_path"] = chrome
             browser = playwright.chromium.launch(**options)
-            for width in (320, 390, 430):
+            for width in (320, 390, 430, 1280):
                 for theme in ("day", "night"):
                     test_phone(browser, base, width, theme)
             browser.close()

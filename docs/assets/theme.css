@@ -112,14 +112,14 @@ html[data-theme] :is(.paper-section > th, .paper-section > td, .citation-list,
   background: var(--panel);
   color: var(--ink);
 }
-html[data-theme] :is(.intro-copy, .related-result, .paper-load, .paper-copy .paper-meta,
+html[data-theme] :is(.intro-copy, .paper-load, .paper-copy .paper-meta,
   .papers-content th, .papers-content .paper-section h2, .citing-date, .totals,
   .coauthor-list .joint-count, .citation-work-count, .citation-year-audit small,
   .travel-map-credit) {
   color: var(--muted);
 }
 html[data-theme] :is(.intro-question, .featured-papers h2, .featured-paper h3,
-  .related-papers-heading h2, .preprint-highlight .preprint-label, .insight-box h2,
+  .preprint-highlight .preprint-label, .insight-box h2,
   .proof-branch h3, .citation-year-audit h3, .totals strong) {
   color: var(--heading);
 }
@@ -206,7 +206,7 @@ html[data-theme] :is(.home-intro, .featured-paper, .preprint-highlight) {
 html[data-theme] .preprint-highlight {
   border-inline-start-color: var(--link);
 }
-html[data-theme] :is(.preprint-highlight h2, .featured-papers h2, .related-papers-heading h2) {
+html[data-theme] :is(.preprint-highlight h2, .featured-papers h2) {
   font-family: var(--mono);
 }
 
@@ -270,7 +270,7 @@ html[data-theme] .intro-question {
   line-height: 1.65;
   font-weight: 500;
 }
-html[data-theme] :is(.featured-papers h2, .related-papers-heading h2, .reading-page h2) {
+html[data-theme] :is(.featured-papers h2, .reading-page h2) {
   font: 600 13px/1.5 var(--mono);
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -542,11 +542,6 @@ html[data-theme] .citation-year-audit:not([hidden]) {
 html[data-theme] #papers[open].showing-related-papers > .papers-content {
   padding-block: 12px;
 }
-.showing-related-papers .related-papers-heading { margin: 0 0 4px; }
-.showing-related-papers .related-result {
-  margin: 0 0 4px;
-  line-height: 1.5;
-}
 .showing-related-papers table.publication-table thead,
 .showing-related-papers table.publication-table tbody > tr.paper-section { display: none; }
 .showing-related-papers table.publication-table td { padding: 10px 0; }
@@ -561,7 +556,6 @@ html[data-theme] #papers[open].showing-related-papers > .papers-content {
   html[data-theme] .site-header { padding-inline: 16px; }
   html[data-theme] .site-header .theme-toggle { min-height: 44px; }
   html[data-theme] #papers[open].showing-related-papers > .papers-content { padding-block: 10px; }
-  html[data-theme] .showing-related-papers .related-result { font-size: 14px; }
   html[data-theme] .detail-content { padding: 12px; }
   html[data-theme] .abstract-text { text-align: left; }
   html[data-theme] .email-row:has(.email-disclosure[open]) { row-gap: 4px; padding-bottom: 10px; }
@@ -630,4 +624,52 @@ html[data-theme] #papers[open].showing-related-papers > .papers-content {
   html[data-theme] .citation-archive .citing-date { text-align: left; }
   html[data-theme] .citation-archive .insight-heading { flex-wrap: wrap; gap: 6px; }
   html[data-theme] .citation-archive .citation-toggle { min-height: 36px; padding-inline: 4px; }
+}
+
+/* Final spacing and typography pass across the shared site. */
+html[data-theme] .home-page #papers[open] > .papers-content { padding-block: 8px; }
+html[data-theme] .publication-table tbody > tr[id^="paper-"] > td { padding-block: 12px; }
+html[data-theme] .home-page #papers.showing-related-papers .publication-table tbody > tr[id^="paper-"] > td { padding: 8px 0; }
+html[data-theme] .papers-content .paper-section > td { padding-block: 12px; }
+html[data-theme] .papers-content .paper-section h2 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+html[data-theme] .citation-list > li { margin-bottom: 16px; }
+html[data-theme] .citation-list > li:last-child { margin-bottom: 0; }
+html[data-theme] .citation-archive .abstract-details > summary { font-size: 13px; }
+html[data-theme] .citation-chart .bar-value { fill: var(--ink); }
+html[data-theme] .citation-chart text { fill: var(--muted); }
+html[data-theme] .citation-chart .chart-grid { stroke: var(--edge); }
+html[data-theme] .citation-chart .chart-bar { fill: var(--accent); }
+html[data-theme] .citation-chart .citation-year-button:is(:hover, :focus-visible, [aria-expanded="true"]) .chart-bar { fill: var(--link); }
+html[data-theme] body:has(> main.reading-page) > .site-header {
+  max-width: 1080px;
+  margin-inline: auto;
+  --masthead-inline-padding: clamp(24px, calc((100% - 1000px) / 2), 40px);
+}
+html[data-theme] body > #main.reading-page { max-width: 1080px; padding: 24px clamp(24px, 6vw, 80px) 36px; }
+html[data-theme] .reading-page { overflow-wrap: break-word; }
+html[data-theme] .reading-page h2 { margin-top: 20px; font-size: 14px; }
+html[data-theme] .reading-page section { margin-top: 24px; }
+html[data-theme] .reading-page section > h2:first-child { margin-top: 0; }
+html[data-theme] .reading-page mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+html[data-theme] .reading-page :is(button, .pdf-action):hover { background: var(--disclosure-fill); color: var(--ink); }
+html[data-theme] .reading-page [class="version-row"] { border-color: var(--edge); }
+html[data-theme] .papers-embed > main { padding: 12px 16px; }
+html[data-theme] .paper-list-heading { color: var(--heading); }
+@media (max-width: 650px) {
+  html[data-theme] .site-header { padding-block: 10px; }
+  html[data-theme] .publication-table tbody > tr[id^="paper-"] > td { padding-block: 10px; }
+  html[data-theme] .papers-content .paper-section h2 { font-size: 13px; }
+  html[data-theme] .archive-content { padding-block: 16px 28px; }
+  html[data-theme] .archive-content h1 { font-size: 24px; margin-top: 6px; }
+  html[data-theme] .citation-chart text { font-size: 13px; }
+  html[data-theme] .citation-archive .citation-toggle { min-height: 44px; }
+  html[data-theme] body > #main.reading-page { padding: 18px 16px 28px; }
+  html[data-theme] .reading-page h1 { font-size: 24px; }
+  html[data-theme] .reading-page nav[aria-label="Sections"] a { min-height: 44px; }
 }
