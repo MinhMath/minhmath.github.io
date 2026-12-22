@@ -148,7 +148,7 @@ def paper_rows(papers,grouped=True,show_citations=False):
  if not grouped:return '\n'.join(row(p) for p in ordered)
  main=[row(p) for p in ordered if p.get('section')!='other']
  other=[row(p) for p in ordered if p.get('section')=='other']
- if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>AI-assisted writings in progress</h2></td></tr>',*other]
+ if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>AI-assisted writings (not yet fully digested)</h2></td></tr>',*other]
  return '\n'.join(main)
 
 def papers_table(papers,grouped=True,show_citations=False):

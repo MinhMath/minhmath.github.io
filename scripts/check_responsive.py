@@ -73,8 +73,11 @@ def test_phone(browser, base, width, theme):
     assert panel_color(page, "#papers") == colors[0]
     assert page.locator("#papers thead").count() == 0
     assert page.locator("#paper-rows tr[id^='paper-']").count() > 0
-    assert page.get_by_role("heading", name="AI-assisted writings in progress").count() == 1
+    writing_heading = page.get_by_role("heading", name="AI-assisted writings (not yet fully digested)")
+    assert writing_heading.count() == 1
+    assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " writings heading clips"
     check_bounds(page, width, prefix + " all papers")
+    capture(page, "#paper-rows tr.paper-section h2", prefix + "-writings-heading")
     page.locator("#paper-rows .abstract-details > summary").first.click()
     page.locator("#paper-rows .abstract-details[open] .detail-content").wait_for()
     assert panel_color(page, "#paper-rows .abstract-details[open] .detail-content") != colors[0]
@@ -98,6 +101,9 @@ def test_phone(browser, base, width, theme):
     assert page.locator("thead th").count() == 3
     assert page.locator(".archive-description, .archive-back, .archive-resources").count() == 0
     assert page.locator("td.date").count() > 0
+    writing_heading = page.get_by_role("heading", name="AI-assisted writings (not yet fully digested)")
+    assert writing_heading.count() == 1
+    assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " archive heading clips"
     check_bounds(page, width, prefix + " archive")
     capture(page, ".paper-insights", prefix + "-archive")
     first = page.locator(".citation-toggle").first
