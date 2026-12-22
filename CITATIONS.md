@@ -29,8 +29,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T17:14:11+00:00.
 
 - [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v1) — Qiyue Tang; independent. Verified by direct bibliography inspection.
   Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
-- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v1) — Qiyue Tang; independent. Verified by direct bibliography inspection.
-  Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
+- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v2) — Qiyue Tang; Zihang Fang; independent. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: [7] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 
 ### Stable-norm boundary geometry on once-punctured tori
 
@@ -42,8 +42,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-21T17:14:11+00:00.
   Reference excerpt: 5. Harvey Cohn,Approach to Markoff’s Minimal Forms Through Modular Functions, Annals of Mathe- matics61(1955), no. 1, 1–12. MR0067935 6. Charles de la Vall´ ee Poussin,Sur la fonctionζ(s)de Riemann et le nombre des nombres premiers inf´ erieurs ` a une limite donn´ ee, M´ emoires de l’Acad´ emie royale de Belgique59(1899), no. 1, 1–74. 7. Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori, October 2026, arXiv:2605.14574v3.
 - [Density of Triple Coincidences in the Simple Length Spectrum of One-holed Tori](https://zenodo.org/records/22998822) — Hu Tan; Ying Zhang; independent. Verified in Zenodo PDF bibliography.
   Reference excerpt: [3] N. M. Doan, X. Li, and V . Nguyen, McShane–Rivin norm balls and simple-length multi- plicities. 2026, arXiv:2605.14574
-- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v1) — Qiyue Tang; independent. Verified by direct bibliography inspection.
-  Reference excerpt: [DLN26] N. M. Doan, X. Li and V. Nguyen,Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3, 2026.
+- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v2) — Qiyue Tang; Zihang Fang; independent. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: [8] N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3, 2026.
 - [Parameter monotonicity for generalized k-Markov numbers](https://hexagonmath.org/2611.00023v2) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
   Reference excerpt: N. M. Doan, X. Li, and V. Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3) (2026). arXiv
 - [Patterns in the Markov numbers and their generalizations](https://arxiv.org/abs/2609.14149) — Cormac O'Sullivan; independent. Verified in arXiv PDF bibliography.
