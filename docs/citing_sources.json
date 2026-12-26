@@ -93,18 +93,26 @@
   },
   {
     "title": "On the Markov Uniqueness Conjecture",
-    "authors": "Qiyue Tang; Zihang Fang",
+    "authors": "Zihang Fang; Jinfeng Li; Wang Liao; Zerui Lu; Qiyue Tang",
     "platform": "hexagon",
     "id": "2612.05259",
-    "url": "https://hexagonmath.org/2612.05259v2",
-    "pdf_url": "https://hexagonmath.org/pdf/2612.05259v2"
+    "url": "https://hexagonmath.org/2612.05259v5",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.05259v5"
   },
   {
     "title": "On the Generalized Markov Uniqueness Conjecture",
-    "authors": "Qiyue Tang",
+    "authors": "Zerui Lu; Qiyue Tang",
     "platform": "hexagon",
     "id": "2612.05371",
-    "url": "https://hexagonmath.org/2612.05371v1",
-    "pdf_url": "https://hexagonmath.org/pdf/2612.05371v1"
+    "url": "https://hexagonmath.org/2612.05371v4",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.05371v4"
+  },
+  {
+    "title": "Paired covers and explicit bounds for repeated Markov maxima",
+    "authors": "Elleard Felix Webster Heffern",
+    "platform": "hexagon",
+    "id": "2612.06541",
+    "url": "https://hexagonmath.org/2612.06541v1",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.06541v1"
   }
 ]
