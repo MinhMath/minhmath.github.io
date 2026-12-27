@@ -154,18 +154,18 @@
     "citation_year_note": "First published online 25 August 2025; the journal issue is volume 28 (2026), no. 12. The citation chart uses the online publication year."
   },
   {
-    "title": "Almost all simple lengths are unique up to isometry",
+    "title": "Multiplicity of simple closed geodesics on a once-punctured torus",
     "platform": "hexagon",
     "id": "2610.00298",
     "authors": "Nhat Minh Doan",
-    "venue": "hexagon:2610.00298v1.",
-    "metadata_source": "https://hexagonmath.org/2610.00298v1",
-    "abstract": "For every fixed hyperbolic torus with one cusp or one geodesic\nboundary, we prove that, among simple curves of length at most $L$,\nthe number of isometry orbits and the number of distinct lengths\ndiffer by $o(L^2)$. Thus almost every complete length level is a single isometry orbit\nof at most six curves, and multiplicity converges in mean to the\ngeneric orbit size. The modular specialization is exactly Chen's\ndensity theorem for Markoff uniqueness. We also prove the full Schmutz--Schaller bound for every punctured\ntorus having a simple trace that is not an algebraic integer,\nincluding any transcendental trace, and for dense families with\nintegral traces. More strongly, every rational length class on\nthese surfaces contains at most two curves. Transcendental twists\ngive multiplicity one, while symmetric families with geodesic\nboundary attain the sharp bounds four and six.\nThe density proof extends\nChen's method using the stable-norm estimates of Doan-Li-Nguyen.",
+    "venue": "hexagon:2610.00298v2.",
+    "metadata_source": "https://hexagonmath.org/2610.00298v2",
+    "abstract": "We prove the Schmutz--Schaller conjecture for every complete finite-area hyperbolic once-punctured torus $X$ outside a finite set of possible exceptional lengths. We give an explicit cutoff $L_X$, determined by the trace coordinates of $X$, such that every simple length $L>L_X$ has multiplicity at most six. If all simple traces are algebraic integers, we further prove uniqueness up to isometry beyond this cutoff.",
     "abstract_kind": "original",
-    "abstract_source": "https://hexagonmath.org/2610.00298v1",
-    "abstract_version": "HexagonMath v1",
-    "abstract_checked_utc": "2026-11-07",
-    "current_version_url": "https://hexagonmath.org/2610.00298v1"
+    "abstract_source": "https://hexagonmath.org/2610.00298v2",
+    "abstract_version": "HexagonMath v2",
+    "abstract_checked_utc": "2026-12-27",
+    "current_version_url": "https://hexagonmath.org/2610.00298v2"
   },
   {
     "title": "The torus with asymptotically the fewest simple closed geodesics",
@@ -191,18 +191,18 @@
     "current_version_url": "https://hexagonmath.org/2610.00281v2"
   },
   {
-    "title": "Almost all simple lengths are unique up to isometry",
+    "title": "Multiplicity of simple closed geodesics on a once-punctured torus",
     "platform": "hexagon",
     "id": "2610.00298",
     "authors": "Nhat Minh Doan",
-    "venue": "hexagon:2610.00298v1.",
-    "metadata_source": "https://hexagonmath.org/2610.00298v1",
-    "abstract": "For every fixed hyperbolic torus with one cusp or one geodesic\nboundary, we prove that, among simple curves of length at most $L$,\nthe number of isometry orbits and the number of distinct lengths\ndiffer by $o(L^2)$. Thus almost every complete length level is a single isometry orbit\nof at most six curves, and multiplicity converges in mean to the\ngeneric orbit size. The modular specialization is exactly Chen's\ndensity theorem for Markoff uniqueness. We also prove the full Schmutz--Schaller bound for every punctured\ntorus having a simple trace that is not an algebraic integer,\nincluding any transcendental trace, and for dense families with\nintegral traces. More strongly, every rational length class on\nthese surfaces contains at most two curves. Transcendental twists\ngive multiplicity one, while symmetric families with geodesic\nboundary attain the sharp bounds four and six.\nThe density proof extends\nChen's method using the stable-norm estimates of Doan-Li-Nguyen.",
+    "venue": "hexagon:2610.00298v2.",
+    "metadata_source": "https://hexagonmath.org/2610.00298v2",
+    "abstract": "We prove the Schmutz--Schaller conjecture for every complete finite-area hyperbolic once-punctured torus $X$ outside a finite set of possible exceptional lengths. We give an explicit cutoff $L_X$, determined by the trace coordinates of $X$, such that every simple length $L>L_X$ has multiplicity at most six. If all simple traces are algebraic integers, we further prove uniqueness up to isometry beyond this cutoff.",
     "abstract_kind": "original",
-    "abstract_source": "https://hexagonmath.org/2610.00298v1",
-    "abstract_version": "HexagonMath v1",
-    "abstract_checked_utc": "2026-11-07",
-    "current_version_url": "https://hexagonmath.org/2610.00298v1"
+    "abstract_source": "https://hexagonmath.org/2610.00298v2",
+    "abstract_version": "HexagonMath v2",
+    "abstract_checked_utc": "2026-12-27",
+    "current_version_url": "https://hexagonmath.org/2610.00298v2"
   },
   {
     "title": "PARAMETER MONOTONICITY FOR GENERALIZED k-MARKOV NUMBERS",

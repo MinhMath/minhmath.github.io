@@ -11434,5 +11434,43 @@
         "title": "On the Burau representation of $B_3$ modulo $p$"
       }
     ]
+  },
+  {
+    "title": "Multiplicity of simple closed geodesics on a once-punctured torus",
+    "authors": "Nhat Minh Doan",
+    "platform": "hexagon",
+    "id": "2610.00298",
+    "url": "https://hexagonmath.org/2610.00298v2",
+    "target": "DLN",
+    "verified": true,
+    "source": "Verified in HexagonMath HTML bibliography",
+    "evidence_url": "https://hexagonmath.org/2610.00298v2",
+    "evidence_excerpt": "N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3), 9 October 2026.",
+    "evidence_locator": "Reference 15",
+    "evidence_version": "2610.00298v2",
+    "checked_utc": "2026-12-27",
+    "work_id": "hexagon:2610.00298",
+    "identifiers": [
+      "hexagon:2610.00298"
+    ]
+  },
+  {
+    "title": "Multiplicity of simple closed geodesics on a once-punctured torus",
+    "authors": "Nhat Minh Doan",
+    "platform": "hexagon",
+    "id": "2610.00298",
+    "url": "https://hexagonmath.org/2610.00298v2",
+    "target": "markoff-abc",
+    "verified": true,
+    "source": "Verified in HexagonMath HTML bibliography",
+    "evidence_url": "https://hexagonmath.org/2610.00298v2",
+    "evidence_excerpt": "N. M. Doan, Uniqueness of Markoff numbers, Hexagon preprint 2612.00839v5 (2026). https://hexagonmath.org/2612.00839v5.",
+    "evidence_locator": "Reference 17",
+    "evidence_version": "2610.00298v2",
+    "checked_utc": "2026-12-27",
+    "work_id": "hexagon:2610.00298",
+    "identifiers": [
+      "hexagon:2610.00298"
+    ]
   }
 ]

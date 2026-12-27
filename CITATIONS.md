@@ -2,7 +2,7 @@
 
 > **Verified lower bound, not an exact worldwide total.** Verified references and unverified discoveries are recorded separately. A missing or failed source is not evidence of zero citations.
 
-**Total citation records:** 34 | **Bibliography verified:** 32 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 20
+**Total citation records:** 35 | **Bibliography verified:** 33 | **Scholar-listed, full text pending:** 2 | **Self citations:** 15 | **Non-self citations:** 20
 
 Collection status: **partial**. Last saved discovery: 2026-12-27T07:28:47+00:00.
 
@@ -10,12 +10,12 @@ Collection status: **partial**. Last saved discovery: 2026-12-27T07:28:47+00:00.
 |---|---:|---:|---:|
 | [Stable-norm boundary geometry on once-punctured tori](https://arxiv.org/abs/2605.14574) | 11 | 0 | 0 |
 | [Optimal special polygons for the congruence subgroups Gamma_0(p) and Gamma_0(pq)](https://doi.org/10.1007/s12220-025-02051-y) | 5 | 0 | 0 |
+| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 4 | 0 | 0 |
 | [Measuring pants](https://doi.org/10.1090/tran/8893) | 4 | 1 | 0 |
-| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 3 | 0 | 0 |
 | [Ortho-integral surfaces](https://doi.org/10.1016/j.aim.2025.110162) | 3 | 0 | 0 |
 | [The torus with asymptotically the fewest simple closed geodesics](https://arxiv.org/abs/2612.27985) | 2 | 0 | 0 |
 | [Some arithmetic aspects of ortho-integral surfaces](https://doi.org/10.1090/tran/9657) | 2 | 0 | 0 |
-| [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298v1) | 1 | 0 | 0 |
+| [Multiplicity of simple closed geodesics on a once-punctured torus](https://hexagonmath.org/2610.00298v2) | 1 | 0 | 0 |
 | [Geometric filling curves on punctured surfaces](https://doi.org/10.1017/S0017089522000404) | 1 | 1 | 0 |
 | [Density of length ratios on Teichmüller space](https://arxiv.org/abs/2610.24700) | 0 | 0 | 0 |
 | [Graded Bridgeman dilogarithm identities on hyperbolic surfaces](https://arxiv.org/abs/2601.03876) | 0 | 0 | 0 |
@@ -27,6 +27,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-27T07:28:47+00:00.
 
 ### Uniqueness of Markoff numbers
 
+- [Multiplicity of simple closed geodesics on a once-punctured torus](https://hexagonmath.org/2610.00298v2) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: N. M. Doan, Uniqueness of Markoff numbers, Hexagon preprint 2612.00839v5 (2026). https://hexagonmath.org/2612.00839v5.
 - [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v4) — Zerui Lu; Qiyue Tang; independent. Verified by direct bibliography inspection.
   Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 - [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v5) — Zihang Fang; Jinfeng Li; Wang Liao; Zerui Lu; Qiyue Tang; independent. Verified by direct bibliography inspection.
@@ -38,12 +40,12 @@ Collection status: **partial**. Last saved discovery: 2026-12-27T07:28:47+00:00.
 
 - [Almost all Markoff numbers are unique.](https://hexagonmath.org/2610.00281v2) — William Y. Chen; independent. Verified in HexagonMath PDF bibliography.
   Reference excerpt: [DLN26] Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori (2026). arXiv:2605.14574v3.
-- [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298v1) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
-  Reference excerpt: N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori , arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3) (2026). arXiv
 - [Counting Markov triples and simple geodesics](https://arxiv.org/abs/2610.36069) — Morten S. Risager; independent. Verified in arXiv PDF bibliography.
   Reference excerpt: 5. Harvey Cohn,Approach to Markoff’s Minimal Forms Through Modular Functions, Annals of Mathe- matics61(1955), no. 1, 1–12. MR0067935 6. Charles de la Vall´ ee Poussin,Sur la fonctionζ(s)de Riemann et le nombre des nombres premiers inf´ erieurs ` a une limite donn´ ee, M´ emoires de l’Acad´ emie royale de Belgique59(1899), no. 1, 1–74. 7. Nhat Minh Doan, Xiaobin Li, and Van Nguyen,Stable-norm boundary geometry on once-punctured tori, October 2026, arXiv:2605.14574v3.
 - [Density of Triple Coincidences in the Simple Length Spectrum of One-holed Tori](https://zenodo.org/records/22998822) — Hu Tan; Ying Zhang; independent. Verified in Zenodo PDF bibliography.
   Reference excerpt: [3] N. M. Doan, X. Li, and V . Nguyen, McShane–Rivin norm balls and simple-length multi- plicities. 2026, arXiv:2605.14574
+- [Multiplicity of simple closed geodesics on a once-punctured torus](https://hexagonmath.org/2610.00298v2) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: N. M. Doan, X. Li and V. Nguyen, Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3 (https://arxiv.org/abs/2605.14574v3), 9 October 2026.
 - [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v5) — Zihang Fang; Jinfeng Li; Wang Liao; Zerui Lu; Qiyue Tang; author overlap unresolved. Verified by direct bibliography inspection.
   Reference excerpt: [DLN26] N. M. Doan, X. Li and V. Nguyen,Stable-norm boundary geometry on once-punctured tori, arXiv:2605.14574v3, 2026.
 - [Parameter monotonicity for generalized k-Markov numbers](https://hexagonmath.org/2611.00023v2) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
@@ -61,12 +63,12 @@ Collection status: **partial**. Last saved discovery: 2026-12-27T07:28:47+00:00.
 
 ### The torus with asymptotically the fewest simple closed geodesics
 
-- [Almost all simple lengths are unique up to isometry](https://hexagonmath.org/2610.00298v1) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
+- [Multiplicity of simple closed geodesics on a once-punctured torus](https://hexagonmath.org/2610.00298v2) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
   Reference excerpt: P. T. Dang, T. T. Dao and N. M. Doan, The torus with asymptotically the fewest simple closed geodesics , Hexagon preprint 2610.00159v1 (2026). https://hexagonmath.org/pdf/2610.00159v1. link
 - [The modular torus maximizes the Mahler product](https://zenodo.org/records/23603543) — Hu Tan; Ying Zhang; independent. Verified in Zenodo PDF bibliography.
   Reference excerpt: [2] P. T. Dang, T. T. Dao, and N. M. Doan. The torus with asymptotically the fewest simple closed geodesics. Hexagon preprint 2610.00159v1, 2026. 8 October 2026.
 
-### Almost all simple lengths are unique up to isometry
+### Multiplicity of simple closed geodesics on a once-punctured torus
 
 - [Almost all k-Markov numbers are unique](https://hexagonmath.org/2611.00216v3) — Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
   Reference excerpt: N. M. Doan, Almost all simple lengths are unique up to isometry , preprint (2026), Hexagon:2610.00298v1 (https://hexagonmath.org/2610.00298v1). hexagon
