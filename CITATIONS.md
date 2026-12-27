@@ -4,7 +4,7 @@
 
 **Total citation records:** 34 | **Bibliography verified:** 32 | **Scholar-listed, full text pending:** 2 | **Self citations:** 14 | **Non-self citations:** 20
 
-Collection status: **partial**. Last saved discovery: 2026-12-27T01:43:35+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-27T07:28:47+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -128,8 +128,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-27T01:43:35+00:00.
 | publisher_bibliographies | completed_requests |
 | known_bibliographies | completed_requests |
 | zenodo_authors | completed_requests |
-| openalex | completed_requests |
-| openalex_fulltext | completed_requests |
+| openalex | deferred_after_error |
+| openalex_fulltext | deferred_after_error |
 | semantic | deferred_after_error |
 | opencitations | completed_requests |
 | hexagon | completed_requests |
@@ -137,6 +137,7 @@ Collection status: **partial**. Last saved discovery: 2026-12-27T01:43:35+00:00.
 
 Collection limitations:
 
+- api.openalex.org: HTTP 429; remaining requests to this host deferred until the next run
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
 - zenodo.org: HTTP 429; remaining requests to this host deferred until the next run
