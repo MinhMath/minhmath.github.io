@@ -4,7 +4,7 @@
 
 **Total citation records:** 35 | **Bibliography verified:** 33 | **Scholar-listed, full text pending:** 2 | **Self citations:** 15 | **Non-self citations:** 20
 
-Collection status: **partial**. Last saved discovery: 2026-12-28T04:02:47+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-28T08:27:03+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -33,8 +33,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-28T04:02:47+00:00.
   Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
 - [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v5) — Zihang Fang; Jinfeng Li; Wang Liao; Zerui Lu; Qiyue Tang; independent. Verified by direct bibliography inspection.
   Reference excerpt: [Doa26a] N. M. Doan,A conditional proof of Markoff uniqueness, Hexagon 2612.00839v4, 2026.
-- [Paired covers and explicit bounds for repeated Markov maxima](https://hexagonmath.org/2612.06541v1) — Elleard Felix Webster Heffern; independent. Verified in HexagonMath HTML bibliography.
-  Reference excerpt: N. M. Doan, A uniform bound for Markoff multiplicity under the abc conjecture , Hexagon 2612.00839v1 2612.00839v1 and 2612.00839v2 v2 , December 8 and 10, 2026.
+- [Paired covers and explicit bounds for repeated Markov maxima](https://hexagonmath.org/2612.06541v1) — Elleard Felix Webster Heffern; independent. Verified by direct bibliography inspection.
+  Reference excerpt: [9] N. M. Doan,A uniform bound for Markoff multiplicity under the abc conjecture, Hexagon 2612.00839v1 and v2, December 8 and 10, 2026.
 
 ### Stable-norm boundary geometry on once-punctured tori
 

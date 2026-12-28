@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-28T04:02:47+00:00",
+  "generated_utc": "2026-12-28T08:27:03+00:00",
   "collection_status": "partial",
   "sources": {
     "publisher_bibliographies": {
@@ -14,7 +14,7 @@
     },
     "zenodo_authors": {
       "status": "completed_requests",
-      "records_checked": 1,
+      "records_checked": 0,
       "verified_records": 0
     },
     "openalex": {
@@ -24,12 +24,12 @@
     },
     "openalex_fulltext": {
       "papers_attempted": 14,
-      "new_records": 19,
+      "new_records": 18,
       "status": "completed_requests"
     },
     "semantic": {
-      "papers_attempted": 2,
-      "new_records": 0,
+      "papers_attempted": 5,
+      "new_records": 3,
       "status": "deferred_after_error"
     },
     "opencitations": {
@@ -39,7 +39,7 @@
     },
     "hexagon": {
       "status": "completed_requests",
-      "verified_records": 1
+      "verified_records": 0
     },
     "zenodo": {
       "status": "partial",
