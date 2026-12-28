@@ -10,8 +10,9 @@ const authors=value=>(Array.isArray(value)?value:String(value||'').split(';')).m
  return parts.length===2?parts[1]+' '+parts[0]:String(name).trim();
 }).filter(Boolean).join(', ');
 const dateText=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return '—';return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'))};
-const newestFirst=(a,b)=>(b.first_online||'').localeCompare(a.first_online||'')||(a.display_title||a.title).localeCompare(b.display_title||b.title);
-const dateLink=p=>p.first_online?link(p.first_online_source||sourceUrl(p),dateText(p.first_online),'title="'+esc(p.first_online_note||'First documented public posting')+'"'):'—';
+const displayDate=p=>p.current_version_date||p.first_online||'';
+const newestFirst=(a,b)=>displayDate(b).localeCompare(displayDate(a))||(a.display_title||a.title).localeCompare(b.display_title||b.title);
+const dateLink=p=>displayDate(p)?link((p.current_version_date?p.current_version_date_source:p.first_online_source)||sourceUrl(p),dateText(displayDate(p)),'title="'+esc((p.current_version_date?p.current_version_date_note:p.first_online_note)||'First documented public posting')+'"'):'—';
 const punctuate=value=>{const text=String(value||'').trim();return text&&!/[.!?]$/.test(text)?text+'.':text};
 const abstractDetails=(p,paperId='')=>{
  const abstract=p.abstract?.trim();
@@ -33,7 +34,7 @@ const bibliography=(p,url,attributes='',paperId='')=>{
  const separator=byline&&venue?', ':'';
  const publication=punctuate(venue);
  const subjects=(p.subject_codes||[]).join(' · ');
- const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'');
+ const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'')+(p.current_version_date?' · Revised '+esc(dateText(p.current_version_date)):'');
  return '<div class="paper">'+link(url,title,attributes)+'</div>'
   +'<div class="paper-meta">'+metadata+'</div>'
   +(p.research_update?'<div class="paper-meta research-update">'+esc(p.research_update.text)+' '+link(p.research_update.url,p.research_update.label)+'</div>':'')
@@ -141,7 +142,7 @@ const showCitations=document.body.classList.contains('citation-archive');
 function installPaperSorting(data){
  const table=tableBody.closest('table');
  const headers=[...table.querySelectorAll('thead th')];
- const columns=[{key:'date',header:headers[1],label:'First online'}];
+ const columns=[{key:'date',header:headers[1],label:'Online / revised'}];
  if(showCitations)columns.push({key:'citations',header:headers[2],label:'Cited by'});
  const papersById=new Map(data.papers.map(paper=>[paper.id,paper]));
  const citationCounts=new Map();
@@ -178,8 +179,8 @@ function installPaperSorting(data){
   if(sortKey==='citations'){
    difference=(citationCounts.get(a.id)||0)-(citationCounts.get(b.id)||0);
   }else{
-   const dateA=/^\d{4}-\d{2}-\d{2}$/.test(a.first_online||'')?a.first_online:'';
-   const dateB=/^\d{4}-\d{2}-\d{2}$/.test(b.first_online||'')?b.first_online:'';
+   const dateA=/^\d{4}-\d{2}-\d{2}$/.test(displayDate(a))?displayDate(a):'';
+   const dateB=/^\d{4}-\d{2}-\d{2}$/.test(displayDate(b))?displayDate(b):'';
    if(!dateA||!dateB)return dateA?-1:dateB?1:newestFirst(a,b);
    difference=dateA.localeCompare(dateB);
   }

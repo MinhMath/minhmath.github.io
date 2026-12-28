@@ -174,7 +174,7 @@ def build_ledger(papers, verified, discovered, metadata=None, listed=None):
                     if description.get(key):
                         row["current_version_url"] = base + description[key]
                         break
-            for key in ("year","citation_year_source","citation_year_note","display_title","venue","first_online","first_online_source","first_online_note","abstract","abstract_kind","abstract_source","abstract_version","abstract_license","abstract_checked_utc"):
+            for key in ("year","citation_year_source","citation_year_note","display_title","venue","first_online","first_online_source","first_online_note","current_version_date","current_version_date_source","current_version_date_note","abstract","abstract_kind","abstract_source","abstract_version","abstract_license","abstract_checked_utc"):
                 value=description.get(key)
                 if value:row[key]=value
             if description.get("authors"):

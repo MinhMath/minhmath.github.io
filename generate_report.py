@@ -81,7 +81,7 @@ def main():
               "A citing work that references two target papers contributes two relationships and one distinct citing work.",
               "Google Scholar and ResearchGate totals are not automatically accepted as verified evidence.", ""]
     lines += ["Self citations mean citing works that include Nhat Minh Doan as an author. Citations by collaborators without Doan count as non-self; the separate shared-author classification is retained in the ledger.",
-              "Dates on the public page are the earliest documented public postings, rather than journal issue dates. Each date links to its source.", ""]
+              "Dates on the public page are the earliest documented public postings, or the latest revision when explicitly documented, rather than journal issue dates. Each date links to its source.", ""]
     (ROOT/"CITATIONS.md").write_text("\n".join(lines),encoding="utf-8")
     print("Wrote report and ledger:",counts)
 

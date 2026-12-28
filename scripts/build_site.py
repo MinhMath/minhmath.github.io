@@ -118,9 +118,9 @@ def paper_rows(papers,grouped=True,show_citations=False):
     key=citation.get('target')
     counts[key]=counts.get(key,0)+1
  ordered=sorted(papers,key=lambda p:p.get('display_title',p['title']).casefold())
- ordered.sort(key=lambda p:p.get('first_online') or '',reverse=True)
+ ordered.sort(key=lambda p:p.get('current_version_date') or p.get('first_online') or '',reverse=True)
  # The public bibliography foregrounds the more recent arXiv torus preprint;
- # the citation archive retains true earliest-online ordering.
+ # the citation archive uses the displayed date (revision when documented).
  if not show_citations:
   positions={p['id']:i for i,p in enumerate(ordered)}
   if 'DDD' in positions and 'density' in positions and positions['DDD']>positions['density']:
@@ -134,15 +134,21 @@ def paper_rows(papers,grouped=True,show_citations=False):
   venue=punctuate(p.get('venue',''))
   meta=escape(byline)+(', ' if byline and venue else '')+(f'<em>{escape(venue)}</em>' if venue else '')
   if p.get('subject_codes'):meta+=' · '+escape(' · '.join(p['subject_codes']))
+  if p.get('current_version_date') and not show_citations:
+   revised=date.fromisoformat(p['current_version_date'])
+   meta+=' · Revised '+escape(f'{revised.day} {revised:%b %Y}')
   update=p.get('research_update')
   research_update=(f'<div class="paper-meta research-update">{escape(update["text"])} {external(update["url"],update["label"])}</div>' if update else '')
   date_link='—'
-  if p.get('first_online'):
+  display_date=p.get('current_version_date') or p.get('first_online')
+  if display_date:
    try:
-    first=date.fromisoformat(p['first_online'])
-    date_link=external(p.get('first_online_source') or url(p),f'{first.day} {first:%b %Y}')
-    if p.get('first_online_note'):
-     date_link=date_link.replace(' rel="noopener noreferrer"',' rel="noopener noreferrer" title="'+escape(p['first_online_note'])+'"',1)
+    first=date.fromisoformat(display_date)
+    source=p.get('current_version_date_source') if p.get('current_version_date') else p.get('first_online_source')
+    note=p.get('current_version_date_note') if p.get('current_version_date') else p.get('first_online_note')
+    date_link=external(source or url(p),f'{first.day} {first:%b %Y}')
+    if note:
+     date_link=date_link.replace(' rel="noopener noreferrer"',' rel="noopener noreferrer" title="'+escape(note)+'"',1)
    except ValueError:
     pass
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
@@ -158,7 +164,7 @@ def paper_rows(papers,grouped=True,show_citations=False):
  return '\n'.join(main)
 
 def papers_table(papers,grouped=True,show_citations=False):
- citation_header='<thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="Earliest documented public posting, rather than the journal issue date">First online</th><th scope="col">Cited by</th></tr></thead>' if show_citations else ''
+ citation_header='<thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="First public posting, or latest revision where indicated">Online / revised</th><th scope="col">Cited by</th></tr></thead>' if show_citations else ''
  table_class='citation-table' if show_citations else 'publication-table'
  return f'''<div id="paper-load" class="paper-load" hidden>
  <span id="paper-load-status" role="status"></span>

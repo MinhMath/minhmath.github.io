@@ -106,7 +106,7 @@
       "bibliography_source": "https://hexagonmath.org/2610.00298v2",
       "first_online": "2026-10-17",
       "first_online_source": "https://hexagonmath.org/2610.00298v1",
-      "first_online_note": "Publication of HexagonMath version 1.",
+      "first_online_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
       "abstract": "We prove the Schmutz--Schaller conjecture for every complete finite-area hyperbolic once-punctured torus $X$ outside a finite set of possible exceptional lengths. We give an explicit cutoff $L_X$, determined by the trace coordinates of $X$, such that every simple length $L>L_X$ has multiplicity at most six. If all simple traces are algebraic integers, we further prove uniqueness up to isometry beyond this cutoff.",
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2610.00298v2",
@@ -115,7 +115,10 @@
       "current_version_url": "https://hexagonmath.org/2610.00298v2",
       "aliases": [
         "Almost all simple lengths are unique up to isometry"
-      ]
+      ],
+      "current_version_date": "2026-12-27",
+      "current_version_date_source": "https://hexagonmath.org/2610.00298v2#history",
+      "current_version_date_note": "Version 2 published 27 December 2026; first version published 17 October 2026."
     },
     {
       "id": "density",
@@ -476,6 +479,9 @@
       "display_title": "Multiplicity of simple closed geodesics on a once-punctured torus",
       "current_version_url": "https://hexagonmath.org/2610.00298v2",
       "venue": "hexagon:2610.00298v2.",
+      "current_version_date": "2026-12-27",
+      "current_version_date_source": "https://hexagonmath.org/2610.00298v2#history",
+      "current_version_date_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
       "abstract": "We prove the Schmutz--Schaller conjecture for every complete finite-area hyperbolic once-punctured torus $X$ outside a finite set of possible exceptional lengths. We give an explicit cutoff $L_X$, determined by the trace coordinates of $X$, such that every simple length $L>L_X$ has multiplicity at most six. If all simple traces are algebraic integers, we further prove uniqueness up to isometry beyond this cutoff.",
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2610.00298v2",
@@ -484,7 +490,7 @@
       "year": 2026,
       "first_online": "2026-10-17",
       "first_online_source": "https://hexagonmath.org/2610.00298v1",
-      "first_online_note": "Publication of HexagonMath version 1.",
+      "first_online_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
       "independence": "overlap",
       "self_citation": true
     },
@@ -1601,6 +1607,9 @@
       "display_title": "Multiplicity of simple closed geodesics on a once-punctured torus",
       "current_version_url": "https://hexagonmath.org/2610.00298v2",
       "venue": "hexagon:2610.00298v2.",
+      "current_version_date": "2026-12-27",
+      "current_version_date_source": "https://hexagonmath.org/2610.00298v2#history",
+      "current_version_date_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
       "abstract": "We prove the Schmutz--Schaller conjecture for every complete finite-area hyperbolic once-punctured torus $X$ outside a finite set of possible exceptional lengths. We give an explicit cutoff $L_X$, determined by the trace coordinates of $X$, such that every simple length $L>L_X$ has multiplicity at most six. If all simple traces are algebraic integers, we further prove uniqueness up to isometry beyond this cutoff.",
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2610.00298v2",
@@ -1609,7 +1618,7 @@
       "year": 2026,
       "first_online": "2026-10-17",
       "first_online_source": "https://hexagonmath.org/2610.00298v1",
-      "first_online_note": "Publication of HexagonMath version 1.",
+      "first_online_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
       "independence": "overlap",
       "self_citation": true
     },
@@ -3498,6 +3507,9 @@
       "display_title": "Multiplicity of simple closed geodesics on a once-punctured torus",
       "current_version_url": "https://hexagonmath.org/2610.00298v2",
       "venue": "hexagon:2610.00298v2.",
+      "current_version_date": "2026-12-27",
+      "current_version_date_source": "https://hexagonmath.org/2610.00298v2#history",
+      "current_version_date_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
       "abstract": "We prove the Schmutz--Schaller conjecture for every complete finite-area hyperbolic once-punctured torus $X$ outside a finite set of possible exceptional lengths. We give an explicit cutoff $L_X$, determined by the trace coordinates of $X$, such that every simple length $L>L_X$ has multiplicity at most six. If all simple traces are algebraic integers, we further prove uniqueness up to isometry beyond this cutoff.",
       "abstract_kind": "original",
       "abstract_source": "https://hexagonmath.org/2610.00298v2",
@@ -3506,7 +3518,7 @@
       "year": 2026,
       "first_online": "2026-10-17",
       "first_online_source": "https://hexagonmath.org/2610.00298v1",
-      "first_online_note": "Publication of HexagonMath version 1.",
+      "first_online_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
       "independence": "overlap",
       "self_citation": true
     },

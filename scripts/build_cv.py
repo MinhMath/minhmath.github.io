@@ -95,7 +95,8 @@ for section,label in [('papers','Papers'),('other','Other writings')]:
   if coauthors:text+='<br/>(with '+e(', '.join(coauthors[:-1])+' and '+coauthors[-1] if len(coauthors)>1 else coauthors[0])+')'
   text+='<br/>'+e(p['venue'])
   if p.get('arxiv') and p.get('doi'):text+=' '+a('https://arxiv.org/abs/'+p['arxiv'],'arXiv:'+p['arxiv'])
-  first_online=date.fromisoformat(p['first_online'])
+  first_online=date.fromisoformat(p.get('current_version_date') or p['first_online'])
+  if p.get('current_version_date'):text+=' Revised.'
   row(label if i==0 else '',text,f'{first_online.day} {first_online:%b %Y}')
  gap()
 row('Referee work',e('; '.join(DETAILS['referee_work']))+'.',wide=True);gap()
