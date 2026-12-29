@@ -40,24 +40,31 @@
   line-height: 20px;
 }
 tr[id^="paper-"] > td:first-child > .paper-copy {
-  position: relative;
-  padding-inline-start: 2.1rem;
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  column-gap: .5em;
+  align-items: start;
+}
+tr[id^="paper-"] > td:first-child > .paper-copy > :not(.paper-number) {
+  grid-column: 2;
+  min-width: 0;
 }
 .paper-number {
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  width: 1.65rem;
+  grid-column: 1;
+  grid-row: 1;
   text-align: end;
-  font-size: 13px;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  opacity: .75;
+  color: var(--link, #1155cc);
+}
+tr[id^="paper-"] > td:first-child > .paper-copy > :is(.paper-number, .paper) {
+  align-self: baseline;
 }
 .paper-copy .paper,
 .paper-copy .paper-meta {
   overflow-wrap: anywhere;
 }
-.paper-copy .paper {
+.paper-copy :is(.paper, .paper-number) {
   font-size: var(--entry-size);
   font-weight: 600;
 }

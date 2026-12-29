@@ -30,6 +30,28 @@ def check_bounds(page, width, label):
     assert sizes["left"] >= -1 and sizes["right"] <= width + 1, (label, sizes)
 
 
+def check_number_alignment(page, label):
+    entries = page.locator("tr[id^='paper-'] > td:first-child > .paper-copy:visible").evaluate_all("""(copies) =>
+        copies.map(copy => {
+            const number = copy.querySelector('.paper-number');
+            const title = copy.querySelector('.paper');
+            const meta = copy.querySelector('.paper-meta');
+            const n = number.getBoundingClientRect(), t = title.getBoundingClientRect(), m = meta.getBoundingClientRect();
+            const a = getComputedStyle(number), b = getComputedStyle(title);
+            return {
+                number: number.textContent,
+                matchingFont: ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight'].every(k => a[k] === b[k]),
+                topAligned: Math.abs(n.top - t.top) <= 1,
+                alignedText: Math.abs(m.left - t.left) <= 1,
+                clearGutter: t.left >= n.right + 2,
+                rightAligned: a.textAlign === 'end' || a.textAlign === 'right',
+                right: n.right,
+            };
+        })""")
+    assert entries and all(e["matchingFont"] and e["topAligned"] and e["alignedText"] and e["clearGutter"] and e["rightAligned"] for e in entries), (label, entries)
+    assert max(e["right"] for e in entries) - min(e["right"] for e in entries) <= 1, (label, "number gutter", entries)
+
+
 def panel_color(page, selector):
     return page.locator(selector).evaluate("(el) => getComputedStyle(el).backgroundColor")
 
@@ -116,7 +138,9 @@ def test_phone(browser, base, width, theme):
     writing_heading = page.get_by_role("heading", name="AI-assisted research drafts (under review and revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " writings heading clips"
+    check_number_alignment(page, prefix + " all papers")
     check_bounds(page, width, prefix + " all papers")
+    capture(page, "#paper-rows tr:first-child", prefix + "-numbering")
     capture(page, "#ai-writing-heading", prefix + "-writings-heading")
     page.locator("#paper-rows .abstract-details > summary").first.click()
     page.locator("#paper-rows .abstract-details[open] .detail-content").wait_for()
@@ -164,6 +188,7 @@ def test_phone(browser, base, width, theme):
     writing_heading = page.get_by_role("heading", name="AI-assisted research drafts (under review and revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " archive heading clips"
+    check_number_alignment(page, prefix + " archive")
     check_bounds(page, width, prefix + " archive")
     capture(page, ".paper-insights", prefix + "-archive")
     first = page.locator(".citation-toggle").first
@@ -183,6 +208,7 @@ def test_phone(browser, base, width, theme):
     assert page.locator("td.date").count() == 0
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
+    check_number_alignment(page, prefix + " embed")
     check_bounds(page, width, prefix + " embed")
     for path in ("/markoff-uniqueness.html", "/markoff-abc-259.html", "/markoff-abc-267.html", "/markoff-abc-279.html", "/markoff-abc-487.html", "/o/", "/o/#bs", "/o/#bridgeman", "/o/bridgeman-fisher.html"):
         response = page.goto(base + path, wait_until="domcontentloaded")
@@ -200,7 +226,7 @@ def test_phone(browser, base, width, theme):
         if path == "/o/":
             capture(page, "main h1", prefix + "-notes")
     assert not errors, (prefix, errors)
-    print(f"PASS {prefix}: homepage, 3 related views, full papers, abstract, CV, meetings, email, archive, citing records, yearly details, embed, research pages", flush=True)
+    print(f"PASS {prefix}: homepage, 3 related views, full papers and numbering, abstract, CV, meetings, archive, citing records, yearly details, embed, research pages", flush=True)
     context.close()
 
 
