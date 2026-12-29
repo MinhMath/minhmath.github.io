@@ -150,9 +150,10 @@ def paper_rows(papers,grouped=True,show_citations=False,start=1):
   research_update=(f'<div class="paper-meta research-update">{escape(update["text"])} {external(update["url"],update["label"])}</div>' if update else '')
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
   count_text=str(count) if count else '<span class="empty">—</span>'
+  history=version_history(p) if show_citations else ''
   citation_cell=f'<td class="citation-count">{count_text}</td>' if show_citations else ''
   return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy"><span class="paper-number">{number}.</span>'
-          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{version_history(p)}{static_abstract(p)}'
+          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{history}{static_abstract(p)}'
           f'</div></td>{citation_cell}</tr>')
  if not grouped:return '\n'.join(row(p,i) for i,p in enumerate(ordered,start))
  main_papers=[p for p in ordered if p.get('section')!='other']

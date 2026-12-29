@@ -32,7 +32,7 @@ const versionHistory=p=>{
   '<span class="version-entry">'+link(v.url,v.label,'title="'+esc(v.platform+' version record')+'"')+' <time datetime="'+esc(v.date)+'">('+esc(dateText(v.date))+')</time></span>');
  return entries.length?'<div class="version-history" aria-label="Version history">'+entries.join(' ')+'</div>':'';
 };
- const bibliography=(p,url,attributes='',paperId='')=>{
+ const bibliography=(p,url,attributes='',paperId='',includeVersions=false)=>{
  const byline=authors(p.authors);
  const venue=String(p.venue||'').replace(/^HexagonMath\s*[,;:]?\s*/i,'');
  const title=punctuate(p.display_title||p.title);
@@ -43,7 +43,7 @@ const versionHistory=p=>{
  return '<div class="paper">'+link(url,title,attributes)+'</div>'
   +'<div class="paper-meta">'+metadata+'</div>'
   +(p.research_update?'<div class="paper-meta research-update">'+esc(p.research_update.text)+' '+link(p.research_update.url,p.research_update.label)+'</div>':'')
-  +versionHistory(p)+abstractDetails(p,paperId);
+  +(includeVersions?versionHistory(p):'')+abstractDetails(p,paperId);
 };
 
 function citationYear(citation){
@@ -282,7 +282,7 @@ function loadPapers(){
    if(density>=0&&torus>density)allPapers.splice(density,0,allPapers.splice(torus,1)[0]);
   }
   const renderPaper=p=>{
-   const base='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy"><span class="paper-number"></span>'+bibliography(p,paperUrl(p),'',p.id)+'</div></td>';
+   const base='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy"><span class="paper-number"></span>'+bibliography(p,paperUrl(p),'',p.id,showCitations)+'</div></td>';
    if(!showCitations)return base+'</tr>';
    const citations=data.citations.filter(c=>c.target===p.id&&(c.verified||c.listing_confirmed)).sort(newestFirst);
    const id='cited-'+p.id;

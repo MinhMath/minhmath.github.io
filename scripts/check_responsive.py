@@ -160,12 +160,7 @@ def test_phone(browser, base, width, theme):
     writing_heading = page.get_by_role("heading", name="AI-assisted research drafts (under review and revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " writings heading clips"
-    assert page.locator("tr[id^='paper-'] .version-history").count() == page.locator("tr[id^='paper-']").count()
-    assert page.locator("#paper-markoff-abc .version-entry").count() == 5
-    assert page.locator("#paper-SSC .version-entry").count() == 2
-    assert page.locator("#paper-DDD .version-entry").count() == 3
-    assert page.locator("#paper-SSC .version-entry a").last.get_attribute("href").endswith("2610.00298v2")
-    assert page.locator("#paper-SSC .version-entry time").last.get_attribute("datetime") == "2026-12-27"
+    assert page.locator("tr[id^='paper-'] .version-history").count() == 0
     check_number_alignment(page, prefix + " all papers")
     check_bounds(page, width, prefix + " all papers")
     capture(page, "#paper-rows tr:first-child", prefix + "-numbering")
@@ -243,12 +238,7 @@ def test_phone(browser, base, width, theme):
     assert page.locator("td.date").count() == 0
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
-    assert page.locator("tr[id^='paper-'] .version-history").count() == page.locator("tr[id^='paper-']").count()
-    assert page.locator("#paper-markoff-abc .version-entry").count() == 5
-    assert page.locator("#paper-SSC .version-entry").count() == 2
-    assert page.locator("#paper-DDD .version-entry").count() == 3
-    assert page.locator("#paper-SSC .version-entry a").last.get_attribute("href").endswith("2610.00298v2")
-    assert page.locator("#paper-SSC .version-entry time").last.get_attribute("datetime") == "2026-12-27"
+    assert page.locator("tr[id^='paper-'] .version-history").count() == 0
     check_number_alignment(page, prefix + " embed")
     check_bounds(page, width, prefix + " embed")
     for path in ("/markoff-uniqueness.html", "/markoff-abc-259.html", "/markoff-abc-267.html", "/markoff-abc-279.html", "/markoff-abc-487.html", "/o/", "/o/#bs", "/o/#bridgeman", "/o/bridgeman-fisher.html"):
@@ -290,6 +280,7 @@ def test_webkit_home(browser, base, width, theme):
     capture(page, ".home-actions", prefix + "-homepage")
     page.locator("#browse-papers").click()
     page.locator("#papers[open]").wait_for()
+    assert page.locator("tr[id^='paper-'] .version-history").count() == 0
     check_number_alignment(page, prefix)
     check_bounds(page, width, prefix + " papers")
     capture(page, "#paper-rows tr:first-child", prefix + "-numbering")
