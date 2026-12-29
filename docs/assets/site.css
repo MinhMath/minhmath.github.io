@@ -132,8 +132,8 @@ button.home-primary[aria-expanded="true"] span { transform: rotate(180deg); }
 }
 .featured-action:focus-visible { outline: none; }
 .featured-action:focus-visible::after { outline: 2px solid var(--link); outline-offset: 4px; }
-.bio-section, .email-row { border-top: 1px solid #e4ebf0; }
-.bio-section > summary, .email-toggle {
+.bio-section { border-top: 1px solid #e4ebf0; }
+.bio-section > summary {
   min-height: 44px;
   padding: 11px 0;
   font-size: 1rem;
@@ -144,11 +144,7 @@ button.home-primary[aria-expanded="true"] span { transform: rotate(180deg); }
   text-size-adjust: 100%;
 }
 #academic-background:not([open]),
-#papers:not([open]) { display: none; }
-.email-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5em; }
-.email-disclosure:not([open]) { flex-basis: 100%; }
-.email-address { display: none; margin-inline-start: 1.5em; white-space: nowrap; }
-.email-disclosure[open] + .email-address { display: inline-block; }
+:is(#papers, #cv, #where-we-may-have-met):not([open]) { display: none; }
 .background-list, .meeting-list, .seminar-link {
   font-size: var(--entry-size);
   line-height: 1.55;
@@ -177,7 +173,7 @@ button.home-primary[aria-expanded="true"] span { transform: rotate(180deg); }
   border: 0;
 }
 .papers-content { max-width: 1600px; margin: auto; padding-block: 25px; }
-#papers > summary { display: none; }
+:is(#papers, #cv, #where-we-may-have-met) > summary { display: none; }
 .showing-related-papers :is(.unrelated-paper, .paper-insights) { display: none; }
 .intro-illustration { width: 100%; max-width: 700px; margin: 16px auto 0; }
 .intro-illustration img { display: block; width: 100%; height: auto; clip-path: inset(0.5% 0 0); mix-blend-mode: multiply; }

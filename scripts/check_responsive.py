@@ -57,6 +57,9 @@ def test_phone(browser, base, width, theme):
     check_bounds(page, width, prefix + " homepage")
     assert page.locator("#seminars").count() == 0
     assert page.get_by_text("Online seminars", exact=True).count() == 0
+    assert page.locator(".email-toggle, .email-row").count() == 0
+    assert page.locator(".home-actions > button.home-primary").count() == 4
+    assert page.locator(".home-actions > button").evaluate_all("(buttons) => buttons.every(b => b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth + 1)")
     capture(page, ".intro-copy", prefix + "-homepage")
     questions = page.locator("#selected-questions")
     question_toggle = page.locator("#questions-toggle")
@@ -126,12 +129,15 @@ def test_phone(browser, base, width, theme):
     check_bounds(page, width, prefix + " AI-assisted abstract")
 
     for section in ("cv", "where-we-may-have-met"):
-        page.locator(f"#{section} > summary").click()
+        toggle = page.locator(f'button[aria-controls="{section}"]')
+        assert toggle.get_attribute("aria-expanded") == "false"
+        toggle.click()
         page.locator(f"#{section}[open]").wait_for()
         page.locator("#papers").wait_for(state="hidden")
-        assert panel_color(page, "#" + section) not in ("rgba(0, 0, 0, 0)", "transparent")
+        assert toggle.get_attribute("aria-expanded") == "true"
+        assert panel_color(page, "#" + section) == colors[0]
         check_bounds(page, width, prefix + " " + section)
-        capture(page, f"#{section} > summary", prefix + "-" + section)
+        capture(page, ".home-actions", prefix + "-" + section)
         if section == "cv":
             image = page.locator(".cv-sheet > img").first
             image.scroll_into_view_if_needed()
@@ -139,11 +145,10 @@ def test_phone(browser, base, width, theme):
             assert image.evaluate("(el) => getComputedStyle(el).backgroundColor") == "rgb(255, 255, 255)"
             assert ("invert(1)" in image.evaluate("(el) => getComputedStyle(el).filter")) == (theme == "night")
             page.screenshot(path=SCREENSHOTS / (prefix + "-cv-page.png"), animations="disabled")
-    page.locator(".email-toggle").click()
-    page.locator(".email-disclosure[open]").wait_for()
-    page.locator(".email-address").wait_for()
-    check_bounds(page, width, prefix + " email")
-    capture(page, ".email-row", prefix + "-email")
+    assert page.locator("#cv-toggle").get_attribute("aria-expanded") == "false"
+    page.locator("#meetings-toggle").click()
+    page.locator("#where-we-may-have-met").wait_for(state="hidden")
+    assert page.locator("#meetings-toggle").get_attribute("aria-expanded") == "false"
 
     page.goto(base + "/citations.html", wait_until="domcontentloaded")
     page.locator(".citation-toggle").first.wait_for()

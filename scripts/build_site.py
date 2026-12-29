@@ -369,7 +369,7 @@ def main():
 <meta property="og:title" content="Nhat Minh Doan (Đoàn Nhật Minh)"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}assets/portrait.png">
 <link rel="stylesheet" href="assets/site.css?v={asset_revision('site.css')}">
 <link rel="stylesheet" href="assets/papers.css?v={asset_revision('papers.css')}">
-<noscript><style>.home-actions,.featured-action[data-related-papers]{{display:none}}#papers:not([open]){{display:block}}#papers>summary{{display:list-item}}</style></noscript>
+<noscript><style>.home-actions,.featured-action[data-related-papers]{{display:none}}:is(#papers,#cv,#where-we-may-have-met):not([open]){{display:block}}:is(#papers,#cv,#where-we-may-have-met)>summary{{display:list-item}}</style></noscript>
 <script>if(window.self!==window.top)location.replace('embed.html'+location.search+location.hash);</script>
 <script defer src="assets/site.js?v={asset_revision('site.js')}" data-catalogue="papers.json"></script>
 <script defer src="assets/papers.js?v={asset_revision('papers.js')}"></script>
@@ -400,38 +400,14 @@ def main():
   <div class="home-actions">
    <button class="home-primary" id="questions-toggle" type="button" aria-expanded="false" aria-controls="selected-questions">Selected questions <span aria-hidden="true">↓</span></button>
    <button class="home-primary" id="browse-papers" type="button" aria-expanded="false" aria-controls="papers">Browse all papers <span aria-hidden="true">↓</span></button>
+   <button class="home-primary" id="cv-toggle" type="button" aria-expanded="false" aria-controls="cv" data-bio-panel>CV <span aria-hidden="true">↓</span></button>
+   <button class="home-primary" id="meetings-toggle" type="button" aria-expanded="false" aria-controls="where-we-may-have-met" data-bio-panel>Where we may have met <span aria-hidden="true">↓</span></button>
   </div>
   {featured_papers(papers)}
   <details class="bio-section" name="bio-section" id="papers" tabindex="-1" aria-label="Browse all papers">
    <summary>Browse all papers</summary>
    {papers_panel(papers)}
   </details>
-  <div class="email-row">
-   <details class="email-disclosure" name="bio-section">
-    <summary class="email-toggle" aria-controls="email-address">Email address</summary>
-   </details>
-   <a id="email-address" class="email-address" href="mailto:dnminh@math.ac.vn">dnminh@math.ac.vn</a>
-   <span id="email-copy-status" role="status"></span>
-   <script>
-    const emailDisclosure = document.querySelector('.email-disclosure');
-    const emailSummary = emailDisclosure.querySelector('summary');
-    const emailAddress = document.getElementById('email-address');
-    const emailCopyStatus = document.getElementById('email-copy-status');
-    emailDisclosure.addEventListener('toggle', () => {{
-     if (!emailDisclosure.open) emailCopyStatus.textContent = '';
-    }});
-    emailSummary.addEventListener('click', async () => {{
-     emailCopyStatus.textContent = '';
-     if (emailDisclosure.open || !navigator.clipboard) return;
-     try {{
-      await navigator.clipboard.writeText(emailAddress.textContent.trim());
-      if (emailDisclosure.open) emailCopyStatus.textContent = 'Copied';
-     }} catch {{
-      // The revealed address is still available to copy manually.
-     }}
-    }});
-   </script>
-  </div>
   <details class="bio-section" name="bio-section" id="cv">
    <summary>CV</summary>
    {cv_panel(papers)}
@@ -442,9 +418,26 @@ def main():
   </details>
   <script>
    const bioSections = document.querySelectorAll('details[name="bio-section"]');
+   const bioButtons = new Map(Array.from(document.querySelectorAll('[data-bio-panel]'), button => [
+    document.getElementById(button.getAttribute('aria-controls')), button
+   ]));
+   for (const [section, button] of bioButtons) {{
+    const sync = () => button.setAttribute('aria-expanded', String(section.open));
+    button.addEventListener('click', () => {{
+     const opening = !section.open;
+     if (opening) closeOtherBioSections(section);
+     section.open = opening;
+     sync();
+    }});
+    section.addEventListener('toggle', sync);
+    sync();
+   }}
    function closeOtherBioSections(activeSection) {{
     for (const section of bioSections) {{
-     if (section !== activeSection && section.open) section.open = false;
+     if (section !== activeSection && section.open) {{
+      section.open = false;
+      bioButtons.get(section)?.setAttribute('aria-expanded', 'false');
+     }}
     }}
    }}
    // Older browsers support details but ignore the name attribute.
@@ -458,9 +451,10 @@ def main():
     if (!section?.matches('details.bio-section') || section.id === 'papers') return;
     closeOtherBioSections(section);
     section.open = true;
+    bioButtons.get(section)?.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => {{
      if (!section.open) return;
-     section.querySelector('summary').focus({{preventScroll: true}});
+     (bioButtons.get(section) || section.querySelector('summary')).focus({{preventScroll: true}});
      section.scrollIntoView({{block: 'start'}});
     }});
    }}

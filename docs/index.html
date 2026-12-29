@@ -36,13 +36,13 @@
 <meta name="description" content="Nhat Minh Doan, researcher at the Institute of Mathematics, VAST. Hyperbolic surfaces, length spectra, publications, and contact information.">
 <link rel="canonical" href="https://minhmath.github.io/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Nhat Minh Doan (Đoàn Nhật Minh)"><meta property="og:type" content="website"><meta property="og:url" content="https://minhmath.github.io/"><meta property="og:image" content="https://minhmath.github.io/assets/portrait.png">
-<link rel="stylesheet" href="assets/site.css?v=aa1b978edeb9">
+<link rel="stylesheet" href="assets/site.css?v=3efc4f109af8">
 <link rel="stylesheet" href="assets/papers.css?v=11bdd5a7ba65">
-<noscript><style>.home-actions,.featured-action[data-related-papers]{display:none}#papers:not([open]){display:block}#papers>summary{display:list-item}</style></noscript>
+<noscript><style>.home-actions,.featured-action[data-related-papers]{display:none}:is(#papers,#cv,#where-we-may-have-met):not([open]){display:block}:is(#papers,#cv,#where-we-may-have-met)>summary{display:list-item}</style></noscript>
 <script>if(window.self!==window.top)location.replace('embed.html'+location.search+location.hash);</script>
 <script defer src="assets/site.js?v=731eae763f65" data-catalogue="papers.json"></script>
 <script defer src="assets/papers.js?v=565043d01868"></script>
-<link data-site-theme rel="stylesheet" href="/assets/theme.css?v=344611e23138">
+<link data-site-theme rel="stylesheet" href="/assets/theme.css?v=318834227dcf">
 <script data-site-theme src="/assets/theme.js?v=886645e210f5"></script>
 </head>
 <body class="home-page">
@@ -74,6 +74,8 @@
   <div class="home-actions">
    <button class="home-primary" id="questions-toggle" type="button" aria-expanded="false" aria-controls="selected-questions">Selected questions <span aria-hidden="true">↓</span></button>
    <button class="home-primary" id="browse-papers" type="button" aria-expanded="false" aria-controls="papers">Browse all papers <span aria-hidden="true">↓</span></button>
+   <button class="home-primary" id="cv-toggle" type="button" aria-expanded="false" aria-controls="cv" data-bio-panel>CV <span aria-hidden="true">↓</span></button>
+   <button class="home-primary" id="meetings-toggle" type="button" aria-expanded="false" aria-controls="where-we-may-have-met" data-bio-panel>Where we may have met <span aria-hidden="true">↓</span></button>
   </div>
   <section id="selected-questions" class="featured-papers" aria-labelledby="questions-toggle" hidden>
   <div class="featured-grid">
@@ -121,32 +123,6 @@
 <p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>
 </div>
   </details>
-  <div class="email-row">
-   <details class="email-disclosure" name="bio-section">
-    <summary class="email-toggle" aria-controls="email-address">Email address</summary>
-   </details>
-   <a id="email-address" class="email-address" href="mailto:dnminh@math.ac.vn">dnminh@math.ac.vn</a>
-   <span id="email-copy-status" role="status"></span>
-   <script>
-    const emailDisclosure = document.querySelector('.email-disclosure');
-    const emailSummary = emailDisclosure.querySelector('summary');
-    const emailAddress = document.getElementById('email-address');
-    const emailCopyStatus = document.getElementById('email-copy-status');
-    emailDisclosure.addEventListener('toggle', () => {
-     if (!emailDisclosure.open) emailCopyStatus.textContent = '';
-    });
-    emailSummary.addEventListener('click', async () => {
-     emailCopyStatus.textContent = '';
-     if (emailDisclosure.open || !navigator.clipboard) return;
-     try {
-      await navigator.clipboard.writeText(emailAddress.textContent.trim());
-      if (emailDisclosure.open) emailCopyStatus.textContent = 'Copied';
-     } catch {
-      // The revealed address is still available to copy manually.
-     }
-    });
-   </script>
-  </div>
   <details class="bio-section" name="bio-section" id="cv">
    <summary>CV</summary>
    <div class="cv-content">
@@ -376,9 +352,26 @@ Nhat Minh Doan | Updated 27 December 2026                                       
   </details>
   <script>
    const bioSections = document.querySelectorAll('details[name="bio-section"]');
+   const bioButtons = new Map(Array.from(document.querySelectorAll('[data-bio-panel]'), button => [
+    document.getElementById(button.getAttribute('aria-controls')), button
+   ]));
+   for (const [section, button] of bioButtons) {
+    const sync = () => button.setAttribute('aria-expanded', String(section.open));
+    button.addEventListener('click', () => {
+     const opening = !section.open;
+     if (opening) closeOtherBioSections(section);
+     section.open = opening;
+     sync();
+    });
+    section.addEventListener('toggle', sync);
+    sync();
+   }
    function closeOtherBioSections(activeSection) {
     for (const section of bioSections) {
-     if (section !== activeSection && section.open) section.open = false;
+     if (section !== activeSection && section.open) {
+      section.open = false;
+      bioButtons.get(section)?.setAttribute('aria-expanded', 'false');
+     }
     }
    }
    // Older browsers support details but ignore the name attribute.
@@ -392,9 +385,10 @@ Nhat Minh Doan | Updated 27 December 2026                                       
     if (!section?.matches('details.bio-section') || section.id === 'papers') return;
     closeOtherBioSections(section);
     section.open = true;
+    bioButtons.get(section)?.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => {
      if (!section.open) return;
-     section.querySelector('summary').focus({preventScroll: true});
+     (bioButtons.get(section) || section.querySelector('summary')).focus({preventScroll: true});
      section.scrollIntoView({block: 'start'});
     });
    }
