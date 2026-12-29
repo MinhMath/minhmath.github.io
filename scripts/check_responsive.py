@@ -62,8 +62,10 @@ def check_home_geometry(page, label):
         const buttons = [...document.querySelectorAll('.home-actions > button')].map(b => b.getBoundingClientRect());
         return {
             leftAligned: Math.abs(name.left - intro.left) <= 1 && Math.abs(question.left - actions.left) <= 1 && Math.abs(intro.left - actions.left) <= 1,
-            rightAligned: Math.abs(theme.right - actions.right) <= 1 && Math.abs(intro.right - actions.right) <= 1 && Math.abs(question.right - actions.right) <= 1,
-            uniformButtons: buttons.every(b => Math.abs(b.width - buttons[0].width) <= 1),
+            rightAligned: Math.abs(theme.right - intro.right) <= 1 && Math.abs(question.right - intro.right) <= 1 && actions.right <= intro.right + 1,
+            singleRow: buttons.length === 4 && buttons.every(b => Math.abs(b.top - buttons[0].top) <= 1 && Math.abs(b.height - buttons[0].height) <= 1),
+            nonOverlapping: buttons.every((b, i) => b.left >= actions.left - 1 && b.right <= actions.right + 1 && (!i || b.left >= buttons[i-1].right + 2)),
+            compact: innerWidth < 768 || actions.width < intro.width * .95,
             sameFont: ['.site-name', '.theme-toggle', '.intro-question', '.home-primary'].every(s => font(s) === font('.intro-copy')),
         };
     }""")
@@ -277,7 +279,7 @@ def test_webkit_home(browser, base, width, theme):
     page.locator("#meetings-toggle").click()
     page.locator("#where-we-may-have-met[open]").wait_for()
     page.locator("#cv").wait_for(state="hidden")
-    print(f"PASS {prefix}: shared margins, fonts, four equal buttons, paper numbering, CV and meetings", flush=True)
+    print(f"PASS {prefix}: shared margins, fonts, four compact buttons in one row, paper numbering, CV and meetings", flush=True)
     context.close()
 
 
@@ -290,7 +292,7 @@ def main():
         with sync_playwright() as playwright:
             if "--webkit" in sys.argv:
                 browser = playwright.webkit.launch(headless=True)
-                for width in (390, 1024, 1280, 1440):
+                for width in (320, 390, 768, 1024, 1280, 1440):
                     for theme in ("day", "night"):
                         test_webkit_home(browser, base, width, theme)
                 browser.close()
