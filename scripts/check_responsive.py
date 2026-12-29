@@ -213,9 +213,9 @@ def test_phone(browser, base, width, theme):
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " archive heading clips"
     assert page.locator("tr[id^='paper-'] .version-history").count() == page.locator("tr[id^='paper-']").count()
-    assert page.locator("#paper-markoff-abc .version-entry").count() == 5
-    assert page.locator("#paper-SSC .version-entry").count() == 2
-    assert page.locator("#paper-DDD .version-entry").count() == 3
+    assert page.locator("tr[id^='paper-'] .version-entry").count() == page.locator("tr[id^='paper-']").count()
+    assert page.locator("#paper-markoff-abc .version-entry a").get_attribute("href").endswith("2612.00839v5")
+    assert page.locator("#paper-DDD .version-entry a").get_attribute("href").endswith("2612.27985v1")
     assert page.locator("#paper-SSC .version-entry a").last.get_attribute("href").endswith("2610.00298v2")
     assert page.locator("#paper-SSC .version-entry time").last.get_attribute("datetime") == "2026-12-27"
     check_number_alignment(page, prefix + " archive")

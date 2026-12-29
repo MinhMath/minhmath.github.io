@@ -115,10 +115,10 @@ def version_history(p):
    posted=date.fromisoformat(v['date'])
    platform=escape(v['platform'])
    source=external(v['url'],v['label']).replace(' rel="noopener noreferrer"',' rel="noopener noreferrer" title="'+platform+' version record"',1)
-   entries.append(f'<span class="version-entry">{source} <time datetime="{escape(v["date"])}">({posted.day} {posted:%b %Y})</time></span>')
+   entries.append((posted, f'<span class="version-entry">{source} <time datetime="{escape(v["date"])}">({posted.day} {posted:%b %Y})</time></span>'))
   except (KeyError, ValueError):
    continue
- return '<div class="version-history" aria-label="Version history">'+' '.join(entries)+'</div>' if entries else ''
+ return '<div class="version-history" aria-label="Latest version">'+sorted(entries,key=lambda entry:entry[0])[-1][1]+'</div>' if entries else ''
 
 def paper_rows(papers,grouped=True,show_citations=False,start=1):
  # The static publication list remains usable without JavaScript.

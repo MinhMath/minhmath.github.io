@@ -28,9 +28,9 @@ const abstractDetails=(p,paperId='')=>{
  return '<details class="abstract-details" name="paper-abstract">'+summary+'<div class="detail-content">'+text+'<div class="abstract-source">'+[source,...paperLinks].join(' · ')+license+permalink+'</div></div></details>';
 };
 const versionHistory=p=>{
- const entries=(p.version_history||[]).filter(v=>v.url&&v.label&&/^\d{4}-\d{2}-\d{2}$/.test(v.date||'')).map(v=>
+ const entries=(p.version_history||[]).filter(v=>v.url&&v.label&&/^\d{4}-\d{2}-\d{2}$/.test(v.date||'')).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1).map(v=>
   '<span class="version-entry">'+link(v.url,v.label,'title="'+esc(v.platform+' version record')+'"')+' <time datetime="'+esc(v.date)+'">('+esc(dateText(v.date))+')</time></span>');
- return entries.length?'<div class="version-history" aria-label="Version history">'+entries.join(' ')+'</div>':'';
+ return entries.length?'<div class="version-history" aria-label="Latest version">'+entries.join(' ')+'</div>':'';
 };
  const bibliography=(p,url,attributes='',paperId='',includeVersions=false)=>{
  const byline=authors(p.authors);
@@ -39,7 +39,7 @@ const versionHistory=p=>{
  const separator=byline&&venue?', ':'';
  const publication=punctuate(venue);
  const subjects=(p.subject_codes||[]).join(' · ');
- const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'')+(p.current_version_date&&!p.version_history?.length?' · Revised '+esc(dateText(p.current_version_date)):'');
+ const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'')+(includeVersions&&p.current_version_date&&!p.version_history?.length?' · Revised '+esc(dateText(p.current_version_date)):'');
  return '<div class="paper">'+link(url,title,attributes)+'</div>'
   +'<div class="paper-meta">'+metadata+'</div>'
   +(p.research_update?'<div class="paper-meta research-update">'+esc(p.research_update.text)+' '+link(p.research_update.url,p.research_update.label)+'</div>':'')
