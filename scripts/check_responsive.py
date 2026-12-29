@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import shutil
+import sys
 
 from playwright.sync_api import sync_playwright
 
@@ -52,6 +53,23 @@ def check_number_alignment(page, label):
     assert max(e["right"] for e in entries) - min(e["right"] for e in entries) <= 1, (label, "number gutter", entries)
 
 
+def check_home_geometry(page, label):
+    geometry = page.evaluate("""() => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect();
+        const font = selector => getComputedStyle(document.querySelector(selector)).fontFamily;
+        const intro = rect('.intro-copy'), question = rect('.intro-question'), actions = rect('.home-actions');
+        const name = rect('.site-name'), theme = rect('.theme-toggle');
+        const buttons = [...document.querySelectorAll('.home-actions > button')].map(b => b.getBoundingClientRect());
+        return {
+            leftAligned: Math.abs(name.left - intro.left) <= 1 && Math.abs(question.left - actions.left) <= 1 && Math.abs(intro.left - actions.left) <= 1,
+            rightAligned: Math.abs(theme.right - actions.right) <= 1 && Math.abs(intro.right - actions.right) <= 1 && Math.abs(question.right - actions.right) <= 1,
+            uniformButtons: buttons.every(b => Math.abs(b.width - buttons[0].width) <= 1),
+            sameFont: ['.site-name', '.theme-toggle', '.intro-question', '.home-primary'].every(s => font(s) === font('.intro-copy')),
+        };
+    }""")
+    assert all(geometry.values()), (label, geometry)
+
+
 def panel_color(page, selector):
     return page.locator(selector).evaluate("(el) => getComputedStyle(el).backgroundColor")
 
@@ -81,6 +99,7 @@ def test_phone(browser, base, width, theme):
     assert page.get_by_text("Online seminars", exact=True).count() == 0
     assert page.locator(".email-toggle, .email-row").count() == 0
     assert page.locator(".home-actions > button.home-primary").count() == 4
+    check_home_geometry(page, prefix)
     assert page.locator(".home-actions > button").evaluate_all("(buttons) => buttons.every(b => b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth + 1)")
     capture(page, ".intro-copy", prefix + "-homepage")
     questions = page.locator("#selected-questions")
@@ -230,6 +249,38 @@ def test_phone(browser, base, width, theme):
     context.close()
 
 
+def test_webkit_home(browser, base, width, theme):
+    context = browser.new_context(
+        viewport={"width": width, "height": 844},
+        device_scale_factor=1, is_mobile=width < 768, has_touch=width < 768,
+        color_scheme="dark" if theme == "night" else "light",
+        reduced_motion="reduce",
+    )
+    context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    page = context.new_page()
+    prefix = f"webkit-{width}-{theme}"
+    page.goto(base + "/", wait_until="domcontentloaded")
+    page.locator(f'html[data-theme="{theme}"]').wait_for(state="attached")
+    check_home_geometry(page, prefix)
+    check_bounds(page, width, prefix)
+    assert page.locator(".email-row, .email-toggle").count() == 0
+    assert page.locator(".home-actions > button").count() == 4
+    capture(page, ".home-actions", prefix + "-homepage")
+    page.locator("#browse-papers").click()
+    page.locator("#papers[open]").wait_for()
+    check_number_alignment(page, prefix)
+    check_bounds(page, width, prefix + " papers")
+    capture(page, "#paper-rows tr:first-child", prefix + "-numbering")
+    page.locator("#cv-toggle").click()
+    page.locator("#cv[open]").wait_for()
+    page.locator("#papers").wait_for(state="hidden")
+    page.locator("#meetings-toggle").click()
+    page.locator("#where-we-may-have-met[open]").wait_for()
+    page.locator("#cv").wait_for(state="hidden")
+    print(f"PASS {prefix}: shared margins, fonts, four equal buttons, paper numbering, CV and meetings", flush=True)
+    context.close()
+
+
 def main():
     SCREENSHOTS.mkdir(exist_ok=True)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT / "docs"))
@@ -237,15 +288,22 @@ def main():
     base = f"http://127.0.0.1:{server.server_port}"
     try:
         with sync_playwright() as playwright:
-            chrome = shutil.which("google-chrome") or shutil.which("chromium")
-            options = {"headless": True, "args": ["--no-sandbox"]}
-            if chrome:
-                options["executable_path"] = chrome
-            browser = playwright.chromium.launch(**options)
-            for width in (320, 390, 430, 1280):
-                for theme in ("day", "night"):
-                    test_phone(browser, base, width, theme)
-            browser.close()
+            if "--webkit" in sys.argv:
+                browser = playwright.webkit.launch(headless=True)
+                for width in (390, 1024, 1280, 1440):
+                    for theme in ("day", "night"):
+                        test_webkit_home(browser, base, width, theme)
+                browser.close()
+            else:
+                chrome = shutil.which("google-chrome") or shutil.which("chromium")
+                options = {"headless": True, "args": ["--no-sandbox"]}
+                if chrome:
+                    options["executable_path"] = chrome
+                browser = playwright.chromium.launch(**options)
+                for width in (320, 390, 430, 768, 1024, 1280, 1440):
+                    for theme in ("day", "night"):
+                        test_phone(browser, base, width, theme)
+                browser.close()
     finally:
         server.shutdown()
 
