@@ -107,6 +107,8 @@ def test_phone(browser, base, width, theme):
     main_ids = page.locator("#paper-rows tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)")
     assert main_ids.index("paper-DDD") < main_ids.index("paper-density")
     assert page.locator("#other-paper-rows tr[id^='paper-']").count() > 0
+    numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
+    assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
     assert page.locator("#main-paper-box").bounding_box()["y"] + page.locator("#main-paper-box").bounding_box()["height"] < page.locator("#ai-writing-box").bounding_box()["y"]
     writing_heading = page.get_by_role("heading", name="AI-assisted research drafts (under review and revision for arXiv submission)")
     assert writing_heading.count() == 1
@@ -148,6 +150,12 @@ def test_phone(browser, base, width, theme):
     assert page.locator("thead th").count() == 3
     assert page.locator(".archive-description, .archive-back, .archive-resources").count() == 0
     assert page.locator("td.date").count() > 0
+    numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
+    assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
+    page.locator(".paper-sort").first.click()
+    numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
+    assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
+    page.locator(".paper-sort").first.click()
     writing_heading = page.get_by_role("heading", name="AI-assisted research drafts (under review and revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " archive heading clips"
@@ -168,6 +176,8 @@ def test_phone(browser, base, width, theme):
     page.locator("#paper-rows tr[id^='paper-']").first.wait_for()
     assert page.locator("thead").count() == 0
     assert page.locator("td.date").count() == 0
+    numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
+    assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
     check_bounds(page, width, prefix + " embed")
     for path in ("/markoff-uniqueness.html", "/markoff-abc-259.html", "/markoff-abc-267.html", "/markoff-abc-279.html", "/markoff-abc-487.html", "/o/", "/o/#bs", "/o/#bridgeman", "/o/bridgeman-fisher.html"):
         response = page.goto(base + path, wait_until="domcontentloaded")

@@ -139,6 +139,16 @@ const paperBodies=[tableBody,otherTableBody].filter(Boolean);
 const paperRowsRoot=otherTableBody?tableBody.closest('.papers-content'):tableBody;
 const showCitations=document.body.classList.contains('citation-archive');
 
+function renumberPapers(){
+ let number=0;
+ for(const body of paperBodies){
+  for(const row of body.querySelectorAll('tr[id^="paper-"]')){
+   const label=row.querySelector('.paper-number');
+   if(label)label.textContent=(++number)+'.';
+  }
+ }
+}
+
 function installPaperSorting(data){
  const table=tableBody.closest('table');
  const headers=[...table.querySelectorAll('thead th')];
@@ -196,6 +206,7 @@ function installPaperSorting(data){
     }
    }
    tableBody.append(fragment);
+   renumberPapers();
  }
  for(const column of columns){
   const button=document.createElement('button');
@@ -266,7 +277,7 @@ function loadPapers(){
    if(density>=0&&torus>density)allPapers.splice(density,0,allPapers.splice(torus,1)[0]);
   }
   const renderPaper=p=>{
-   const base='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy">'+bibliography(p,paperUrl(p),'',p.id)+'</div></td>';
+   const base='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy"><span class="paper-number"></span>'+bibliography(p,paperUrl(p),'',p.id)+'</div></td>';
    if(!showCitations)return base+'</tr>';
    const citations=data.citations.filter(c=>c.target===p.id&&(c.verified||c.listing_confirmed)).sort(newestFirst);
    const id='cited-'+p.id;
@@ -290,6 +301,7 @@ function loadPapers(){
     (section.title?'<tr class="paper-section"><td colspan="'+(showCitations?3:1)+'"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
    ).join('');
   }
+  renumberPapers();
   if(showCitations)installPaperSorting(data);
   if(showCitations)document.getElementById('totals').innerHTML='<span>Total recorded: <strong>'+data.counts.total_citations+'</strong></span>';
   if(citationChart)renderPaperInsights(data);

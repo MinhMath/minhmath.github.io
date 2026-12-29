@@ -39,6 +39,20 @@
   min-width: 0;
   line-height: 20px;
 }
+tr[id^="paper-"] > td:first-child > .paper-copy {
+  position: relative;
+  padding-inline-start: 2.1rem;
+}
+.paper-number {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 1.65rem;
+  text-align: end;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: .75;
+}
 .paper-copy .paper,
 .paper-copy .paper-meta {
   overflow-wrap: anywhere;

@@ -108,7 +108,7 @@ def static_abstract(p):
          f'<div class="detail-content"><div class="abstract-text" id="abstract-{paper_id}">{escape(abstract)}</div>'
          f'<div class="abstract-source">{source}</div></div></details>')
 
-def paper_rows(papers,grouped=True,show_citations=False):
+def paper_rows(papers,grouped=True,show_citations=False,start=1):
  # The static publication list remains usable without JavaScript.
  ledger_path=DOCS/'ledger.json'
  counts={}
@@ -128,7 +128,7 @@ def paper_rows(papers,grouped=True,show_citations=False):
  def punctuate(value):
   value=str(value or '').strip()
   return value if not value or value[-1] in '.!?' else value+'.'
- def row(p):
+ def row(p,number):
   title=punctuate(p.get('display_title',p['title']))
   byline=', '.join(p.get('authors',[]))
   venue=punctuate(p.get('venue',''))
@@ -154,12 +154,14 @@ def paper_rows(papers,grouped=True,show_citations=False):
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
   count_text=str(count) if count else '<span class="empty">—</span>'
   citation_cell=f'<td class="date">{date_link}</td><td class="citation-count">{count_text}</td>' if show_citations else ''
-  return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy">'
+  return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy"><span class="paper-number">{number}.</span>'
           f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{static_abstract(p)}'
           f'</div></td>{citation_cell}</tr>')
- if not grouped:return '\n'.join(row(p) for p in ordered)
- main=[row(p) for p in ordered if p.get('section')!='other']
- other=[row(p) for p in ordered if p.get('section')=='other']
+ if not grouped:return '\n'.join(row(p,i) for i,p in enumerate(ordered,start))
+ main_papers=[p for p in ordered if p.get('section')!='other']
+ other_papers=[p for p in ordered if p.get('section')=='other']
+ main=[row(p,i) for i,p in enumerate(main_papers,start)]
+ other=[row(p,i) for i,p in enumerate(other_papers,start+len(main_papers))]
  if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>AI-assisted research drafts (under review and revision for arXiv submission)</h2></td></tr>',*other]
  return '\n'.join(main)
 
@@ -185,7 +187,7 @@ def papers_panel(papers):
 </div>
 <section class="publication-box ai-writing-box" id="ai-writing-box" aria-labelledby="ai-writing-heading"{' hidden' if not other else ''}>
  <h2 id="ai-writing-heading">AI-assisted research drafts (under review and revision for arXiv submission)</h2>
- <table class="publication-table" aria-labelledby="ai-writing-heading"><tbody id="other-paper-rows">{paper_rows(other,grouped=False)}</tbody></table>
+ <table class="publication-table" aria-labelledby="ai-writing-heading"><tbody id="other-paper-rows">{paper_rows(other,grouped=False,start=len(main)+1)}</tbody></table>
 </section>
 <p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>
 </div>'''
