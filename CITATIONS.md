@@ -4,7 +4,7 @@
 
 **Total citation records:** 35 | **Bibliography verified:** 33 | **Scholar-listed, full text pending:** 2 | **Self citations:** 15 | **Non-self citations:** 20
 
-Collection status: **partial**. Last saved discovery: 2026-12-28T08:27:03+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-29T06:22:59+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -134,13 +134,14 @@ Collection status: **partial**. Last saved discovery: 2026-12-28T08:27:03+00:00.
 | openalex_fulltext | completed_requests |
 | semantic | deferred_after_error |
 | opencitations | completed_requests |
-| hexagon | completed_requests |
+| hexagon | partial |
 | zenodo | partial |
 
 Collection limitations:
 
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
+- Hexagon PDF too large: /2612.05784v2
 - zenodo.org: HTTP 429; remaining requests to this host deferred until the next run
 
 The dashboard and this report use [the same normalized ledger](docs/ledger.json).
