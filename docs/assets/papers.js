@@ -27,18 +27,23 @@ const abstractDetails=(p,paperId='')=>{
  const summary='<summary><span class="abstract-read">Read abstract</span><span class="abstract-hide">Hide abstract</span><span class="visually-hidden"> for '+title+'</span></summary>';
  return '<details class="abstract-details" name="paper-abstract">'+summary+'<div class="detail-content">'+text+'<div class="abstract-source">'+[source,...paperLinks].join(' · ')+license+permalink+'</div></div></details>';
 };
-const bibliography=(p,url,attributes='',paperId='')=>{
+const versionHistory=p=>{
+ const entries=(p.version_history||[]).filter(v=>v.url&&v.label&&/^\d{4}-\d{2}-\d{2}$/.test(v.date||'')).map(v=>
+  '<span class="version-entry">'+link(v.url,v.label,'title="'+esc(v.platform+' version record')+'"')+' <time datetime="'+esc(v.date)+'">('+esc(dateText(v.date))+')</time></span>');
+ return entries.length?'<div class="version-history" aria-label="Version history">'+entries.join(' ')+'</div>':'';
+};
+ const bibliography=(p,url,attributes='',paperId='')=>{
  const byline=authors(p.authors);
  const venue=String(p.venue||'').replace(/^HexagonMath\s*[,;:]?\s*/i,'');
  const title=punctuate(p.display_title||p.title);
  const separator=byline&&venue?', ':'';
  const publication=punctuate(venue);
  const subjects=(p.subject_codes||[]).join(' · ');
- const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'')+(p.current_version_date?' · Revised '+esc(dateText(p.current_version_date)):'');
+ const metadata=esc(byline)+separator+(publication?'<em>'+esc(publication)+'</em>':'')+(subjects?' · '+esc(subjects):'')+(p.current_version_date&&!p.version_history?.length?' · Revised '+esc(dateText(p.current_version_date)):'');
  return '<div class="paper">'+link(url,title,attributes)+'</div>'
   +'<div class="paper-meta">'+metadata+'</div>'
   +(p.research_update?'<div class="paper-meta research-update">'+esc(p.research_update.text)+' '+link(p.research_update.url,p.research_update.label)+'</div>':'')
-  +abstractDetails(p,paperId);
+  +versionHistory(p)+abstractDetails(p,paperId);
 };
 
 function citationYear(citation){
@@ -152,8 +157,8 @@ function renumberPapers(){
 function installPaperSorting(data){
  const table=tableBody.closest('table');
  const headers=[...table.querySelectorAll('thead th')];
- const columns=[{key:'date',header:headers[1],label:'Online / revised'}];
- if(showCitations)columns.push({key:'citations',header:headers[2],label:'Cited by'});
+ const columns=[{key:'date',header:headers[0],label:'Paper'}];
+ if(showCitations)columns.push({key:'citations',header:headers[1],label:'Cited by'});
  const papersById=new Map(data.papers.map(paper=>[paper.id,paper]));
  const citationCounts=new Map();
  for(const citation of data.citations){
@@ -219,7 +224,7 @@ function installPaperSorting(data){
    sortKey=column.key;
    sortRows();
    updateHeaders();
-   status.textContent='Papers sorted by '+(sortKey==='date'?'first online date, '+(sortDirection==='descending'?'newest first.':'oldest first.'):'citation count, '+(sortDirection==='descending'?'highest first.':'lowest first.'));
+   status.textContent='Papers sorted by '+(sortKey==='date'?'catalogue date, '+(sortDirection==='descending'?'newest first.':'oldest first.'):'citation count, '+(sortDirection==='descending'?'highest first.':'lowest first.'));
   });
  }
  sortRows();
@@ -284,8 +289,8 @@ function loadPapers(){
    const count=citations.length;
    const label=count+' citing '+(count===1?'work':'works');
    const control=count?'<button type="button" class="citation-toggle" aria-expanded="false" aria-controls="'+esc(id)+'" aria-label="'+label+'">'+count+'</button>':'<span class="empty">—</span>';
-   const main=base+'<td class="date">'+dateLink(p)+'</td><td class="citation-count">'+control+'</td></tr>';
-   const list=citations.length?'<tr class="citing-row" id="'+esc(id)+'" hidden><td colspan="3"><ul class="citation-list">'+citations.map(c=>'<li><div class="citing-heading"><div class="paper-copy">'+bibliography(c,sourceUrl(c),'title="'+esc(c.bibliography_status||'Bibliography reference verified')+'"')+'</div><div class="citing-date">'+dateLink(c)+'</div></div></li>').join('')+'</ul></td></tr>':'';
+   const main=base+'<td class="citation-count">'+control+'</td></tr>';
+   const list=citations.length?'<tr class="citing-row" id="'+esc(id)+'" hidden><td colspan="2"><ul class="citation-list">'+citations.map(c=>'<li><div class="citing-heading"><div class="paper-copy">'+bibliography(c,sourceUrl(c),'title="'+esc(c.bibliography_status||'Bibliography reference verified')+'"')+'</div><div class="citing-date">'+dateLink(c)+'</div></div></li>').join('')+'</ul></td></tr>':'';
    return main+list;
   };
   const sections=papersPanel||showCitations?[
@@ -298,7 +303,7 @@ function loadPapers(){
    otherTableBody.innerHTML=sections[1].papers.map(renderPaper).join('');
   }else{
    tableBody.innerHTML=sections.filter(section=>section.papers.length).map(section=>
-    (section.title?'<tr class="paper-section"><td colspan="'+(showCitations?3:1)+'"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
+    (section.title?'<tr class="paper-section"><td colspan="'+(showCitations?2:1)+'"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
    ).join('');
   }
   renumberPapers();

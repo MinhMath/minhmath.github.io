@@ -39,6 +39,38 @@
       "aliases": [
         "A conditional proof of Markoff uniqueness",
         "A uniform bound for Markoff multiplicity under the abc conjecture"
+      ],
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2026-12-08",
+          "url": "https://hexagonmath.org/2612.00839v1",
+          "platform": "Hexagon"
+        },
+        {
+          "label": "v2",
+          "date": "2026-12-10",
+          "url": "https://hexagonmath.org/2612.00839v2",
+          "platform": "Hexagon"
+        },
+        {
+          "label": "v3",
+          "date": "2026-12-10",
+          "url": "https://hexagonmath.org/2612.00839v3",
+          "platform": "Hexagon"
+        },
+        {
+          "label": "v4",
+          "date": "2026-12-11",
+          "url": "https://hexagonmath.org/2612.00839v4",
+          "platform": "Hexagon"
+        },
+        {
+          "label": "v5",
+          "date": "2026-12-15",
+          "url": "https://hexagonmath.org/2612.00839v5",
+          "platform": "Hexagon"
+        }
       ]
     },
     {
@@ -66,7 +98,27 @@
       "abstract_kind": "original",
       "abstract_source": "https://arxiv.org/abs/2605.14574v3",
       "abstract_version": "arXiv v3",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2026-05-14",
+          "url": "https://arxiv.org/abs/2605.14574v1",
+          "platform": "arXiv"
+        },
+        {
+          "label": "v2",
+          "date": "2026-07-19",
+          "url": "https://arxiv.org/abs/2605.14574v2",
+          "platform": "arXiv"
+        },
+        {
+          "label": "v3",
+          "date": "2026-10-09",
+          "url": "https://arxiv.org/abs/2605.14574v3",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "DDD",
@@ -90,7 +142,27 @@
       "abstract_source": "https://arxiv.org/abs/2612.27985v1",
       "abstract_version": "arXiv v1",
       "abstract_checked_utc": "2026-12-18",
-      "arxiv": "2612.27985"
+      "arxiv": "2612.27985",
+      "version_history": [
+        {
+          "label": "Hexagon v1",
+          "date": "2026-10-08",
+          "url": "https://hexagonmath.org/2610.00159v1",
+          "platform": "Hexagon"
+        },
+        {
+          "label": "Hexagon v2",
+          "date": "2026-12-16",
+          "url": "https://hexagonmath.org/2610.00159v2",
+          "platform": "Hexagon"
+        },
+        {
+          "label": "arXiv v1",
+          "date": "2026-12-17",
+          "url": "https://arxiv.org/abs/2612.27985v1",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "SSC",
@@ -118,7 +190,21 @@
       ],
       "current_version_date": "2026-12-27",
       "current_version_date_source": "https://hexagonmath.org/2610.00298v2#history",
-      "current_version_date_note": "Version 2 published 27 December 2026; first version published 17 October 2026."
+      "current_version_date_note": "Version 2 published 27 December 2026; first version published 17 October 2026.",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2026-10-17",
+          "url": "https://hexagonmath.org/2610.00298v1",
+          "platform": "Hexagon"
+        },
+        {
+          "label": "v2",
+          "date": "2026-12-27",
+          "url": "https://hexagonmath.org/2610.00298v2",
+          "platform": "Hexagon"
+        }
+      ]
     },
     {
       "id": "density",
@@ -140,7 +226,15 @@
       "abstract_kind": "original",
       "abstract_source": "https://arxiv.org/abs/2610.24700v1",
       "abstract_version": "arXiv v1",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2026-10-17",
+          "url": "https://arxiv.org/abs/2610.24700v1",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "graded",
@@ -164,7 +258,15 @@
       "abstract_kind": "original",
       "abstract_source": "https://arxiv.org/abs/2601.03876v1",
       "abstract_version": "arXiv v1",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2026-01-07",
+          "url": "https://arxiv.org/abs/2601.03876v1",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "farey",
@@ -189,7 +291,15 @@
       "abstract_kind": "original",
       "abstract_source": "https://arxiv.org/abs/2601.01324v1",
       "abstract_version": "arXiv v1",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2026-01-04",
+          "url": "https://arxiv.org/abs/2601.01324v1",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "arithmetic",
@@ -212,7 +322,21 @@
       "abstract_kind": "original",
       "abstract_source": "https://doi.org/10.1090/tran/9657",
       "abstract_version": "published version",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2025-04-13",
+          "url": "https://arxiv.org/abs/2504.09403v1",
+          "platform": "arXiv"
+        },
+        {
+          "label": "v2",
+          "date": "2025-10-14",
+          "url": "https://arxiv.org/abs/2504.09403v2",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "free",
@@ -234,7 +358,15 @@
       "abstract_kind": "original",
       "abstract_source": "https://doi.org/10.1007/s10013-025-00762-x",
       "abstract_version": "published version",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "Preprint",
+          "date": "2025-01-24",
+          "url": "https://www.researchgate.net/publication/388324381_SOME_REMARKS_ON_SUBGROUPS_OF_FREE-BY-CYCLIC_GROUPS",
+          "platform": "ResearchGate"
+        }
+      ]
     },
     {
       "id": "arcs",
@@ -261,7 +393,15 @@
       "abstract_kind": "original",
       "abstract_source": "https://doi.org/10.1112/blms.70088",
       "abstract_version": "published version",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2024-07-25",
+          "url": "https://arxiv.org/abs/2407.17750v1",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "polygons",
@@ -294,7 +434,27 @@
       "abstract_kind": "original",
       "abstract_source": "https://doi.org/10.1007/s12220-025-02051-y",
       "abstract_version": "published version",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2022-09-28",
+          "url": "https://arxiv.org/abs/2209.13937v1",
+          "platform": "arXiv"
+        },
+        {
+          "label": "v2",
+          "date": "2022-12-17",
+          "url": "https://arxiv.org/abs/2209.13937v2",
+          "platform": "arXiv"
+        },
+        {
+          "label": "v3",
+          "date": "2023-02-09",
+          "url": "https://arxiv.org/abs/2209.13937v3",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "ortho",
@@ -319,7 +479,21 @@
       "abstract_kind": "original",
       "abstract_source": "https://doi.org/10.1016/j.aim.2025.110162",
       "abstract_version": "published version",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2021-12-20",
+          "url": "https://arxiv.org/abs/2112.10694v1",
+          "platform": "arXiv"
+        },
+        {
+          "label": "v2",
+          "date": "2024-07-01",
+          "url": "https://arxiv.org/abs/2112.10694v2",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "filling",
@@ -341,7 +515,21 @@
       "abstract_kind": "original",
       "abstract_source": "https://doi.org/10.1017/S0017089522000404",
       "abstract_version": "published version",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2020-12-04",
+          "url": "https://arxiv.org/abs/2012.02461v1",
+          "platform": "arXiv"
+        },
+        {
+          "label": "v2",
+          "date": "2023-06-23",
+          "url": "https://arxiv.org/abs/2012.02461v2",
+          "platform": "arXiv"
+        }
+      ]
     },
     {
       "id": "pants",
@@ -365,7 +553,15 @@
       "abstract_kind": "original",
       "abstract_source": "https://doi.org/10.1090/tran/8893",
       "abstract_version": "published version",
-      "abstract_checked_utc": "2026-11-07"
+      "abstract_checked_utc": "2026-11-07",
+      "version_history": [
+        {
+          "label": "v1",
+          "date": "2020-02-07",
+          "url": "https://arxiv.org/abs/2002.02738v1",
+          "platform": "arXiv"
+        }
+      ]
     }
   ],
   "citations": [

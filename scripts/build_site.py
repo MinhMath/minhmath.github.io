@@ -108,6 +108,18 @@ def static_abstract(p):
          f'<div class="detail-content"><div class="abstract-text" id="abstract-{paper_id}">{escape(abstract)}</div>'
          f'<div class="abstract-source">{source}</div></div></details>')
 
+def version_history(p):
+ entries=[]
+ for v in p.get('version_history',[]):
+  try:
+   posted=date.fromisoformat(v['date'])
+   platform=escape(v['platform'])
+   source=external(v['url'],v['label']).replace(' rel="noopener noreferrer"',' rel="noopener noreferrer" title="'+platform+' version record"',1)
+   entries.append(f'<span class="version-entry">{source} <time datetime="{escape(v["date"])}">({posted.day} {posted:%b %Y})</time></span>')
+  except (KeyError, ValueError):
+   continue
+ return '<div class="version-history" aria-label="Version history">'+' '.join(entries)+'</div>' if entries else ''
+
 def paper_rows(papers,grouped=True,show_citations=False,start=1):
  # The static publication list remains usable without JavaScript.
  ledger_path=DOCS/'ledger.json'
@@ -134,39 +146,24 @@ def paper_rows(papers,grouped=True,show_citations=False,start=1):
   venue=punctuate(p.get('venue',''))
   meta=escape(byline)+(', ' if byline and venue else '')+(f'<em>{escape(venue)}</em>' if venue else '')
   if p.get('subject_codes'):meta+=' · '+escape(' · '.join(p['subject_codes']))
-  if p.get('current_version_date') and not show_citations:
-   revised=date.fromisoformat(p['current_version_date'])
-   meta+=' · Revised '+escape(f'{revised.day} {revised:%b %Y}')
   update=p.get('research_update')
   research_update=(f'<div class="paper-meta research-update">{escape(update["text"])} {external(update["url"],update["label"])}</div>' if update else '')
-  date_link='—'
-  display_date=p.get('current_version_date') or p.get('first_online')
-  if display_date:
-   try:
-    first=date.fromisoformat(display_date)
-    source=p.get('current_version_date_source') if p.get('current_version_date') else p.get('first_online_source')
-    note=p.get('current_version_date_note') if p.get('current_version_date') else p.get('first_online_note')
-    date_link=external(source or url(p),f'{first.day} {first:%b %Y}')
-    if note:
-     date_link=date_link.replace(' rel="noopener noreferrer"',' rel="noopener noreferrer" title="'+escape(note)+'"',1)
-   except ValueError:
-    pass
   count=counts.get(p['id'],0) if ledger_path.is_file() else 0
   count_text=str(count) if count else '<span class="empty">—</span>'
-  citation_cell=f'<td class="date">{date_link}</td><td class="citation-count">{count_text}</td>' if show_citations else ''
+  citation_cell=f'<td class="citation-count">{count_text}</td>' if show_citations else ''
   return (f'<tr id="paper-{escape(p["id"])}"><td><div class="paper-copy"><span class="paper-number">{number}.</span>'
-          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{static_abstract(p)}'
+          f'<div class="paper">{external(url(p),title)}</div><div class="paper-meta">{meta}</div>{research_update}{version_history(p)}{static_abstract(p)}'
           f'</div></td>{citation_cell}</tr>')
  if not grouped:return '\n'.join(row(p,i) for i,p in enumerate(ordered,start))
  main_papers=[p for p in ordered if p.get('section')!='other']
  other_papers=[p for p in ordered if p.get('section')=='other']
  main=[row(p,i) for i,p in enumerate(main_papers,start)]
  other=[row(p,i) for i,p in enumerate(other_papers,start+len(main_papers))]
- if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>AI-assisted research drafts (under review and revision for arXiv submission)</h2></td></tr>',*other]
+ if other:main+=[f'<tr class="paper-section"><td colspan="{2 if show_citations else 1}"><h2>AI-assisted research drafts (under review and revision for arXiv submission)</h2></td></tr>',*other]
  return '\n'.join(main)
 
 def papers_table(papers,grouped=True,show_citations=False):
- citation_header='<thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col" title="First public posting, or latest revision where indicated">Online / revised</th><th scope="col">Cited by</th></tr></thead>' if show_citations else ''
+ citation_header='<thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col">Cited by</th></tr></thead>' if show_citations else ''
  table_class='citation-table' if show_citations else 'publication-table'
  return f'''<div id="paper-load" class="paper-load" hidden>
  <span id="paper-load-status" role="status"></span>

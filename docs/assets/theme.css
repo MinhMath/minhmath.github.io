@@ -565,7 +565,7 @@ html[data-theme] #papers[open].showing-related-papers > .papers-content {
   html[data-theme] .abstract-text { text-align: left; }
 }
 
-/* Give archive titles the complete phone width. Dates and counts remain below
+/* Give archive titles the complete phone width. Citation counts remain below
    each entry, with the existing sorting controls at the top. */
 @media (max-width: 500px) {
   html[data-theme] .citation-archive .citation-table,
@@ -597,8 +597,8 @@ html[data-theme] #papers[open].showing-related-papers > .papers-content {
     grid-column: 1 / -1;
     padding-bottom: 4px;
   }
-  html[data-theme] .citation-archive .citation-table td.date,
   html[data-theme] .citation-archive .citation-table td.citation-count {
+    grid-column: 1 / -1;
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
@@ -607,10 +607,6 @@ html[data-theme] #papers[open].showing-related-papers > .papers-content {
     text-align: left;
   }
   html[data-theme] .citation-archive .citation-table td.citation-count { justify-content: flex-end; }
-  html[data-theme] .citation-archive .citation-table td.date::before {
-    content: "First online";
-    color: var(--muted);
-  }
   html[data-theme] .citation-archive .citation-table td.citation-count::before {
     content: "Cited by";
     color: var(--muted);
