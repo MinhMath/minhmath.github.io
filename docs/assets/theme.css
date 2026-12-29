@@ -704,7 +704,7 @@ html[data-theme] .home-actions > button {
     padding: 6px clamp(4px, 1.6vw, 8px);
     font-size: clamp(11px, 3.35vw, 13px);
   }
-  .home-actions .action-label-full, .home-actions .action-arrow { display: none; }
+  .home-actions .action-label-full { display: none; }
   .home-actions .action-label-short { display: inline; }
 }
 html[data-theme] #selected-questions[hidden] { display: none; }

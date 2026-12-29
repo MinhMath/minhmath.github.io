@@ -101,6 +101,7 @@ def test_phone(browser, base, width, theme):
     assert page.get_by_text("Online seminars", exact=True).count() == 0
     assert page.locator(".email-toggle, .email-row").count() == 0
     assert page.locator(".home-actions > button.home-primary").count() == 4
+    assert page.locator(".home-actions .action-arrow").count() == 0
     check_home_geometry(page, prefix)
     assert page.locator(".home-actions > button").evaluate_all("(buttons) => buttons.every(b => b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth + 1)")
     capture(page, ".intro-copy", prefix + "-homepage")
