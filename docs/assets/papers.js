@@ -295,7 +295,7 @@ function loadPapers(){
   };
   const sections=papersPanel||showCitations?[
    {papers:allPapers.filter(p=>p.section!=='other')},
-   {title:'AI-assisted research drafts (under review and revision for arXiv submission)',papers:allPapers.filter(p=>p.section==='other')}
+   {title:'Hexagon preprints (under review and revision for arXiv submission)',papers:allPapers.filter(p=>p.section==='other')}
   ]:[{papers:allPapers}];
   const previouslyOpen=paperRowsRoot.querySelector('tr[id^="paper-"] .abstract-details[open]')?.closest('tr')?.id;
   if(otherTableBody){
