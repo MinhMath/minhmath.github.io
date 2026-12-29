@@ -108,7 +108,7 @@ def test_phone(browser, base, width, theme):
     assert main_ids.index("paper-DDD") < main_ids.index("paper-density")
     assert page.locator("#other-paper-rows tr[id^='paper-']").count() > 0
     assert page.locator("#main-paper-box").bounding_box()["y"] + page.locator("#main-paper-box").bounding_box()["height"] < page.locator("#ai-writing-box").bounding_box()["y"]
-    writing_heading = page.get_by_role("heading", name="AI-assisted writings (not yet fully digested)")
+    writing_heading = page.get_by_role("heading", name="AI-assisted research drafts (under review and revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " writings heading clips"
     check_bounds(page, width, prefix + " all papers")
@@ -148,7 +148,7 @@ def test_phone(browser, base, width, theme):
     assert page.locator("thead th").count() == 3
     assert page.locator(".archive-description, .archive-back, .archive-resources").count() == 0
     assert page.locator("td.date").count() > 0
-    writing_heading = page.get_by_role("heading", name="AI-assisted writings (not yet fully digested)")
+    writing_heading = page.get_by_role("heading", name="AI-assisted research drafts (under review and revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " archive heading clips"
     check_bounds(page, width, prefix + " archive")

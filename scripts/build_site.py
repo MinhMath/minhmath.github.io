@@ -160,7 +160,7 @@ def paper_rows(papers,grouped=True,show_citations=False):
  if not grouped:return '\n'.join(row(p) for p in ordered)
  main=[row(p) for p in ordered if p.get('section')!='other']
  other=[row(p) for p in ordered if p.get('section')=='other']
- if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>AI-assisted writings (not yet fully digested)</h2></td></tr>',*other]
+ if other:main+=[f'<tr class="paper-section"><td colspan="{3 if show_citations else 1}"><h2>AI-assisted research drafts (under review and revision for arXiv submission)</h2></td></tr>',*other]
  return '\n'.join(main)
 
 def papers_table(papers,grouped=True,show_citations=False):
@@ -184,7 +184,7 @@ def papers_panel(papers):
  <table class="publication-table" aria-label="List of papers"><tbody id="paper-rows">{paper_rows(main,grouped=False)}</tbody></table>
 </div>
 <section class="publication-box ai-writing-box" id="ai-writing-box" aria-labelledby="ai-writing-heading"{' hidden' if not other else ''}>
- <h2 id="ai-writing-heading">AI-assisted writings (not yet fully digested)</h2>
+ <h2 id="ai-writing-heading">AI-assisted research drafts (under review and revision for arXiv submission)</h2>
  <table class="publication-table" aria-labelledby="ai-writing-heading"><tbody id="other-paper-rows">{paper_rows(other,grouped=False)}</tbody></table>
 </section>
 <p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>
