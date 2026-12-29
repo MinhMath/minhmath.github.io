@@ -4,7 +4,7 @@
 
 **Total citation records:** 35 | **Bibliography verified:** 33 | **Scholar-listed, full text pending:** 2 | **Self citations:** 15 | **Non-self citations:** 20
 
-Collection status: **partial**. Last saved discovery: 2026-12-29T06:22:59+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-29T08:32:27+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
@@ -29,8 +29,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-29T06:22:59+00:00.
 
 - [Multiplicity of simple closed geodesics on a once-punctured torus](https://hexagonmath.org/2610.00298v2) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
   Reference excerpt: N. M. Doan, Uniqueness of Markoff numbers, Hexagon preprint 2612.00839v5 (2026). https://hexagonmath.org/2612.00839v5.
-- [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v4) — Zerui Lu; Qiyue Tang; independent. Verified by direct bibliography inspection.
-  Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
+- [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v4) — Zerui Lu; Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: N. M. Doan, Uniqueness of Markoff numbers , Hexagon 2612.00839v5, 2026.
 - [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v5) — Zihang Fang; Jinfeng Li; Wang Liao; Zerui Lu; Qiyue Tang; independent. Verified by direct bibliography inspection.
   Reference excerpt: [Doa26a] N. M. Doan,A conditional proof of Markoff uniqueness, Hexagon 2612.00839v4, 2026.
 - [Paired covers and explicit bounds for repeated Markov maxima](https://hexagonmath.org/2612.06541v1) — Elleard Felix Webster Heffern; independent. Verified by direct bibliography inspection.
@@ -130,18 +130,18 @@ Collection status: **partial**. Last saved discovery: 2026-12-29T06:22:59+00:00.
 | publisher_bibliographies | completed_requests |
 | known_bibliographies | completed_requests |
 | zenodo_authors | completed_requests |
-| openalex | completed_requests |
-| openalex_fulltext | completed_requests |
+| openalex | deferred_after_error |
+| openalex_fulltext | deferred_after_error |
 | semantic | deferred_after_error |
 | opencitations | completed_requests |
-| hexagon | partial |
+| hexagon | completed_requests |
 | zenodo | partial |
 
 Collection limitations:
 
+- api.openalex.org: HTTP 503; remaining requests to this host deferred until the next run
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
-- Hexagon PDF too large: /2612.05784v2
 - zenodo.org: HTTP 429; remaining requests to this host deferred until the next run
 
 The dashboard and this report use [the same normalized ledger](docs/ledger.json).
