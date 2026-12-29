@@ -140,3 +140,8 @@ html[data-theme] .citation-archive>.site-header{max-width:1080px;margin-inline:a
 .version-entry { display: inline-block; white-space: nowrap; }
 .version-entry a { text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
 .version-entry time { font-variant-numeric: tabular-nums; }
+
+html[data-theme] #papers .publication-box .bibliography-heading{color:var(--heading);font-size:14px;font-weight:600;line-height:1.45;margin:0;padding:10px 0 8px;border-bottom:1px solid var(--publication-edge);overflow-wrap:anywhere}
+html[data-theme] #papers:not(.showing-related-papers) #arxiv-paper-box{margin-top:14px}
+html[data-theme] #papers.showing-related-papers .bibliography-heading{display:none}
+@media(max-width:650px){html[data-theme] #papers .publication-box .bibliography-heading{font-size:13px}html[data-theme] #papers:not(.showing-related-papers) #arxiv-paper-box{margin-top:12px}}

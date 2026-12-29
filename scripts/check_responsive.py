@@ -152,8 +152,11 @@ def test_phone(browser, base, width, theme):
     assert panel_color(page, "#ai-writing-box") != panel_color(page, "#main-paper-box")
     assert page.locator("#papers thead").count() == 0
     main_ids = page.locator("#paper-rows tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)")
-    assert main_ids.index("paper-DDD") < main_ids.index("paper-density")
-    assert page.locator("#other-paper-rows tr[id^='paper-']").count() > 0
+    assert main_ids == ["paper-pants","paper-filling","paper-ortho","paper-polygons","paper-arcs","paper-free","paper-arithmetic"]
+    assert page.locator("#arxiv-paper-rows tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)") == ["paper-farey","paper-graded","paper-DLN","paper-density","paper-DDD"]
+    assert page.locator("#other-paper-rows tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)") == ["paper-SSC","paper-markoff-abc"]
+    assert page.get_by_role("heading", name="Publications", exact=True).count() == 1
+    assert page.get_by_role("heading", name="arXiv papers", exact=True).count() == 1
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
     assert page.locator("#main-paper-box").bounding_box()["y"] + page.locator("#main-paper-box").bounding_box()["height"] < page.locator("#ai-writing-box").bounding_box()["y"]
@@ -203,12 +206,16 @@ def test_phone(browser, base, width, theme):
     assert page.locator(".archive-description, .archive-back, .archive-resources").count() == 0
     assert page.locator("td.date").count() == 0
     assert page.locator("thead").get_by_text("Online / revised").count() == 0
+    expected_ids = ["paper-pants","paper-filling","paper-ortho","paper-polygons","paper-arcs","paper-free","paper-arithmetic","paper-farey","paper-graded","paper-DLN","paper-density","paper-DDD","paper-SSC","paper-markoff-abc"]
+    assert page.locator("tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)") == expected_ids
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
     page.locator(".paper-sort").first.click()
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
     page.locator(".paper-sort").first.click()
+    assert page.locator("tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)") == expected_ids
+    assert page.locator("tbody .paper-section h2").all_text_contents() == ["Publications","arXiv papers","Hexagon preprints (under revision for arXiv submission)"]
     writing_heading = page.get_by_role("heading", name="Hexagon preprints (under revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " archive heading clips"
@@ -234,6 +241,8 @@ def test_phone(browser, base, width, theme):
 
     page.goto(base + "/embed.html", wait_until="domcontentloaded")
     page.locator("#paper-rows tr[id^='paper-']").first.wait_for()
+    assert page.locator("tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)") == expected_ids
+    assert page.locator("tbody .paper-section h2").all_text_contents() == ["Publications","arXiv papers","Hexagon preprints (under revision for arXiv submission)"]
     assert page.locator("thead").count() == 0
     assert page.locator("td.date").count() == 0
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()

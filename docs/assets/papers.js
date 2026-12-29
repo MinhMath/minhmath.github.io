@@ -12,6 +12,9 @@ const authors=value=>(Array.isArray(value)?value:String(value||'').split(';')).m
 const dateText=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return '—';return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'))};
 const displayDate=p=>p.current_version_date||p.first_online||'';
 const newestFirst=(a,b)=>displayDate(b).localeCompare(displayDate(a))||(a.display_title||a.title).localeCompare(b.display_title||b.title);
+const paperGroup=p=>p.doi?0:p.arxiv?1:2;
+const paperOrder=p=>paperGroup(p)===0?String(p.year||0).padStart(4,'0')+'.'+String(p.display_number||0).padStart(6,'0'):(p.arxiv||p.hexagon||p.first_online||'');
+const catalogueOrder=(a,b)=>paperGroup(a)-paperGroup(b)||paperOrder(a).localeCompare(paperOrder(b))||a.id.localeCompare(b.id);
 const dateLink=p=>displayDate(p)?link((p.current_version_date?p.current_version_date_source:p.first_online_source)||sourceUrl(p),dateText(displayDate(p)),'title="'+esc((p.current_version_date?p.current_version_date_note:p.first_online_note)||'First documented public posting')+'"'):'—';
 const punctuate=value=>{const text=String(value||'').trim();return text&&!/[.!?]$/.test(text)?text+'.':text};
 const abstractDetails=(p,paperId='')=>{
@@ -140,7 +143,8 @@ function loadMath(){
 }
 const tableBody=document.getElementById('paper-rows');
 const otherTableBody=document.getElementById('other-paper-rows');
-const paperBodies=[tableBody,otherTableBody].filter(Boolean);
+const arxivTableBody=document.getElementById('arxiv-paper-rows');
+const paperBodies=[tableBody,arxivTableBody,otherTableBody].filter(Boolean);
 const paperRowsRoot=otherTableBody?tableBody.closest('.papers-content'):tableBody;
 const showCitations=document.body.classList.contains('citation-archive');
 
@@ -174,7 +178,7 @@ function installPaperSorting(data){
    group.entries.push({row,paper:papersById.get(id),citingRow:document.getElementById('cited-'+id)});
   }
  }
- let sortKey='date',sortDirection='descending';
+ let sortKey='date',sortDirection='ascending';
  const status=document.createElement('p');
  status.className='sort-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  table.after(status);
@@ -194,12 +198,9 @@ function installPaperSorting(data){
   if(sortKey==='citations'){
    difference=(citationCounts.get(a.id)||0)-(citationCounts.get(b.id)||0);
   }else{
-   const dateA=/^\d{4}-\d{2}-\d{2}$/.test(displayDate(a))?displayDate(a):'';
-   const dateB=/^\d{4}-\d{2}-\d{2}$/.test(displayDate(b))?displayDate(b):'';
-   if(!dateA||!dateB)return dateA?-1:dateB?1:newestFirst(a,b);
-   difference=dateA.localeCompare(dateB);
+   difference=paperOrder(a).localeCompare(paperOrder(b));
   }
-  return (sortDirection==='descending'?-difference:difference)||newestFirst(a,b)||a.id.localeCompare(b.id);
+  return (sortDirection==='descending'?-difference:difference)||catalogueOrder(a,b);
  }
  function sortRows(){
    const fragment=document.createDocumentFragment();
@@ -276,11 +277,7 @@ function loadPapers(){
  paperLoadStatus.textContent='Loading papers…';
  fetch(showCitations?'ledger.json':'papers.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(payload=>{
   const data=showCitations?payload:{papers:payload,citations:[]};
-  const allPapers=[...data.papers].sort(newestFirst);
-  if(!showCitations){
-   const torus=allPapers.findIndex(p=>p.id==='DDD'),density=allPapers.findIndex(p=>p.id==='density');
-   if(density>=0&&torus>density)allPapers.splice(density,0,allPapers.splice(torus,1)[0]);
-  }
+  const allPapers=[...data.papers].sort(catalogueOrder);
   const renderPaper=p=>{
    const base='<tr id="paper-'+esc(p.id)+'"><td><div class="paper-copy"><span class="paper-number"></span>'+bibliography(p,paperUrl(p),'',p.id,showCitations)+'</div></td>';
    if(!showCitations)return base+'</tr>';
@@ -293,14 +290,16 @@ function loadPapers(){
    const list=citations.length?'<tr class="citing-row" id="'+esc(id)+'" hidden><td colspan="2"><ul class="citation-list">'+citations.map(c=>'<li><div class="citing-heading"><div class="paper-copy">'+bibliography(c,sourceUrl(c),'title="'+esc(c.bibliography_status||'Bibliography reference verified')+'"')+'</div><div class="citing-date">'+dateLink(c)+'</div></div></li>').join('')+'</ul></td></tr>':'';
    return main+list;
   };
-  const sections=papersPanel||showCitations?[
-   {papers:allPapers.filter(p=>p.section!=='other')},
-   {title:'Hexagon preprints (under revision for arXiv submission)',papers:allPapers.filter(p=>p.section==='other')}
-  ]:[{papers:allPapers}];
+  const sections=[
+   {title:'Publications',papers:allPapers.filter(p=>paperGroup(p)===0)},
+   {title:'arXiv papers',papers:allPapers.filter(p=>paperGroup(p)===1)},
+   {title:'Hexagon preprints (under revision for arXiv submission)',papers:allPapers.filter(p=>paperGroup(p)===2)}
+  ];
   const previouslyOpen=paperRowsRoot.querySelector('tr[id^="paper-"] .abstract-details[open]')?.closest('tr')?.id;
   if(otherTableBody){
    tableBody.innerHTML=sections[0].papers.map(renderPaper).join('');
-   otherTableBody.innerHTML=sections[1].papers.map(renderPaper).join('');
+   arxivTableBody.innerHTML=sections[1].papers.map(renderPaper).join('');
+   otherTableBody.innerHTML=sections[2].papers.map(renderPaper).join('');
   }else{
    tableBody.innerHTML=sections.filter(section=>section.papers.length).map(section=>
     (section.title?'<tr class="paper-section"><td colspan="'+(showCitations?2:1)+'"><h2>'+esc(section.title)+'</h2></td></tr>':'')+section.papers.map(renderPaper).join('')
