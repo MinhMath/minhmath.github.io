@@ -160,7 +160,7 @@ def paper_rows(papers,grouped=True,show_citations=False,start=1):
  other_papers=[p for p in ordered if p.get('section')=='other']
  main=[row(p,i) for i,p in enumerate(main_papers,start)]
  other=[row(p,i) for i,p in enumerate(other_papers,start+len(main_papers))]
- if other:main+=[f'<tr class="paper-section"><td colspan="{2 if show_citations else 1}"><h2>Hexagon preprints (under review and revision for arXiv submission)</h2></td></tr>',*other]
+ if other:main+=[f'<tr class="paper-section"><td colspan="{2 if show_citations else 1}"><h2>Hexagon preprints (under revision for arXiv submission)</h2></td></tr>',*other]
  return '\n'.join(main)
 
 def papers_table(papers,grouped=True,show_citations=False):
@@ -184,7 +184,7 @@ def papers_panel(papers):
  <table class="publication-table" aria-label="List of papers"><tbody id="paper-rows">{paper_rows(main,grouped=False)}</tbody></table>
 </div>
 <section class="publication-box ai-writing-box" id="ai-writing-box" aria-labelledby="ai-writing-heading"{' hidden' if not other else ''}>
- <h2 id="ai-writing-heading">Hexagon preprints (under review and revision for arXiv submission)</h2>
+ <h2 id="ai-writing-heading">Hexagon preprints (under revision for arXiv submission)</h2>
  <table class="publication-table" aria-labelledby="ai-writing-heading"><tbody id="other-paper-rows">{paper_rows(other,grouped=False,start=len(main)+1)}</tbody></table>
 </section>
 <p class="citation-archive-link"><a href="/citations.html">Citation archive</a></p>

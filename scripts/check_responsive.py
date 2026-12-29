@@ -157,7 +157,7 @@ def test_phone(browser, base, width, theme):
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
     assert page.locator("#main-paper-box").bounding_box()["y"] + page.locator("#main-paper-box").bounding_box()["height"] < page.locator("#ai-writing-box").bounding_box()["y"]
-    writing_heading = page.get_by_role("heading", name="Hexagon preprints (under review and revision for arXiv submission)")
+    writing_heading = page.get_by_role("heading", name="Hexagon preprints (under revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " writings heading clips"
     assert page.locator("tr[id^='paper-'] .version-history").count() == 0
@@ -209,7 +209,7 @@ def test_phone(browser, base, width, theme):
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
     page.locator(".paper-sort").first.click()
-    writing_heading = page.get_by_role("heading", name="Hexagon preprints (under review and revision for arXiv submission)")
+    writing_heading = page.get_by_role("heading", name="Hexagon preprints (under revision for arXiv submission)")
     assert writing_heading.count() == 1
     assert writing_heading.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), prefix + " archive heading clips"
     assert page.locator("tr[id^='paper-'] .version-history").count() == page.locator("tr[id^='paper-']").count()
