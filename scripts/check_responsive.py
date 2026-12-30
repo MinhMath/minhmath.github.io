@@ -235,6 +235,8 @@ def test_phone(browser, base, width, theme):
     assert page.locator("#paper-SSC .version-entry time").last.get_attribute("datetime") == "2026-12-27"
     check_number_alignment(page, prefix + " archive")
     check_bounds(page, width, prefix + " archive")
+    assert page.locator(".citation-table").evaluate("(table) => Boolean(table.compareDocumentPosition(document.getElementById('paper-insights')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+    assert page.locator("#paper-insights").bounding_box()["y"] >= page.locator(".citation-table").bounding_box()["y"] + page.locator(".citation-table").bounding_box()["height"]
     capture(page, ".paper-insights", prefix + "-archive")
     first = page.locator(".citation-toggle").first
     row = first.get_attribute("aria-controls")

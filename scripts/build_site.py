@@ -260,6 +260,7 @@ def citation_archive(papers):
 {header()}
 <main id="main" class="content-width archive-content papers-content" tabindex="-1">
  <h1>Citation archive</h1>
+ {papers_table(papers,show_citations=True)}
  <section class="paper-insights" id="paper-insights" aria-label="Citation history and co-authors" hidden>
  <section class="insight-box" aria-labelledby="coauthors-heading">
   <h2 id="coauthors-heading">Co-authors</h2>
@@ -271,7 +272,6 @@ def citation_archive(papers):
   <div class="citation-audit" id="citation-year-records" hidden></div>
  </section>
 </section>
- {papers_table(papers,show_citations=True)}
 </main></body></html>
 '''
 
