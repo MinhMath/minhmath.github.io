@@ -2,15 +2,15 @@
 
 > **Verified lower bound, not an exact worldwide total.** Verified references and unverified discoveries are recorded separately. A missing or failed source is not evidence of zero citations.
 
-**Total citation records:** 35 | **Bibliography verified:** 33 | **Scholar-listed, full text pending:** 2 | **Self citations:** 15 | **Non-self citations:** 20
+**Total citation records:** 37 | **Bibliography verified:** 35 | **Scholar-listed, full text pending:** 2 | **Self citations:** 15 | **Non-self citations:** 22
 
-Collection status: **partial**. Last saved discovery: 2026-12-29T08:32:27+00:00.
+Collection status: **partial**. Last saved discovery: 2026-12-30T08:07:25+00:00.
 
 | Canonical paper | Verified citations | Scholar-listed | Unverified candidates |
 |---|---:|---:|---:|
 | [Stable-norm boundary geometry on once-punctured tori](https://arxiv.org/abs/2605.14574) | 11 | 0 | 0 |
+| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 6 | 0 | 0 |
 | [Optimal special polygons for the congruence subgroups Gamma_0(p) and Gamma_0(pq)](https://doi.org/10.1007/s12220-025-02051-y) | 5 | 0 | 0 |
-| [Uniqueness of Markoff numbers](https://hexagonmath.org/2612.00839v5) | 4 | 0 | 0 |
 | [Measuring pants](https://doi.org/10.1090/tran/8893) | 4 | 1 | 0 |
 | [Ortho-integral surfaces](https://doi.org/10.1016/j.aim.2025.110162) | 3 | 0 | 0 |
 | [The torus with asymptotically the fewest simple closed geodesics](https://arxiv.org/abs/2612.27985) | 2 | 0 | 0 |
@@ -29,12 +29,16 @@ Collection status: **partial**. Last saved discovery: 2026-12-29T08:32:27+00:00.
 
 - [Multiplicity of simple closed geodesics on a once-punctured torus](https://hexagonmath.org/2610.00298v2) — Nhat Minh Doan; shared author. Verified in HexagonMath HTML bibliography.
   Reference excerpt: N. M. Doan, Uniqueness of Markoff numbers, Hexagon preprint 2612.00839v5 (2026). https://hexagonmath.org/2612.00839v5.
-- [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v4) — Zerui Lu; Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
-  Reference excerpt: N. M. Doan, Uniqueness of Markoff numbers , Hexagon 2612.00839v5, 2026.
-- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v5) — Zihang Fang; Jinfeng Li; Wang Liao; Zerui Lu; Qiyue Tang; independent. Verified by direct bibliography inspection.
-  Reference excerpt: [Doa26a] N. M. Doan,A conditional proof of Markoff uniqueness, Hexagon 2612.00839v4, 2026.
+- [On the Generalized Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05371v4) — Zerui Lu; Qiyue Tang; independent. Verified by direct bibliography inspection.
+  Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
+- [On the Markov Uniqueness Conjecture](https://hexagonmath.org/2612.05259v5) — Zihang Fang; Jinfeng Li; Wang Liao; Zerui Lu; Qiyue Tang; independent. Verified in HexagonMath HTML bibliography.
+  Reference excerpt: N. M. Doan, A conditional proof of Markoff uniqueness , Hexagon 2612.00839v4 (https://hexagonmath.org/2612.00839v4), 2026. hexagon
 - [Paired covers and explicit bounds for repeated Markov maxima](https://hexagonmath.org/2612.06541v1) — Elleard Felix Webster Heffern; independent. Verified by direct bibliography inspection.
   Reference excerpt: [9] N. M. Doan,A uniform bound for Markoff multiplicity under the abc conjecture, Hexagon 2612.00839v1 and v2, December 8 and 10, 2026.
+- [The Markov uniqueness conjecture for generalized Markov-Hurwitz equations with large coefficients](https://hexagonmath.org/2612.08578v1) — Qiyue Tang; Jinfeng Li; independent. Verified by direct bibliography inspection.
+  Reference excerpt: [Doa26] N. M. Doan,Uniqueness of Markoff numbers, Hexagon 2612.00839v5, 2026.
+- [Uniqueness of the first 2.3867 × 10^268 Markov numbers](https://hexagonmath.org/2612.09821) — Elleard Felix Webster Heffern; independent. Verified by direct bibliography inspection.
+  Reference excerpt: [9] N. M. Doan. A uniform bound for Markoff multiplicity under theabc conjecture. Preprints, Hexagon 2612.00839v1 and Hexagon 2612.00839v2 (2026).
 
 ### Stable-norm boundary geometry on once-punctured tori
 
@@ -130,8 +134,8 @@ Collection status: **partial**. Last saved discovery: 2026-12-29T08:32:27+00:00.
 | publisher_bibliographies | completed_requests |
 | known_bibliographies | completed_requests |
 | zenodo_authors | completed_requests |
-| openalex | deferred_after_error |
-| openalex_fulltext | deferred_after_error |
+| openalex | completed_requests |
+| openalex_fulltext | completed_requests |
 | semantic | deferred_after_error |
 | opencitations | completed_requests |
 | hexagon | completed_requests |
@@ -139,10 +143,9 @@ Collection status: **partial**. Last saved discovery: 2026-12-29T08:32:27+00:00.
 
 Collection limitations:
 
-- api.openalex.org: HTTP 503; remaining requests to this host deferred until the next run
 - api.semanticscholar.org: HTTP 429; remaining requests to this host deferred until the next run
 - PDF HTTP 403: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/blms.13080
-- zenodo.org: HTTP 429; remaining requests to this host deferred until the next run
+- zenodo.org: ReadTimeout; remaining requests to this host deferred until the next run
 
 The dashboard and this report use [the same normalized ledger](docs/ledger.json).
 Independent citations exclude identified shared authors; incomplete or ambiguous author names are recorded separately.
