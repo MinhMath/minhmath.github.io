@@ -478,5 +478,39 @@
     "abstract_version": "HexagonMath v1",
     "abstract_checked_utc": "2026-12-26",
     "first_online_note": "First posted 2026-12-23; current verified version v1."
+  },
+  {
+    "title": "The Markov uniqueness conjecture for generalized Markov-Hurwitz equations with large coefficients",
+    "authors": "Qiyue Tang; Jinfeng Li",
+    "platform": "hexagon",
+    "id": "2612.08578",
+    "venue": "hexagon:2612.08578v1.",
+    "year": 2026,
+    "first_online": "2026-12-26",
+    "first_online_source": "https://hexagonmath.org/2612.08578v1",
+    "current_version_url": "https://hexagonmath.org/2612.08578v1",
+    "metadata_source": "https://hexagonmath.org/2612.08578v1",
+    "abstract": "The authors prove a uniqueness statement for generalized Markov–Hurwitz equations: for every fixed dimension $n\\geq 3$ and sufficiently large positive integer coefficient $k$, the maximum coordinate determines a positive integer solution of $\\sum_i x_i^2+k\\sum_i\\prod_{j\\ne i}x_j=n(k+1)\\prod_i x_i$ up to permutation. The proof studies repeated maxima via polynomial and valuation arguments, followed by descent. The mathematical claims have not been independently verified here.",
+    "abstract_kind": "summary",
+    "abstract_source": "https://hexagonmath.org/2612.08578v1",
+    "abstract_version": "HexagonMath v1",
+    "abstract_checked_utc": "2026-12-30"
+  },
+  {
+    "title": "Uniqueness of the first 2.3867 × 10^268 Markov numbers",
+    "authors": "Elleard Felix Webster Heffern",
+    "platform": "hexagon",
+    "id": "2612.09821",
+    "venue": "hexagon:2612.09821v1.",
+    "year": 2026,
+    "first_online": "2026-12-28",
+    "first_online_source": "https://hexagonmath.org/2612.09821",
+    "current_version_url": "https://hexagonmath.org/2612.09821",
+    "metadata_source": "https://aixiv.online/abs/2612.11568",
+    "abstract": "The paper reports a computer-assisted verification of Markov uniqueness for positive triples with maximum $M$ satisfying $\\operatorname{arcosh}(3M/2)\\leq 2^{447}$. It uses exact mediant corrections, lattice reduction, signed interpolation estimates, volume tests and exact enumeration of remaining sector pairs. Counting primitive lattice points yields a lower bound of $2.3867\\times 10^{268}$ on the number of consecutive Markov numbers certified from the start of the sequence. The mathematical claims have not been independently verified here.",
+    "abstract_kind": "summary",
+    "abstract_source": "https://aixiv.online/abs/2612.11568",
+    "abstract_version": "HexagonMath v1, abstract indexed by aiXiv",
+    "abstract_checked_utc": "2026-12-30"
   }
 ]
