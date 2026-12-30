@@ -198,6 +198,11 @@ def test_phone(browser, base, width, theme):
     for place, description in (("Nice, France", "Second year of my Master’s (M2)"), ("Hanoi, Vietnam", "International Master Program"), ("Ho Chi Minh City, Vietnam", "Lived there for several years"), ("Luxembourg", "PhD studies, University of Luxembourg"), ("Singapore", "SASEA Research Fellow, National University of Singapore")):
         assert page.locator(".meeting-list li").filter(has_text=place).filter(has_text=description).count() == 1
         assert page.locator(".travel-pin").filter(has=page.locator("title", has_text=place)).count() == 1
+    meeting_entries = page.locator(".meeting-list li").all_text_contents()
+    for date, previous, following in (("2024–2026 · Singapore", "March 2024 · Seoul", "December 2023 · Seoul"), ("2018–2022 · Luxembourg", "May 2018 · Nancy", "2016–2017 · Nice")):
+        position = next(i for i, entry in enumerate(meeting_entries) if entry.strip().startswith(date))
+        assert meeting_entries[position-1].strip().startswith(previous)
+        assert meeting_entries[position+1].strip().startswith(following)
     assert page.locator("#cv-toggle").get_attribute("aria-expanded") == "false"
     page.locator("#meetings-toggle").click()
     page.locator("#where-we-may-have-met").wait_for(state="hidden")
