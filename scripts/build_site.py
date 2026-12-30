@@ -173,13 +173,13 @@ def paper_rows(papers,grouped=True,show_citations=False,start=1):
  return '\n'.join(rows)
 
 def papers_table(papers,grouped=True,show_citations=False):
- citation_header='<thead><tr class="paper-section"><th scope="col">Paper</th><th scope="col">Cited by</th></tr></thead>' if show_citations else ''
+ citation_columns='<colgroup><col><col class="citation-column"></colgroup>' if show_citations else ''
  table_class='citation-table' if show_citations else 'publication-table'
  return f'''<div id="paper-load" class="paper-load" hidden>
  <span id="paper-load-status" role="status"></span>
  <button id="paper-load-retry" type="button" hidden>Try again</button>
 </div>
-<table class="{table_class}" aria-label="List of papers">{citation_header}<tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
+<table class="{table_class}" aria-label="List of papers">{citation_columns}<tbody id="paper-rows">{paper_rows(papers,grouped,show_citations)}</tbody></table>'''
 
 def papers_panel(papers):
  (_,main),(_,arxiv),(_,other)=paper_sections(papers)

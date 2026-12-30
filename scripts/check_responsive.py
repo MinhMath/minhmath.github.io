@@ -210,7 +210,7 @@ def test_phone(browser, base, width, theme):
 
     page.goto(base + "/citations.html", wait_until="domcontentloaded")
     page.locator(".citation-toggle").first.wait_for()
-    assert page.locator("thead th").count() == 2
+    assert page.locator("thead, .paper-sort").count() == 0
     assert page.locator(".archive-description, .archive-back, .archive-resources").count() == 0
     assert page.locator("td.date").count() == 0
     assert page.locator("thead").get_by_text("Online / revised").count() == 0
@@ -218,11 +218,6 @@ def test_phone(browser, base, width, theme):
     assert page.locator("tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)") == expected_ids
     numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
     assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
-    page.locator(".paper-sort").first.click()
-    numbers = page.locator("tr[id^='paper-'] .paper-number").all_text_contents()
-    assert numbers == [f"{i}." for i in range(1, len(numbers)+1)] and len(numbers) > 0, (prefix, numbers)
-    page.locator(".paper-sort").first.click()
-    assert page.locator("tr[id^='paper-']").evaluate_all("(rows) => rows.map(row => row.id)") == expected_ids
     assert page.locator("tbody .paper-section h2").all_text_contents() == ["Publications","arXiv papers","Hexagon preprints (under revision for arXiv submission)"]
     writing_heading = page.get_by_role("heading", name="Hexagon preprints (under revision for arXiv submission)")
     assert writing_heading.count() == 1

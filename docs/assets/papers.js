@@ -158,80 +158,6 @@ function renumberPapers(){
  }
 }
 
-function installPaperSorting(data){
- const table=tableBody.closest('table');
- const headers=[...table.querySelectorAll('thead th')];
- const columns=[{key:'date',header:headers[0],label:'Paper'}];
- if(showCitations)columns.push({key:'citations',header:headers[1],label:'Cited by'});
- const papersById=new Map(data.papers.map(paper=>[paper.id,paper]));
- const citationCounts=new Map();
- for(const citation of data.citations){
-  if(citation.verified||citation.listing_confirmed)citationCounts.set(citation.target,(citationCounts.get(citation.target)||0)+1);
- }
- let group={heading:null,entries:[]};
- const groups=[group];
- for(const row of [...tableBody.children]){
-  if(row.classList.contains('paper-section')){
-   group={heading:row,entries:[]};groups.push(group);
-  }else if(row.id.startsWith('paper-')){
-   const id=row.id.slice(6);
-   group.entries.push({row,paper:papersById.get(id),citingRow:document.getElementById('cited-'+id)});
-  }
- }
- let sortKey='date',sortDirection='ascending';
- const status=document.createElement('p');
- status.className='sort-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- table.after(status);
- function updateHeaders(){
-  for(const column of columns){
-   const active=column.key===sortKey;
-   if(active)column.header.setAttribute('aria-sort',sortDirection);
-   else column.header.removeAttribute('aria-sort');
-   const icon=column.button.querySelector('.sort-indicator');
-   icon.textContent=active?(sortDirection==='descending'?'↓':'↑'):'↕';
-   const next=active&&sortDirection==='descending'?'ascending':'descending';
-   column.button.title=column.key==='date'?(next==='descending'?'Sort newest first':'Sort oldest first'):(next==='descending'?'Sort highest citation count first':'Sort lowest citation count first');
-  }
- }
- function compare(a,b){
-  let difference;
-  if(sortKey==='citations'){
-   difference=(citationCounts.get(a.id)||0)-(citationCounts.get(b.id)||0);
-  }else{
-   difference=paperOrder(a).localeCompare(paperOrder(b));
-  }
-  return (sortDirection==='descending'?-difference:difference)||catalogueOrder(a,b);
- }
- function sortRows(){
-   const fragment=document.createDocumentFragment();
-   for(const section of groups){
-    if(section.heading)fragment.append(section.heading);
-    for(const entry of [...section.entries].sort((a,b)=>compare(a.paper,b.paper))){
-     fragment.append(entry.row);
-     if(entry.citingRow)fragment.append(entry.citingRow);
-    }
-   }
-   tableBody.append(fragment);
-   renumberPapers();
- }
- for(const column of columns){
-  const button=document.createElement('button');
-  button.type='button';button.className='paper-sort';button.setAttribute('aria-controls','paper-rows');
-  button.append(document.createTextNode(column.label+' '));
-  const icon=document.createElement('span');icon.className='sort-indicator';icon.setAttribute('aria-hidden','true');button.append(icon);
-  column.header.replaceChildren(button);column.button=button;
-  button.addEventListener('click',()=>{
-   sortDirection=sortKey===column.key&&sortDirection==='descending'?'ascending':'descending';
-   sortKey=column.key;
-   sortRows();
-   updateHeaders();
-   status.textContent='Papers sorted by '+(sortKey==='date'?'catalogue date, '+(sortDirection==='descending'?'newest first.':'oldest first.'):'citation count, '+(sortDirection==='descending'?'highest first.':'lowest first.'));
-  });
- }
- sortRows();
- updateHeaders();
-}
-
 paperRowsRoot.addEventListener('click',event=>{
  const button=event.target.closest('.citation-toggle');if(!button)return;
  const row=document.getElementById(button.getAttribute('aria-controls'));
@@ -306,7 +232,6 @@ function loadPapers(){
    ).join('');
   }
   renumberPapers();
-  if(showCitations)installPaperSorting(data);
   if(showCitations)document.getElementById('totals').innerHTML='<span>Total recorded: <strong>'+data.counts.total_citations+'</strong></span>';
   if(citationChart)renderPaperInsights(data);
   paperLoad.hidden=true;
