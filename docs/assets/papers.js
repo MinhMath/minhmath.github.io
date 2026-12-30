@@ -95,7 +95,7 @@ function renderPaperInsights(data){
    if(!works.has(key))works.set(key,{citation,targets:[]});
    works.get(key).targets.push(paperTitles.get(citation.target)||citation.target);
   }
-  const items=[...works.values()].map(({citation,targets})=>'<li>'+link(sourceUrl(citation),citation.display_title||citation.title)+'<span class="citation-work-count"> — '+targets.length+' citation'+(targets.length===1?'':'s')+'</span><small>Cites: '+targets.map(esc).join('; ')+'. '+'</small></li>').join('');
+  const items=[...works.values()].map(({citation,targets})=>'<li>'+link(sourceUrl(citation),citation.display_title||citation.title)+'<span class="citation-work-count"> — '+targets.length+' citation'+(targets.length===1?'':'s')+'</span><small>Cites: '+targets.map(esc).join('; ')+'. '+'</small>'+abstractDetails(citation)+'</li>').join('');
   return '<section class="citation-year-audit" data-citation-year-records="'+year+'" hidden><h3>'+year+': '+records.length+' citation'+(records.length===1?'':'s')+' from '+works.size+' citing paper'+(works.size===1?'':'s')+'</h3><ol>'+items+'</ol></section>';
  }).join('');
  const collaborators=new Map();
@@ -146,6 +146,7 @@ const otherTableBody=document.getElementById('other-paper-rows');
 const arxivTableBody=document.getElementById('arxiv-paper-rows');
 const paperBodies=[tableBody,arxivTableBody,otherTableBody].filter(Boolean);
 const paperRowsRoot=otherTableBody?tableBody.closest('.papers-content'):tableBody;
+const abstractRoot=paperRowsRoot.closest('.papers-content')||paperRowsRoot;
 const showCitations=document.body.classList.contains('citation-archive');
 
 function renumberPapers(){
@@ -165,11 +166,11 @@ paperRowsRoot.addEventListener('click',event=>{
 });
 function closeOtherAbstracts(active){
  // Older browsers ignore the name attribute on details elements.
- for(const details of paperRowsRoot.querySelectorAll('.abstract-details[open]')){
+ for(const details of abstractRoot.querySelectorAll('.abstract-details[open]')){
   if(details!==active)details.open=false;
  }
 }
-paperRowsRoot.addEventListener('toggle',event=>{
+abstractRoot.addEventListener('toggle',event=>{
  const panel=event.target;
  if(!panel.matches('.abstract-details')||!panel.open)return;
  closeOtherAbstracts(panel);

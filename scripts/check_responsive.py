@@ -241,6 +241,14 @@ def test_phone(browser, base, width, theme):
     check_bounds(page, width, prefix + " archive cited by")
     page.locator("[data-citation-year]").last.click()
     page.locator("#citation-year-records").wait_for()
+    assert page.locator(".citation-year-audit li").count() == page.locator(".citation-year-audit li .abstract-details").count()
+    year_abstract = page.locator(".citation-year-audit:not([hidden]) .abstract-details").first
+    year_abstract.locator("summary").click()
+    assert year_abstract.locator(".abstract-text").is_visible()
+    assert year_abstract.locator(".abstract-text").inner_text().strip()
+    assert page.locator(".citing-row .citation-list > li").count() == page.locator(".citing-row .citation-list > li > .citing-heading > .paper-copy > .abstract-details").count()
+    assert page.locator("tr[id^='paper-'] .abstract-details").count() == page.locator("tr[id^='paper-']").count()
+    check_bounds(page, width, prefix + " citation year abstract")
     check_bounds(page, width, prefix + " archive year")
     capture(page, "#" + row, prefix + "-archive-citing")
 

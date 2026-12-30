@@ -147,3 +147,5 @@ html[data-theme] #papers.showing-related-papers .bibliography-heading{display:no
 @media(max-width:650px){html[data-theme] #papers .publication-box .bibliography-heading{font-size:13px}html[data-theme] #papers:not(.showing-related-papers) #arxiv-paper-box{margin-top:12px}}
 
 @media(max-width:500px){.citation-table colgroup{display:none}}
+
+.citation-year-audit .abstract-details{margin-top:4px}.citation-year-audit .detail-content{padding:10px;margin-right:0;max-width:100%}.citation-year-audit .abstract-text{font-size:13px;line-height:1.55;text-align:left;overflow-wrap:anywhere}.citation-year-audit .abstract-source{overflow-wrap:anywhere}
