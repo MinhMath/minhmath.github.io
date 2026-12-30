@@ -9,6 +9,7 @@ on:
       - "docs/index.html"
       - "docs/embed.html"
       - "docs/citations.html"
+      - "docs/bibliography_metadata.json"
       - "scripts/build_site.py"
       - "scripts/check_responsive.py"
       - ".github/workflows/responsive.yml"
