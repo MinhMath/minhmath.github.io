@@ -279,6 +279,7 @@ def meetings_panel():
  meetings=[
   ('26 July–6 August 2027', 'Singapore', 'Perspectives in Teichmüller Theory, IMS–NUS (upcoming)', 'https://ims.nus.edu.sg/events/teichmuellertheory/'),
   ('18–22 January 2027', 'Nha Trang, Vietnam', 'Vietnam–Korea Joint Meeting on Algebra, Geometry and Topology (upcoming)', 'https://math.ac.vn/conference/vietnam-korea-joint-meeting-on-algebra-geometry-and-topology'),
+  ('2024–2026', 'Singapore', 'SASEA Research Fellow, National University of Singapore', None),
   ('August–September 2026', 'Shijiazhuang, China', 'Hyperbolic 2026 at Hebei Normal University', 'https://ahdoc.github.io/hyperbolic2026shijiazhuang/abstract'),
   ('July–August 2026', 'Jeju, South Korea', '2K-GATE Conference III', 'https://sites.google.com/view/2k-gate-workshop-3/home'),
   ('June 2026', 'Hanoi, Vietnam', 'Seminar, Thang Long Institute of Mathematics and Applied Sciences', None),
@@ -303,6 +304,7 @@ def meetings_panel():
   ('August 2023', 'Hạ Long, Vietnam', 'Topics in Contemporary Differential Geometry, VIASM–ICTP Summer School workshop', 'https://indico.ictp.it/event/10196/session/7/'),
   ('August 2023', 'Hanoi, Vietnam', 'VIASM–ICTP Summer School on Differential Geometry', 'https://indico.ictp.it/event/10196/'),
   ('April 2023', 'Hà Tĩnh, Vietnam', 'Mathematics and Related Fields, Hà Tĩnh University', 'https://htu.edu.vn/tin-t%E1%BB%A9c-s%E1%BB%B1-ki%E1%BB%87n/1500-h%E1%BB%99i-th%E1%BA%A3o-khoa-h%E1%BB%8Dc-%E2%80%9Cto%C3%A1n-h%E1%BB%8Dc-v%C3%A0-c%C3%A1c-ng%C3%A0nh-li%C3%AAn-quan%E2%80%9D?highlight=WyJ2aVx1MWVjN3QiXQ%3D%3D'),
+  ('2018–2022', 'Luxembourg', 'PhD studies, University of Luxembourg', None),
   ('December 2022', 'Hanoi, Vietnam', 'JSPS–VAST Joint Research Workshop', 'https://sites.google.com/keio.jp/jv2021-2024/jv2022-workshop-in-hanoi'),
   ('November 2022', 'Hanoi, Vietnam', 'Algebra and Number Theory Seminar, Institute of Mathematics, VAST', None),
   ('October 2022', 'Phú Thọ, Vietnam', 'Geometry, Analysis and Applications', 'https://math.ac.vn/en/conference/hoi-thao-khoa-hoc-hinh-hoc-giai-tich-va-ung-dung'),
