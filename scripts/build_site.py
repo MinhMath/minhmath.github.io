@@ -325,7 +325,10 @@ def meetings_panel():
   ('June 2018', 'Luxembourg', 'QUANTMOD2, Quantization and Moduli Spaces', 'https://math.uni.lu/quantmod/part.html'),
   ('May 2018', 'Heidelberg, Germany', 'PhD Away Days, University of Luxembourg', 'https://math.uni.lu/docsem/away_days/2018.html'),
   ('May 2018', 'Nancy, France', 'Structures on Surfaces (SoS) Kick-off Meeting, Inria–LORIA', 'https://sos.loria.fr/kickoff.html'),
+  ('2016–2017', 'Nice, France', 'Second year of my Master’s (M2), University of Nice Sophia Antipolis', None),
+  ('2015–2016', 'Hanoi, Vietnam', 'First year of my Master’s (M1), International Master Program', None),
   ('September 2015', 'Hanoi, Vietnam', 'Number Theory from Classical to Modern, VIASM Summer School', 'https://www.viasm.edu.vn/hdkh/sm-lts?userkey=danh-sach-dai-bieu'),
+  ('Until 2015', 'Ho Chi Minh City, Vietnam', 'Lived there for several years, including my undergraduate studies at the University of Education', None),
  ]
  rows=[
   f'    <li>{escape(date)} · <strong>{escape(place)}</strong> — {external(href,event) if href else escape(event)}</li>'

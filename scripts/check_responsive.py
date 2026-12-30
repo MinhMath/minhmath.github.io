@@ -195,6 +195,9 @@ def test_phone(browser, base, width, theme):
             assert image.evaluate("(el) => getComputedStyle(el).backgroundColor") == "rgb(255, 255, 255)"
             assert ("invert(1)" in image.evaluate("(el) => getComputedStyle(el).filter")) == (theme == "night")
             page.screenshot(path=SCREENSHOTS / (prefix + "-cv-page.png"), animations="disabled")
+    for place, description in (("Nice, France", "Second year of my Master’s (M2)"), ("Hanoi, Vietnam", "International Master Program"), ("Ho Chi Minh City, Vietnam", "Lived there for several years")):
+        assert page.locator(".meeting-list li").filter(has_text=place).filter(has_text=description).count() == 1
+        assert page.locator(".travel-pin").filter(has=page.locator("title", has_text=place)).count() == 1
     assert page.locator("#cv-toggle").get_attribute("aria-expanded") == "false"
     page.locator("#meetings-toggle").click()
     page.locator("#where-we-may-have-met").wait_for(state="hidden")
