@@ -205,7 +205,7 @@ def papers_panel(papers):
 
 def featured_papers(papers):
  selected=[
-  ('geodesic-counts', 'Which punctured torus has the fewest simple closed geodesics as the length cutoff grows?', ('DDD',)),
+  ('geodesic-counts', 'Among hyperbolic surfaces of a fixed topological type, which ones have asymptotically the fewest simple closed geodesics?', ('DDD',)),
   ('length-ratios', 'Can we prescribe ratios between geodesic lengths by changing the surface a little?', ('density',)),
   ('length-multiplicity', 'How many simple closed geodesics can have exactly the same length?', ('DLN', 'SSC', 'markoff-abc')),
  ]
