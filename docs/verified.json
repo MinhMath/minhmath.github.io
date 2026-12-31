@@ -12890,5 +12890,26 @@
         "title": "On the Burau representation of $B_3$ modulo $p$"
       }
     ]
+  },
+  {
+    "title": "Geometric descent, Meridians, and unbounded families of Markov numbers",
+    "authors": "Elleard Felix Webster Heffern",
+    "platform": "hexagon",
+    "id": "2612.12360",
+    "url": "https://hexagonmath.org/2612.12360v1",
+    "pdf_url": "https://hexagonmath.org/pdf/2612.12360v1",
+    "first_online": "2026-12-30",
+    "first_online_source": "https://hexagonmath.org/2612.12360v1",
+    "target": "markoff-abc",
+    "verified": true,
+    "source": "Verified in HexagonMath HTML bibliography, reference 15",
+    "evidence_url": "https://hexagonmath.org/2612.12360v1",
+    "evidence_version": "2612.12360v1",
+    "checked_utc": "2026-12-31",
+    "evidence_excerpt": "[15] N. M. Doan, Uniqueness of Markoff numbers, Hexagon 2612.00839v5 (2026). https://hexagonmath.org/2612.00839v5",
+    "work_id": "hexagon:2612.12360",
+    "identifiers": [
+      "hexagon:2612.12360"
+    ]
   }
 ]

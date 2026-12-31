@@ -512,5 +512,22 @@
     "abstract_source": "https://aixiv.online/abs/2612.11568",
     "abstract_version": "HexagonMath v1, abstract indexed by aiXiv",
     "abstract_checked_utc": "2026-12-30"
+  },
+  {
+    "title": "Geometric descent, Meridians, and unbounded families of Markov numbers",
+    "authors": "Elleard Felix Webster Heffern",
+    "platform": "hexagon",
+    "id": "2612.12360",
+    "venue": "hexagon:2612.12360v1.",
+    "year": 2026,
+    "first_online": "2026-12-30",
+    "first_online_source": "https://hexagonmath.org/2612.12360v1",
+    "current_version_url": "https://hexagonmath.org/2612.12360v1",
+    "metadata_source": "https://hexagonmath.org/2612.12360v1",
+    "abstract": "The paper studies geometric descent through the Kepler Markov tree, Meridian recurrences and unbounded families of Markov numbers. It reports a finite verification through $\\ln Q_M\\le 2^{460}$, giving an initial segment of more than $1.6017519852972404\\times 10^{276}$ distinct Markov labels. The general unicity conjecture is not settled by this finite verification. The mathematical claims have not been independently verified here.",
+    "abstract_kind": "summary",
+    "abstract_source": "https://hexagonmath.org/2612.12360v1",
+    "abstract_version": "HexagonMath v1",
+    "abstract_checked_utc": "2026-12-31"
   }
 ]
