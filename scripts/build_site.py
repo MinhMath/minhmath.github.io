@@ -205,9 +205,9 @@ def papers_panel(papers):
 
 def featured_papers(papers):
  selected=[
+  ('length-multiplicity', 'For a given self-intersection number k, how many distinct closed geodesics can have the same length?', ('DLN', 'SSC', 'markoff-abc')),
   ('geodesic-counts', 'Among hyperbolic surfaces of a fixed topological type, which ones have asymptotically the fewest simple closed geodesics?', ('DDD',)),
   ('length-ratios', 'Can we prescribe ratios between geodesic lengths by changing the surface a little?', ('density',)),
-  ('length-multiplicity', 'How many simple closed geodesics can have exactly the same length?', ('DLN', 'SSC', 'markoff-abc')),
  ]
  papers_by_id={paper['id']:paper for paper in papers}
  cards=[]
