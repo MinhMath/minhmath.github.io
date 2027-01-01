@@ -414,8 +414,8 @@ def main():
    </ul>
   </details>
   <div class="home-actions">
-   <button class="home-primary" id="questions-toggle" type="button" aria-expanded="false" aria-controls="selected-questions" aria-label="Selected questions"><span class="action-label action-label-full">Selected questions</span><span class="action-label action-label-short" aria-hidden="true">Questions</span></button>
    <button class="home-primary" id="browse-papers" type="button" aria-expanded="true" aria-controls="papers" aria-label="Browse all papers"><span class="action-label action-label-full">Browse all papers</span><span class="action-label action-label-short" aria-hidden="true">Papers</span></button>
+   <button class="home-primary" id="questions-toggle" type="button" aria-expanded="false" aria-controls="selected-questions" aria-label="Selected questions"><span class="action-label action-label-full">Selected questions</span><span class="action-label action-label-short" aria-hidden="true">Questions</span></button>
    <button class="home-primary" id="cv-toggle" type="button" aria-expanded="false" aria-controls="cv" data-bio-panel aria-label="CV"><span class="action-label">CV</span></button>
    <button class="home-primary" id="meetings-toggle" type="button" aria-expanded="false" aria-controls="where-we-may-have-met" data-bio-panel aria-label="Where we may have met"><span class="action-label action-label-full">Where we may have met</span><span class="action-label action-label-short" aria-hidden="true">Meetings</span></button>
   </div>
